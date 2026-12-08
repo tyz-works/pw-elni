@@ -224,3 +224,39 @@ test('登録済みの会場を名前に戻さない（venueSlug を残し venueN
   assert.equal(merged.venueSlug, 'tokyo-hall');
   assert.equal('venueName' in merged, false);
 });
+
+// 番号の振り方が変わると、既存データの旧番号の試合と、同じ試合が別の order で
+// 抽出される。key（segment + order）では別物に見えるので、そのまま足すと同じ
+// 試合が 2 度入る（ddt-20260726-0 / ddt-20260813-0 で実際に起きた）。
+const mk = (order, ids, durationSeconds, segment = 'card') => ({
+  order, segment, matchType: 'tag',
+  sides: [{ wrestlerIds: [ids[0]], teamName: null }, { wrestlerIds: [ids[1]], teamName: null }],
+  titleName: null,
+  result: { winnerSideIndex: 0, decision: 'pinfall', finishMoveSlug: null, durationSeconds },
+  confirmed: true, notes: null,
+});
+
+test('同じ顔ぶれ・同じ試合時間の試合が別の order にあれば足さず conflict にする', () => {
+  const existing = { matches: [mk(5, ['a', 'b'], 920), mk(6, ['c', 'd'], 1162)] };
+  const incoming = { matches: [mk(6, ['a', 'b'], 920), mk(7, ['c', 'd'], 1162)] };
+  const { merged, conflicts } = merge(existing, incoming, SRC);
+  assert.deepEqual(merged.matches.map((m) => m.order), [5, 6], '重複を足さない');
+  assert.ok(conflicts.some((c) => c.path === 'matches[order=7]'), '疑いを conflict に出す');
+});
+
+test('ダークマッチと本戦の取り違え（番号体系の変更）も重複として止める', () => {
+  const existing = { matches: [mk(1, ['a', 'b'], 880)] };
+  const incoming = { matches: [mk(1, ['a', 'b'], 880, 'dark'), mk(1, ['c', 'd'], 436)] };
+  const { merged, conflicts } = merge(existing, incoming, SRC);
+  assert.equal(merged.matches.filter((m) => (m.segment ?? 'card') === 'dark').length, 0);
+  assert.ok(conflicts.some((c) => c.path === 'matches[dark=1]'));
+});
+
+test('正当な再試合（同じ顔ぶれで試合時間が違う）は足す・両方既存なら何も起きない', () => {
+  const both = { matches: [mk(3, ['a', 'b'], 17), mk(4, ['a', 'b'], 456)] };
+  const same = merge(both, both, SRC);
+  assert.deepEqual(same.conflicts, []);
+  const added = merge({ matches: [mk(3, ['a', 'b'], 17)] }, both, SRC);
+  assert.deepEqual(added.merged.matches.map((m) => m.order), [3, 4]);
+  assert.deepEqual(added.conflicts, []);
+});
