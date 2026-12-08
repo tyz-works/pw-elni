@@ -80,7 +80,23 @@ function mergeArray(existing, incoming, path, conflicts, sourceUrl, key) {
     const indexByKey = new Map(out.map((m, i) => [matchKey(m), i]));
     for (const m of incoming) {
       const i = indexByKey.get(matchKey(m));
-      if (i === undefined) { out.push(m); continue; }
+      if (i === undefined) {
+        // key が違っても、既存に同じ試合（同じ顔ぶれ・同じ試合時間）が別の
+        // order / segment で入っていれば、番号体系のずれによる重複の疑い。
+        // 足さずに人間に上げる（足すと同じ試合が 2 度入り、validate も通る）。
+        const dup = existing.find((e) => sameMatch(e, m));
+        if (dup) {
+          conflicts.push({
+            path: `${path}[${conflictPath(m)}]`,
+            existing: `${conflictPath(dup)} に同じ顔ぶれ・同じ試合時間の試合がある`,
+            incoming: '別の番号で抽出された同じ試合の疑い（番号のずれ）。足していない',
+            sourceUrl,
+          });
+          continue;
+        }
+        out.push(m);
+        continue;
+      }
       out[i] = mergeValue(out[i], m, `${path}[${conflictPath(m)}]`, conflicts, sourceUrl, null);
     }
     // ダークマッチは本戦の前に行われるので先に並べる。
@@ -122,6 +138,21 @@ function mergeArray(existing, incoming, path, conflicts, sourceUrl, key) {
   if (isDeepStrictEqual(existing, incoming)) return existing;
   conflicts.push({ path, existing, incoming, sourceUrl });
   return existing;
+}
+
+// 同じ試合か。顔ぶれ（陣営の集合）が同じで、試合時間が同じ（null 同士は
+// 判断できないので別の試合とみなす）。正当な再試合は試合時間が違う。
+const lineup = (m) => (m.sides ?? [])
+  .map((s) => (s.wrestlerIds ?? []).map(memberKey).sort().join(','))
+  .sort()
+  .join('|');
+
+function sameMatch(a, b) {
+  const da = a?.result?.durationSeconds;
+  const db = b?.result?.durationSeconds;
+  if (da == null || db == null || da !== db) return false;
+  const la = lineup(a);
+  return la !== '' && la === lineup(b);
 }
 
 // conflict のパス表記。**`acknowledged-conflicts.json` の鍵の一部**なので、
