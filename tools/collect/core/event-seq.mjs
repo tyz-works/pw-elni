@@ -121,10 +121,11 @@ export function assignEventId({ rawEvent, identity, existing, claimed }) {
     return { action: 'assign', eventId: `${promotionSlug}-${date.replaceAll('-', '')}-${next}` };
   }
 
-  // 別とも同じとも言えない候補が 1 つだけ、その日の候補もそれだけで、
-  // 今回の実行では未取り込み（＝既存のファイル）なら、従来どおり同じ興行として扱う。
+  // 別とも同じとも言えない候補が 1 つだけなら、従来どおり同じ興行として扱う。
+  // 数えるのは「別と判定済みでない」候補だけ。別会場の興行が先に取り込まれて
+  // 候補に入っていても（different）、処理順で結果が変わってはいけない。
   // 食い違いは merge が conflict として上げるので、黙って上書きはしない。
-  if (unknowns.length === 1 && cands.length === 1) {
+  if (unknowns.length === 1) {
     const [only] = unknowns;
     // 今回取り込み済みのものに対するスケジュールは、従来どおり捨てる
     if (only.claimed) {
@@ -132,9 +133,9 @@ export function assignEventId({ rawEvent, identity, existing, claimed }) {
         ? { action: 'skip', eventId: only.eventId }
         : ambiguous(promotionSlug, date, unknowns, '会場・開始時刻・大会名で区別できない');
     }
-    // 既存のファイルが「結果の入っていない開催前の興行」のときだけ。
+    // 未取り込みで結果の入っていない既存（開催前の興行）が 1 件だけのときに限る。
     // 結果が入っている既存の興行に別の結果ページが来たのは、別の興行かもしれない。
-    if (!only.final || isSchedule) return { action: 'assign', eventId: only.eventId };
+    if (!only.final) return { action: 'assign', eventId: only.eventId };
   }
   return ambiguous(promotionSlug, date, unknowns, '会場・開始時刻・大会名で区別できない');
 }

@@ -133,3 +133,33 @@ test('別の日に取り込んだ興行は候補にならない（claimed は全
   const r = assignEventId({ rawEvent: { promotionSlug: 'ajpw', date: '2026-08-15' }, identity, existing: [], claimed: [other] });
   assert.deepEqual([r.action, r.eventId], ['assign', 'ajpw-20260815-0']);
 });
+
+// --- 同日に別会場の興行があるとき（一括収集の 20261114: cmll と matsuyama） ---
+const CMLL = { file: 'stardom-cmll.txt', id: '20261114_cmll', url: 'https://wwr-stardom.com/event/20261114_cmll/' };
+const MATSUYAMA = { file: 'stardom-matsuyama.txt', id: '20261114_matsuyama', url: 'https://wwr-stardom.com/event/20261114_matsuyama/' };
+// 松山の既存（結果なし・出典なし）。大会名・時刻・出典が無く、会場だけが手掛かり。
+const existingMatsuyama = {
+  eventId: 'stardom-20261114-0', name: null, bellTime: null,
+  venueSlug: null, venueName: '愛媛・アイテムえひめ 小展示場（松山市）', sources: [], matches: [],
+};
+
+// 会場が違えば別の興行。大会名も時刻も取れなくても、会場だけで別 ID に分かれる。
+test('会場が違えば別の興行（大会名・時刻が無くても -0 / -1 に分かれる）', () => {
+  const [a, b] = runDay(stardom, [CMLL, MATSUYAMA]);
+  assert.deepEqual([a.action, a.eventId], ['assign', 'stardom-20261114-0']);
+  assert.deepEqual([b.action, b.eventId], ['assign', 'stardom-20261114-1']);
+});
+
+// 同じ日の組は、どちらの順で処理しても同じ ID になる（処理順で結果が変わらない）。
+test('既存の松山（-0）と別会場の cmll: どちらを先に処理しても松山は -0・cmll は -1', () => {
+  for (const order of [[MATSUYAMA, CMLL], [CMLL, MATSUYAMA]]) {
+    const rs = runDay(stardom, order, [existingMatsuyama]);
+    const byId = Object.fromEntries(order.map((o, i) => [o.id, rs[i]]));
+    assert.deepEqual(
+      [byId[MATSUYAMA.id].action, byId[MATSUYAMA.id].eventId],
+      ['assign', 'stardom-20261114-0'],
+      `順序 ${order.map((o) => o.id)}`,
+    );
+    assert.deepEqual([byId[CMLL.id].action, byId[CMLL.id].eventId], ['assign', 'stardom-20261114-1']);
+  }
+});
