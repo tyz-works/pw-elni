@@ -363,3 +363,12 @@ test('reportFromRelated: 「7.22新木場大会詳報」の書き方も読む（
   const notReport = link(9101, '「…」7.22新木場大会当日券＆直前情報!!', '2026.07.21');
   assert.equal(reportFromRelated([notReport], '2026-07-22').url, null);
 });
+
+// 「第0試合」は前座。スキーマの order は 1 以上なので、番号の外の試合として dark に振る
+// （新日本の第0試合と同じ扱い）。本戦の番号は公式のまま。
+test('第0試合は dark の 1 番にし、第1試合は card の 1 番のまま', () => {
+  const head = RESULT.split(DOM_MARK)[0];
+  const raw = `${head}${DOM_MARK}\n#\t第0試合　シングルマッチ　15分1本勝負\nL\tA\nR\tB\nT\t15\t00\nF\t引き分け\n#\t第1試合　シングルマッチ　20分1本勝負\nL\tC\nR\tD\nT\t6\t53\nF\tスモールパッケージホールド\n`;
+  const { event } = parse(raw, RESULT_TARGET);
+  assert.deepEqual(event.matches.map((m) => `${m.segment}:${m.order}`), ['dark:1', 'card:1']);
+});
