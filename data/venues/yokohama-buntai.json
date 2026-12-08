@@ -1,0 +1,16 @@
+{
+  "slug": "yokohama-buntai",
+  "name": "横浜BUNTAI",
+  "nameEn": null,
+  "aliases": [],
+  "city": "横浜",
+  "prefecture": "神奈川県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/899/",
+      "title": "LINEヤフー presents NOAH “THE NEW YEAR” EVE 2026 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

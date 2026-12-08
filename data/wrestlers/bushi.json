@@ -1,0 +1,26 @@
+{
+  "slug": "bushi",
+  "name": "BUSHI",
+  "nameEn": "BUSHI",
+  "aliases": [
+    "ブシ"
+  ],
+  "realName": null,
+  "birthDate": "1983-04-05",
+  "birthplace": "東京都足立区",
+  "debutDate": "2007-03-12",
+  "heightCm": 172,
+  "weightKg": 83,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/360/",
+      "title": "BUSHI | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

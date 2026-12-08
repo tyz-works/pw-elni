@@ -5,9 +5,13 @@ import { chromium } from 'playwright';
 const NAV_TIMEOUT_MS = 45_000;
 const SETTLE_MS = 1_200;
 
-export async function createFetcher() {
+// opts.locale: ブラウザの言語。ノアの公式は Accept-Language で日英を出し分け、
+// 既定（en-US）だと本文が英訳されて選手名も英語表記になる。団体ごとに
+// アダプタの fetcherOptions で指定する（指定しない団体の挙動は変えない）。
+export async function createFetcher(opts = {}) {
   const browser = await chromium.launch();
-  const page = await browser.newPage();
+  const context = await browser.newContext(opts.locale ? { locale: opts.locale } : {});
+  const page = await context.newPage();
 
   return {
     /** @param {string} url @returns {Promise<string>} */

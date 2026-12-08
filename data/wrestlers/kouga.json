@@ -1,0 +1,27 @@
+{
+  "slug": "kouga",
+  "name": "煌牙",
+  "nameEn": "Kouga",
+  "aliases": [
+    "Kouga",
+    "コウガ"
+  ],
+  "realName": null,
+  "birthDate": "2000-08-12",
+  "birthplace": "北海道札幌市",
+  "debutDate": "2023-07-15",
+  "heightCm": 180,
+  "weightKg": 103,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/396/",
+      "title": "煌牙 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "tadasuke",
+  "name": "タダスケ",
+  "nameEn": "Tadasuke",
+  "aliases": [
+    "Tadasuke"
+  ],
+  "realName": null,
+  "birthDate": "1986-01-13",
+  "birthplace": "京都府京都市",
+  "debutDate": "2007-04-29",
+  "heightCm": 173,
+  "weightKg": 95,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/24/",
+      "title": "タダスケ | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

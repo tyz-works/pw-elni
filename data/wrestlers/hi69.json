@@ -1,0 +1,26 @@
+{
+  "slug": "hi69",
+  "name": "Hi69",
+  "nameEn": "Hi69",
+  "aliases": [
+    "ヒロキ"
+  ],
+  "realName": null,
+  "birthDate": "1981-12-13",
+  "birthplace": "岩手県盛岡市",
+  "debutDate": null,
+  "heightCm": 175,
+  "weightKg": 99,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/95/",
+      "title": "Hi69 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

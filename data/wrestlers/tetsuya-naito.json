@@ -1,0 +1,27 @@
+{
+  "slug": "tetsuya-naito",
+  "name": "内藤哲也",
+  "nameEn": "Tetsuya Naito",
+  "aliases": [
+    "Tetsuya Naito",
+    "ナイトウ テツヤ"
+  ],
+  "realName": null,
+  "birthDate": "1982-06-22",
+  "birthplace": "東京都足立区",
+  "debutDate": "2006-05-27",
+  "heightCm": 180,
+  "weightKg": 102,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/337/",
+      "title": "内藤哲也 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "alpha-wolf",
+  "name": "アルファ・ウルフ",
+  "nameEn": "Alpha Wolf",
+  "aliases": [
+    "Alpha Wolf"
+  ],
+  "realName": null,
+  "birthDate": null,
+  "birthplace": "メキシコ・パチューカ",
+  "debutDate": null,
+  "heightCm": 180,
+  "weightKg": 100,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/86/",
+      "title": "アルファ・ウルフ | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

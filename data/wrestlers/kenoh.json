@@ -1,0 +1,27 @@
+{
+  "slug": "kenoh",
+  "name": "拳王",
+  "nameEn": "Kenoh",
+  "aliases": [
+    "Kenoh",
+    "ケンオウ"
+  ],
+  "realName": null,
+  "birthDate": "1985-01-01",
+  "birthplace": "徳島県徳島市",
+  "debutDate": "2008-03-02",
+  "heightCm": 174,
+  "weightKg": 95,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/10/",
+      "title": "拳王 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

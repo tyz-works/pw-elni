@@ -1,0 +1,27 @@
+{
+  "slug": "manabu-soya",
+  "name": "征矢学",
+  "nameEn": "Manabu Soya",
+  "aliases": [
+    "Manabu Soya",
+    "ソヤ マナブ"
+  ],
+  "realName": null,
+  "birthDate": "1984-12-23",
+  "birthplace": "長野県上伊那郡箕輪町",
+  "debutDate": "2007-04-11",
+  "heightCm": 180,
+  "weightKg": 100,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/120/",
+      "title": "征矢学 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

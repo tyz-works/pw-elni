@@ -1,0 +1,26 @@
+{
+  "slug": "ryusei",
+  "name": "RYUSEI",
+  "nameEn": "RYUSEI",
+  "aliases": [
+    "リュウセイ"
+  ],
+  "realName": null,
+  "birthDate": "1999-07-24",
+  "birthplace": "メキシコ／メキシコシティ",
+  "debutDate": "2026-01-31",
+  "heightCm": 175,
+  "weightKg": 85,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/620/",
+      "title": "RYUSEI | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

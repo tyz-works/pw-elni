@@ -1,0 +1,26 @@
+{
+  "slug": "yoshiki-inamura",
+  "name": "Yoshiki Inamura",
+  "nameEn": "Yoshiki Inamura",
+  "aliases": [
+    "ヨシキ イナムラ"
+  ],
+  "realName": null,
+  "birthDate": "1992-11-18",
+  "birthplace": "栃木県大田原市",
+  "debutDate": "2018-09-02",
+  "heightCm": 182,
+  "weightKg": 105,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/36/",
+      "title": "Yoshiki Inamura | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

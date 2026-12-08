@@ -4,22 +4,30 @@
   "nameEn": "Kaito Kiyomiya",
   "aliases": [
     "Kaito Kiyomiya",
-    "清宮 海斗"
+    "清宮 海斗",
+    "キヨミヤ カイト"
   ],
   "realName": null,
-  "birthDate": null,
-  "birthplace": null,
-  "debutDate": null,
-  "heightCm": null,
-  "weightKg": null,
+  "birthDate": "1996-07-17",
+  "birthplace": "埼玉県さいたま市",
+  "debutDate": "2015-12-09",
+  "heightCm": 180,
+  "weightKg": 98,
   "status": "active",
-  "promotionSlugs": [],
+  "promotionSlugs": [
+    "noah"
+  ],
   "finishingMoveSlugs": [],
   "sources": [
     {
       "url": "https://www.njpw.co.jp/677061",
       "title": "11月19日 TANAHASHI JAM 2 主要カード | 新日本プロレス",
       "retrievedAt": "2026-10-22"
+    },
+    {
+      "url": "https://www.noah.co.jp/profile/1/",
+      "title": "清宮海斗 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

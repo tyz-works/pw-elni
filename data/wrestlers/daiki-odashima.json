@@ -1,0 +1,27 @@
+{
+  "slug": "daiki-odashima",
+  "name": "小田嶋大樹",
+  "nameEn": "Daiki Odashima",
+  "aliases": [
+    "Daiki Odashima",
+    "オダシマ ダイキ"
+  ],
+  "realName": null,
+  "birthDate": "2001-03-14",
+  "birthplace": "東京都狛江市",
+  "debutDate": "2024-09-14",
+  "heightCm": 165,
+  "weightKg": 75,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/507/",
+      "title": "小田嶋大樹 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

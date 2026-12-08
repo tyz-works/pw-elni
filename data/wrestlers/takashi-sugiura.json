@@ -1,0 +1,27 @@
+{
+  "slug": "takashi-sugiura",
+  "name": "杉浦貴",
+  "nameEn": "Takashi Sugiura",
+  "aliases": [
+    "Takashi Sugiura",
+    "スギウラ タカシ"
+  ],
+  "realName": null,
+  "birthDate": "1970-05-31",
+  "birthplace": "愛知県名古屋市",
+  "debutDate": "2000-12-23",
+  "heightCm": 178,
+  "weightKg": 89,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/7/",
+      "title": "杉浦貴 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

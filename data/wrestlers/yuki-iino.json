@@ -4,7 +4,9 @@
   "nameEn": "Yuki Iino",
   "aliases": [
     "YUKI IINO",
-    "飯野 雄貴"
+    "飯野 雄貴",
+    "IINO YUKI",
+    "イイノユウキ"
   ],
   "realName": null,
   "birthDate": "1994-10-24",
@@ -14,7 +16,8 @@
   "weightKg": 115,
   "status": "active",
   "promotionSlugs": [
-    "ddt"
+    "ddt",
+    "noah"
   ],
   "finishingMoveSlugs": [
     "spear"
@@ -24,6 +27,11 @@
       "url": "https://www.ddtpro.jp/wrestlers/67bd668f9342b300022f36c9",
       "title": "飯野雄貴 | DDT プロレスリング公式サイト",
       "retrievedAt": "2026-08-20"
+    },
+    {
+      "url": "https://www.noah.co.jp/profile/155/",
+      "title": "飯野雄貴 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

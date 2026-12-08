@@ -1,0 +1,27 @@
+{
+  "slug": "shuhei-taniguchi",
+  "name": "谷口周平",
+  "nameEn": "Shuhei Taniguchi",
+  "aliases": [
+    "Shuhei Taniguchi",
+    "タニグチ シュウヘイ"
+  ],
+  "realName": null,
+  "birthDate": "1976-10-18",
+  "birthplace": "鳥取県倉吉市",
+  "debutDate": "2005-12-24",
+  "heightCm": 182,
+  "weightKg": 105,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/57/",
+      "title": "谷口周平 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
