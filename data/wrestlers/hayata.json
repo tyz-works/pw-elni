@@ -1,0 +1,26 @@
+{
+  "slug": "hayata",
+  "name": "HAYATA",
+  "nameEn": "Hayata",
+  "aliases": [
+    "ハヤタ"
+  ],
+  "realName": null,
+  "birthDate": "1987-08-04",
+  "birthplace": "広島県熊野町",
+  "debutDate": "2006-07-30",
+  "heightCm": 173,
+  "weightKg": 75,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/23/",
+      "title": "HAYATA | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

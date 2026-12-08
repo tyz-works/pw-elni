@@ -1,0 +1,18 @@
+{
+  "slug": "aomori-kasai-sports-center",
+  "name": "河西体育センター",
+  "nameEn": null,
+  "aliases": [
+    "青森・河西体育センター"
+  ],
+  "city": "青森",
+  "prefecture": "青森県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/836/",
+      "title": "メルカリPresents NEO GLOBAL TAG LEAGUE 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

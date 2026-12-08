@@ -1,0 +1,30 @@
+{
+  "slug": "fukuoka-acros-fukuoka",
+  "name": "アクロス福岡",
+  "nameEn": null,
+  "aliases": [
+    "福岡・アクロス福岡",
+    "福岡・アクロス福岡イベントホール",
+    "アクロス福岡 イベントホール"
+  ],
+  "city": "福岡",
+  "prefecture": "福岡県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/69e2db601095600002e58d07",
+      "title": "もつなべバスタ－ | ddt",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20260506_fukuoka/",
+      "title": "STARDOM GW TOUR 2026 in FUKUOKA DAY2〜試合〜 | stardom",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.noah.co.jp/schedule/777/",
+      "title": "LETHAL ODYSSEY TOUR 2026 ～BASE FOOD PRESENTS NOAH Jr. TAG LEAGUE 2026 最終戦～ | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

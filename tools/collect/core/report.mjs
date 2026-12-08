@@ -4,7 +4,7 @@
 const cell = (v) => String(v ?? '').replaceAll('|', '\\|').replaceAll('\n', ' ');
 
 export function renderReport(result) {
-  const { changed, conflicts, unresolved, unparsed = [], failures, llmFilled, droppedOrders, duplicateNames = [], silencedConflicts = 0, skippedPages = [] } = result;
+  const { changed, conflicts, unresolved, unparsed = [], failures, llmFilled, droppedOrders, duplicateNames = [], silencedConflicts = 0, skippedPages = [], duplicatePages = [] } = result;
   const out = ['# 収集結果', ''];
 
   if (failures.length) {
@@ -49,6 +49,13 @@ export function renderReport(result) {
     out.push('## 試合の無いページ（入れていない）', '',
       '記者会見・ファンミーティング・撮影会など、試合が載っていない結果ページ。取りこぼしではない。', '',
       [...byPromotion].map(([k, n]) => `${cell(k)} ${n} 件`).join(' / '), '');
+  }
+
+  if (duplicatePages.length) {
+    out.push('## 同じ興行の重複ページ（入れていない）', '',
+      '公式が同じ興行の結果ページを複数持っている（会場・開始時刻・大会名が同じ）。1 つを採り、残りは入れていない。失敗ではない。', '');
+    for (const p of duplicatePages) out.push(`- ${cell(p.promotion)} / ${cell(p.id)} — ${cell(p.of)} と同じ`);
+    out.push('');
   }
 
   if (duplicateNames.length) {

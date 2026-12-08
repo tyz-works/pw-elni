@@ -97,3 +97,16 @@ test('同名の複数名をレポートに出す', () => {
   assert.match(md, /同じ名前が 1 つの陣営に複数/);
   assert.match(md, /nise-baramon-yuki/);
 });
+
+// 公式が同じ興行の結果ページを 2 つ持つことがある。片方を採るのは仕様どおりで、
+// 失敗ではない。失敗の欄に混ぜると本物の失敗が埋もれる。
+test('重複した結果ページは失敗とは別の節に件数で出す', () => {
+  const md = renderReport({
+    ...EMPTY,
+    duplicatePages: [{ promotion: 'ajpw', id: 'm12331', of: 'ajpw-20260531-0' }],
+  });
+  assert.ok(!md.includes('## 失敗した団体'));
+  assert.match(md, /同じ興行の重複ページ/);
+  assert.match(md, /m12331/);
+  assert.match(md, /ajpw-20260531-0/);
+});

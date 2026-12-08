@@ -1,0 +1,27 @@
+{
+  "slug": "masato-tanaka",
+  "name": "田中将斗",
+  "nameEn": "Masato Tanaka",
+  "aliases": [
+    "Masato Tanaka",
+    "タナカマサト"
+  ],
+  "realName": null,
+  "birthDate": "1973-02-28",
+  "birthplace": "和歌山県和歌山市",
+  "debutDate": "1993-07-23",
+  "heightCm": 181,
+  "weightKg": 90,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/153/",
+      "title": "田中将斗 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

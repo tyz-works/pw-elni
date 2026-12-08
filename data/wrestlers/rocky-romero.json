@@ -1,0 +1,26 @@
+{
+  "slug": "rocky-romero",
+  "name": "ロッキー・ロメロ",
+  "nameEn": "Rocky Romero",
+  "aliases": [
+    "Rocky Romero"
+  ],
+  "realName": null,
+  "birthDate": "1982-10-28",
+  "birthplace": "アメリカ・カリフォルニア州",
+  "debutDate": "1997-09-13",
+  "heightCm": 173,
+  "weightKg": 80,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/712",
+      "title": "ロッキー・ロメロ | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

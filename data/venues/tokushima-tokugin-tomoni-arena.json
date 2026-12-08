@@ -1,0 +1,18 @@
+{
+  "slug": "tokushima-tokugin-tomoni-arena",
+  "name": "とくぎんトモニアリーナ（徳島市立体育館）",
+  "nameEn": null,
+  "aliases": [
+    "徳島・とくぎんトモニアリーナ(徳島市立体育館)"
+  ],
+  "city": "徳島",
+  "prefecture": "徳島県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/865/",
+      "title": "LINEヤフー presents N-1VICTORY 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

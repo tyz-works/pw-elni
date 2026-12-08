@@ -1,0 +1,24 @@
+{
+  "slug": "chen",
+  "name": "チェン",
+  "nameEn": "Chen",
+  "aliases": [
+    "Chen"
+  ],
+  "realName": null,
+  "birthDate": "1996-01-20",
+  "birthplace": "シンガポール・ウッドランズ",
+  "debutDate": null,
+  "heightCm": 184,
+  "weightKg": 97,
+  "status": "active",
+  "promotionSlugs": [],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/657/",
+      "title": "チェン | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

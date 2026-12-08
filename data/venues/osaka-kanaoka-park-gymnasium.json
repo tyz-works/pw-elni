@@ -1,0 +1,18 @@
+{
+  "slug": "osaka-kanaoka-park-gymnasium",
+  "name": "金岡公園体育館",
+  "nameEn": null,
+  "aliases": [
+    "大阪・金岡公園体育館"
+  ],
+  "city": "大阪",
+  "prefecture": "大阪府",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/621408",
+      "title": "NEW JAPAN CUP 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

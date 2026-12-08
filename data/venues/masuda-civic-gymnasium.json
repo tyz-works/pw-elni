@@ -1,0 +1,18 @@
+{
+  "slug": "masuda-civic-gymnasium",
+  "name": "益田市民体育館",
+  "nameEn": null,
+  "aliases": [
+    "島根・益田市民体育館"
+  ],
+  "city": "益田",
+  "prefecture": "島根県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260321_shimane/",
+      "title": "【他団体参戦】ショーンキャプチャー | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

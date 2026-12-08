@@ -1,0 +1,18 @@
+{
+  "slug": "hachinohe-utori",
+  "name": "八戸ユートリー 1階多目的大ホール",
+  "nameEn": null,
+  "aliases": [
+    "青森・八戸ユートリー1階多目的大ホール"
+  ],
+  "city": "八戸",
+  "prefecture": "青森県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/869/",
+      "title": "LINEヤフー presents N-1VICTORY 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

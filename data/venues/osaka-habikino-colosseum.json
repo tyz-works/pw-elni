@@ -1,0 +1,18 @@
+{
+  "slug": "osaka-habikino-colosseum",
+  "name": "タケダハムはびきのコロセアム（羽曳野市立総合スポーツセンター）",
+  "nameEn": null,
+  "aliases": [
+    "大阪・タケダハムはびきのコロセアム（羽曳野市立総合スポーツセンター）"
+  ],
+  "city": "羽曳野",
+  "prefecture": "大阪府",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/613375",
+      "title": "ミクチャpresents Road to THE NEW BEGINNING | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

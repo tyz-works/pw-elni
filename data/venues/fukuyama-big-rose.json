@@ -1,0 +1,25 @@
+{
+  "slug": "fukuyama-big-rose",
+  "name": "広島県立ふくやま産業交流館（ビッグ・ローズ）",
+  "nameEn": null,
+  "aliases": [
+    "広島県立ふくやま産業交流館ビッグ・ローズ",
+    "広島県立ふくやま産業交流館ビッグ・ローズ Aホール",
+    "広島・広島県立ふくやま産業交流館(ビッグローズ)"
+  ],
+  "city": "広島",
+  "prefecture": "広島県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260429_hiroshima/",
+      "title": "STARDOM GW TOUR 2026 in FUKUYAMA | stardom",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.noah.co.jp/schedule/857/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

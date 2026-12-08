@@ -409,7 +409,7 @@ const CASES = [
     name: 'venueSlug と venueName の両方がある',
     expect: 'どちらか一方',
     mutate: (d) => {
-      const p = pickJson(join(d, 'events'));
+      const p = pickJson(join(d, 'events'), (e) => e.venueSlug !== null);
       const e = readJson(p);
       e.venueName = '未登録アリーナ';
       writeJson(p, e);

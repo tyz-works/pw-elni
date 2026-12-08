@@ -1,0 +1,18 @@
+{
+  "slug": "kobe-mikage-public-hall",
+  "name": "神戸市立御影公会堂",
+  "nameEn": null,
+  "aliases": [
+    "兵庫・神戸市立御影公会堂"
+  ],
+  "city": "神戸",
+  "prefecture": "兵庫県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260830_thearts/",
+      "title": "【他団体参戦】T-HEARTS『堀田祐美子 神戸初凱旋興行』 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

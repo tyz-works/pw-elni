@@ -452,3 +452,31 @@ for (const [finish, label] of [['反則', '反則'], ['場外カウント→リ�
     assert.equal(event.matches[0].result, null);
   });
 }
+
+// 「第0試合」は前座。スキーマの order は 1 以上なので、番号の外の試合として dark に振る
+// （新日本の第0試合と同じ扱い）。本戦の番号は公式のまま。
+test('第0試合は dark の 1 番にし、第1試合は card の 1 番のまま', () => {
+  const head = RESULT.split(DOM_MARK)[0];
+  const raw = `${head}${DOM_MARK}\n#\t第0試合　シングルマッチ　15分1本勝負\nL\tA\nR\tB\nT\t15\t00\nF\t引き分け\n#\t第1試合　シングルマッチ　20分1本勝負\nL\tC\nR\tD\nT\t6\t53\nF\tスモールパッケージホールド\n`;
+  const { event } = parse(raw, RESULT_TARGET);
+  assert.deepEqual(event.matches.map((m) => `${m.segment}:${m.order}`), ['dark:1', 'card:1']);
+});
+
+// 注記は公式の試合番号（第N試合）で引く。第0試合が dark の 1 番になっても、
+// 第1試合の王座戦の注記を第0試合に当てない。
+test('parse: 第0試合の結果は、第1試合の王座戦の注記から決めない', () => {
+  const raw = [
+    '開催日', '2026年6月12日（金）', '会場', '後楽園ホール', '大会情報', 'Information',
+    '第0試合 シングルマッチ', 'MUSASHI', '挑戦者X', '10', '分', '00', '秒', '体固め',
+    '第1試合 王座戦', '【第32代王者】MUSASHI', '挑戦者X【挑戦者】',
+    '※第32代王者・MUSASHIが防衛に成功。',
+    DOM_MARK,
+    '#\t第0試合 シングルマッチ', 'L\tMUSASHI', 'R\t挑戦者X', 'T\t10\t00', 'F\t体固め',
+    '#\t第1試合 王座戦', 'L\t【第32代王者】MUSASHI', 'R\t挑戦者X【挑戦者】', 'T\t10\t00', 'F\t体固め',
+    ARTICLE_MARK,
+  ].join('\n');
+  const { event } = parse(raw, { id: 'm1', url: 'https://www.all-japan.co.jp/match/1/', kind: 'result' });
+  const byKey = Object.fromEntries(event.matches.map((m) => [`${m.segment}:${m.order}`, m]));
+  assert.equal(byKey['dark:1'].result, null);
+  assert.equal(byKey['card:1'].result.winnerSideIndex, 0);
+});

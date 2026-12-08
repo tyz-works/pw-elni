@@ -1,0 +1,18 @@
+{
+  "slug": "amagasaki-baycom-gymnasium",
+  "name": "ベイコム総合体育館（尼崎市記念公園総合体育館）",
+  "nameEn": null,
+  "aliases": [
+    "兵庫・ベイコム総合体育館(尼崎市記念公園総合体育館)"
+  ],
+  "city": "尼崎",
+  "prefecture": "兵庫県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/621403",
+      "title": "NEW JAPAN CUP 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

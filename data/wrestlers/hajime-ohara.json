@@ -1,0 +1,27 @@
+{
+  "slug": "hajime-ohara",
+  "name": "大原はじめ",
+  "nameEn": "Hajime Ohara",
+  "aliases": [
+    "Hajime Ohara",
+    "オオハラ ハジメ"
+  ],
+  "realName": null,
+  "birthDate": "1984-07-24",
+  "birthplace": "神奈川県川崎市",
+  "debutDate": "2004-05-16",
+  "heightCm": 174,
+  "weightKg": 90,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/25/",
+      "title": "大原はじめ | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

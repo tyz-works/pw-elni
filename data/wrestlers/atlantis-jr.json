@@ -1,0 +1,26 @@
+{
+  "slug": "atlantis-jr",
+  "name": "アトランティス・ジュニア",
+  "nameEn": "Atlantis Jr.",
+  "aliases": [
+    "Atlantis Jr."
+  ],
+  "realName": null,
+  "birthDate": null,
+  "birthplace": "メキシコシティ",
+  "debutDate": "2019-01-11",
+  "heightCm": 182,
+  "weightKg": 86,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/180203",
+      "title": "アトランティス・ジュニア | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

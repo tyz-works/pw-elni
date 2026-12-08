@@ -1,0 +1,18 @@
+{
+  "slug": "kobe-geijutsu-center",
+  "name": "神戸芸術センター",
+  "nameEn": null,
+  "aliases": [
+    "兵庫・神戸芸術センター"
+  ],
+  "city": "神戸",
+  "prefecture": "兵庫県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260222_kobe/",
+      "title": "STARDOM in KOBE 2026 Feb. | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

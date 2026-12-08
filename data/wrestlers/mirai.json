@@ -1,0 +1,26 @@
+{
+  "slug": "mirai",
+  "name": "MIRAI",
+  "nameEn": "MIRAI",
+  "aliases": [
+    "ミライ"
+  ],
+  "realName": null,
+  "birthDate": "1999-12-03",
+  "birthplace": "岩手県宮古市",
+  "debutDate": "2019-05-03",
+  "heightCm": 163,
+  "weightKg": 60,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/451/",
+      "title": "MIRAI | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

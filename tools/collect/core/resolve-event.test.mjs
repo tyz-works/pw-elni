@@ -111,3 +111,15 @@ test('未登録の名前が両陣営に表記ゆれで入っても重複とし�
   const { duplicateNames } = run(raw({ matches: [match(1, ['謎 選手', '謎選手'], ['甲野 一'])] }));
   assert.equal(duplicateNames.length, 1);
 });
+
+// 先頭の陣営の人数だけで種類を決めると、1 対 3 のハンディキャップ戦が singles になり
+// 検証（singles は 2 陣営 × 各 1 名）に落ちて興行ごと書けなくなる。
+test('1 対 3 のハンディキャップ戦は singles にしない', () => {
+  const { event } = run(raw({ matches: [match(1, ['甲野 一'], ['乙野 二', '丙', '丁'])] }));
+  assert.equal(event.matches[0].matchType, 'multi-man');
+});
+
+test('1 対 1 は singles のまま', () => {
+  const { event } = run(raw({ matches: [match(1, ['甲野 一'], ['乙野 二'])] }));
+  assert.equal(event.matches[0].matchType, 'singles');
+});

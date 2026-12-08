@@ -5,9 +5,12 @@ import { matchLabel } from './match-label.mjs';
 
 const MATCH_TYPE_BY_SIZE = { 1: 'singles', 2: 'tag', 3: 'six-man-tag', 4: 'eight-man-tag' };
 
-function inferMatchType(sideCount, sizeOfFirstSide) {
+function inferMatchType(sideCount, sizeOfFirstSide, sizeOfSecondSide) {
   if (sideCount === 1) return 'battle-royal';
   if (sideCount > 2) return 'multi-man';
+  // 1 対 N のハンディキャップ戦を singles にすると、検証（singles は 2 陣営 × 各 1 名）に
+  // 落ちて興行ごと書けなくなる。シングルは相手も 1 名のときだけ。
+  if (sizeOfFirstSide === 1 && sizeOfSecondSide !== 1) return 'multi-man';
   return MATCH_TYPE_BY_SIZE[sizeOfFirstSide] ?? 'multi-man';
 }
 
@@ -69,7 +72,7 @@ export function resolveEvent(rawEvent, index, moveIndex, venueIndex, promotion, 
     // 陣営が 3 つ以上なら人数に関係なく multi-man。1 人ずつの 3 way を
     // singles にすると検証器に落とされる。
     const size = sides[0]?.wrestlerIds.length ?? 0;
-    const matchType = m.matchType ?? inferMatchType(sides.length, size);
+    const matchType = m.matchType ?? inferMatchType(sides.length, size, sides[1]?.wrestlerIds.length ?? 0);
 
     // 技名は完全一致だけで解決する。解決できなければ null。
     // 未登録の技を勝手に作らないのは選手と同じ方針（CLAUDE.md）。

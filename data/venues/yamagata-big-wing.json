@@ -2,7 +2,9 @@
   "slug": "yamagata-big-wing",
   "name": "山形ビッグウイング",
   "nameEn": null,
-  "aliases": [],
+  "aliases": [
+    "山形国際交流プラザ 山形ビッグウイング"
+  ],
   "city": "山形",
   "prefecture": "山形県",
   "capacity": null,

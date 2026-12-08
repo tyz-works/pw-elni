@@ -1,0 +1,18 @@
+{
+  "slug": "yokohama-arena",
+  "name": "横浜アリーナ",
+  "nameEn": null,
+  "aliases": [
+    "神奈川・横浜アリーナ"
+  ],
+  "city": "横浜",
+  "prefecture": "神奈川県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260426_yokohama/",
+      "title": "ミツカン フルーティス presents ALL STAR GRAND QUEENDOM 2026 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "tokyo-nippon-budokan",
+  "name": "日本武道館",
+  "nameEn": null,
+  "aliases": [
+    "東京・日本武道館"
+  ],
+  "city": "東京",
+  "prefecture": "東京都",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/744/",
+      "title": "LINEヤフー PRESENTS NOAH “THE NEW YEAR” 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

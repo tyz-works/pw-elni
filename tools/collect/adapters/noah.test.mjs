@@ -286,3 +286,13 @@ test('一覧から結果と今後の興行を分ける', async () => {
   // 一覧は 1 回ずつしか叩かない
   assert.equal(fetched.length, 2);
 });
+
+// 「with タダスケ」はセコンド。DOM では出場者と同じ要素に並ぶが、試合の出場者ではない
+// （DDT の「with …」ラベルと同じ扱い）。混ぜるとシングルが 2 対 1 名にならず検証に落ちる。
+test('セコンド（with …）は出場者に数えない', () => {
+  const raw = RAW.replace('陣営\t×\t架空二一子', '陣営\t×\t架空二一子\twith 架空セコンド');
+  assert.notEqual(raw, RAW);
+  const { event } = parse(raw, TARGET);
+  const m = cards(event).find((c) => c.sides.some((s) => s.names.includes('架空二一子')));
+  assert.deepEqual(m.sides[1].names, ['架空二一子']);
+});

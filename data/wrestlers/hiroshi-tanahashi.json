@@ -1,0 +1,27 @@
+{
+  "slug": "hiroshi-tanahashi",
+  "name": "棚橋弘至",
+  "nameEn": "Hiroshi Tanahashi",
+  "aliases": [
+    "棚橋 弘至",
+    "Hiroshi Tanahashi"
+  ],
+  "realName": null,
+  "birthDate": "1976-11-13",
+  "birthplace": "岐阜県大垣市",
+  "debutDate": "1999-10-10",
+  "heightCm": 181,
+  "weightKg": 101,
+  "status": "retired",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/693",
+      "title": "棚橋 弘至 | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

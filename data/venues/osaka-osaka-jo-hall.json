@@ -1,0 +1,18 @@
+{
+  "slug": "osaka-osaka-jo-hall",
+  "name": "大阪城ホール",
+  "nameEn": null,
+  "aliases": [
+    "大阪・大阪城ホール"
+  ],
+  "city": "大阪",
+  "prefecture": "大阪府",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/635006",
+      "title": "DOMINION 6.14 in OSAKA-JO HALL | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

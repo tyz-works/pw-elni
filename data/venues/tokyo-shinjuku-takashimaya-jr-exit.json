@@ -1,0 +1,18 @@
+{
+  "slug": "tokyo-shinjuku-takashimaya-jr-exit",
+  "name": "新宿高島屋1階JR口特設会場",
+  "nameEn": null,
+  "aliases": [
+    "東京・新宿高島屋1階JR口特設会場"
+  ],
+  "city": "東京",
+  "prefecture": "東京都",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/6a235de96a290b000258fc9f",
+      "title": "Dramatic Dream Takashimaya Vol.4 | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
