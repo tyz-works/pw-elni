@@ -107,7 +107,7 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
+      "timeLimitMinutes": null,
       "result": {
         "winnerSideIndex": 0,
         "decision": "submission",
@@ -245,7 +245,7 @@
         "durationSeconds": 898
       },
       "confirmed": true,
-      "notes": "※旋回式ブレーンバスター"
+      "notes": null
     },
     {
       "order": 7,
@@ -271,35 +271,6 @@
         "winnerSideIndex": 0,
         "decision": "pinfall",
         "finishMoveSlug": "wr",
-        "durationSeconds": 1366
-      },
-      "confirmed": true,
-      "notes": "※WR"
-    },
-    {
-      "order": 8,
-      "segment": "card",
-      "matchType": "singles",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "yuki-ueno"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "shunma-katsumata"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 30,
-      "result": {
-        "winnerSideIndex": 0,
-        "decision": "pinfall",
-        "finishMoveSlug": null,
         "durationSeconds": 1366
       },
       "confirmed": true,
