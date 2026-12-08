@@ -1,0 +1,26 @@
+{
+  "slug": "yo-hey",
+  "name": "YO-HEY",
+  "nameEn": "YO-HEY",
+  "aliases": [
+    "ヨーヘイ"
+  ],
+  "realName": null,
+  "birthDate": "1988-02-06",
+  "birthplace": "兵庫県養父市",
+  "debutDate": null,
+  "heightCm": 170,
+  "weightKg": 70,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/29/",
+      "title": "YO-HEY | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

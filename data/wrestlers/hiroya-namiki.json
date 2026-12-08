@@ -1,0 +1,27 @@
+{
+  "slug": "hiroya-namiki",
+  "name": "並木宏也",
+  "nameEn": "Hiroya Namiki",
+  "aliases": [
+    "Hiroya Namiki",
+    "ナミキ ヒロヤ"
+  ],
+  "realName": null,
+  "birthDate": "2002-06-01",
+  "birthplace": "埼玉県飯能市",
+  "debutDate": "2026-08-10",
+  "heightCm": 174,
+  "weightKg": 77,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/656/",
+      "title": "並木宏也 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

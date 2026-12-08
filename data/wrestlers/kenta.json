@@ -1,0 +1,26 @@
+{
+  "slug": "kenta",
+  "name": "KENTA",
+  "nameEn": "KENTA",
+  "aliases": [
+    "ケンタ"
+  ],
+  "realName": null,
+  "birthDate": "1981-03-12",
+  "birthplace": "埼玉県草加市",
+  "debutDate": "2000-05-24",
+  "heightCm": 174,
+  "weightKg": 85,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/228/",
+      "title": "KENTA | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "ozawa",
+  "name": "OZAWA",
+  "nameEn": "OZAWA",
+  "aliases": [
+    "オザワ"
+  ],
+  "realName": null,
+  "birthDate": "1996-10-23",
+  "birthplace": "静岡県静岡市",
+  "debutDate": "2022-09-15",
+  "heightCm": 181,
+  "weightKg": 93,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/272/",
+      "title": "OZAWA | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "atsushi-kotoge",
+  "name": "小峠篤司",
+  "nameEn": "Atsushi Kotoge",
+  "aliases": [
+    "Atsushi Kotoge",
+    "コトウゲ アツシ"
+  ],
+  "realName": null,
+  "birthDate": "1985-10-18",
+  "birthplace": "大阪府貝塚市",
+  "debutDate": "2005-04-29",
+  "heightCm": 177,
+  "weightKg": 83,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/13/",
+      "title": "小峠篤司 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

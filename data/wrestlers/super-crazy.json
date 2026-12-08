@@ -1,0 +1,26 @@
+{
+  "slug": "super-crazy",
+  "name": "スペル・クレイジー",
+  "nameEn": "Super Crazy",
+  "aliases": [
+    "Super Crazy"
+  ],
+  "realName": null,
+  "birthDate": "1974-12-03",
+  "birthplace": "メキシコ・トゥランシンゴ",
+  "debutDate": "1988-02-04",
+  "heightCm": 173,
+  "weightKg": 98,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/82/",
+      "title": "スペル・クレイジー | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

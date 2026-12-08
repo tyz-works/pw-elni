@@ -1,0 +1,26 @@
+{
+  "slug": "dragon-bane",
+  "name": "ドラゴン・ベイン",
+  "nameEn": "Dragon Bane",
+  "aliases": [
+    "Dragon Bane"
+  ],
+  "realName": null,
+  "birthDate": "1999-12-03",
+  "birthplace": "メキシコ・メキシコシティ",
+  "debutDate": "2012-12-12",
+  "heightCm": 172,
+  "weightKg": 85,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/85/",
+      "title": "ドラゴン・ベイン | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

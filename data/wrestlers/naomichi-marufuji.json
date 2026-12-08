@@ -1,22 +1,32 @@
 {
   "slug": "naomichi-marufuji",
   "name": "丸藤正道",
-  "nameEn": null,
-  "aliases": [],
+  "nameEn": "Naomichi Marufuji",
+  "aliases": [
+    "Naomichi Marufuji",
+    "マルフジ ナオミチ"
+  ],
   "realName": null,
-  "birthDate": null,
-  "birthplace": null,
-  "debutDate": null,
-  "heightCm": null,
-  "weightKg": null,
-  "status": "unknown",
-  "promotionSlugs": [],
+  "birthDate": "1979-09-26",
+  "birthplace": "埼玉県鴻巣市",
+  "debutDate": "1998-08-28",
+  "heightCm": 176,
+  "weightKg": 90,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
   "finishingMoveSlugs": [],
   "sources": [
     {
       "url": "https://www.njpw.co.jp/tournament/result/669559",
       "title": "タイチの学校プロレス２ | 新日本プロレス",
       "retrievedAt": "2026-10-18"
+    },
+    {
+      "url": "https://www.noah.co.jp/profile/12/",
+      "title": "丸藤正道 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

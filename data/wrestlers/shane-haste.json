@@ -1,0 +1,26 @@
+{
+  "slug": "shane-haste",
+  "name": "シェイン・ヘイスト",
+  "nameEn": "Shane Haste",
+  "aliases": [
+    "Shane Haste"
+  ],
+  "realName": null,
+  "birthDate": "1985-09-24",
+  "birthplace": "オーストラリア・パース",
+  "debutDate": "2003-02-22",
+  "heightCm": 189,
+  "weightKg": 103,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/632/",
+      "title": "シェイン・ヘイスト | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

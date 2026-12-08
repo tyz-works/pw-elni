@@ -1,0 +1,26 @@
+{
+  "slug": "kai-fujimura",
+  "name": "カイ・フジムラ",
+  "nameEn": "Kai Fujimura",
+  "aliases": [
+    "Kai Fujimura"
+  ],
+  "realName": null,
+  "birthDate": "1995-03-29",
+  "birthplace": "福岡県福岡市",
+  "debutDate": "2019-07-02",
+  "heightCm": 171,
+  "weightKg": 80,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/147/",
+      "title": "カイ・フジムラ | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

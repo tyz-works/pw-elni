@@ -1,0 +1,21 @@
+{
+  "slug": "noah",
+  "name": "プロレスリング・ノア",
+  "nameEn": "Pro Wrestling NOAH",
+  "shortName": "NOAH",
+  "foundedDate": null,
+  "officialUrl": "https://www.noah.co.jp/",
+  "description": "GHCヘビー級王座を頂点とするプロレス団体。大会は株式会社CyberFightが主催する。",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/",
+      "title": "プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.noah.co.jp/schedule/913/",
+      "title": "LEGACY RISE 2026 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

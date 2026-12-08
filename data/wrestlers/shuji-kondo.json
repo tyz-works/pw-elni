@@ -1,0 +1,27 @@
+{
+  "slug": "shuji-kondo",
+  "name": "近藤修司",
+  "nameEn": "Kondo Shuji",
+  "aliases": [
+    "Kondo Shuji",
+    "コンドウ シュウジ"
+  ],
+  "realName": null,
+  "birthDate": "1978-01-21",
+  "birthplace": "静岡県富士市",
+  "debutDate": null,
+  "heightCm": 172,
+  "weightKg": 95,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/244/",
+      "title": "近藤修司 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "yuto-koyanagi",
+  "name": "小柳勇斗",
+  "nameEn": "Yuto Koyanagi",
+  "aliases": [
+    "Yuto Koyanagi",
+    "コヤナギ ユウト"
+  ],
+  "realName": null,
+  "birthDate": "2000-03-17",
+  "birthplace": "神奈川県秦野市",
+  "debutDate": "2025-12-07",
+  "heightCm": 173,
+  "weightKg": 81,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/594/",
+      "title": "小柳勇斗 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

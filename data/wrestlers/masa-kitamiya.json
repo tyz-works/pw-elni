@@ -1,0 +1,27 @@
+{
+  "slug": "masa-kitamiya",
+  "name": "マサ北宮",
+  "nameEn": "Masa Kitamiya",
+  "aliases": [
+    "Masa Kitamiya",
+    "マサ キタミヤ"
+  ],
+  "realName": null,
+  "birthDate": "1988-10-27",
+  "birthplace": "富山県砺波市",
+  "debutDate": "2011-09-25",
+  "heightCm": 172,
+  "weightKg": 103,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/11/",
+      "title": "マサ北宮 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
