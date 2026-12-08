@@ -69,3 +69,15 @@ test('胴締めスリーパーホールドによりTKO → knockout', () => {
   assert.equal(decisionFrom('胴締めスリーパーホールドによりTKO'), 'knockout');
   assert.equal(decisionFrom('アームロックによりレフェリーストップ'), 'knockout');
 });
+
+// 逆エビ固めはボストンクラブ系の関節技。矢印でつながる場合は末尾を採る既存規則のまま。
+test('逆エビ固めは submission', () => {
+  assert.equal(decisionFrom('逆エビ固め'), 'submission');
+  assert.equal(decisionFrom('逆エビ固め→体固め'), 'pinfall');
+});
+
+// 全角数字は NFKC で半角に揃えてから判定する。
+test('足４の字固め（全角数字）は submission', () => {
+  assert.equal(decisionFrom('足４の字固め'), 'submission');
+  assert.equal(decisionFrom('足4の字固め'), 'submission');
+});

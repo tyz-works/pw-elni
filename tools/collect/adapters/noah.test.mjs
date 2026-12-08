@@ -126,12 +126,11 @@ test('種類が判断できない決まり手は unknown にする', () => {
 });
 
 // 決着の語彙は core/decision.mjs に任せる（団体をまたいで同じ扱い）。逆エビ固めは
-// core が既存データ 17 件の扱いを決めるまで pinfall。noah 独自の例外は持たない。
-// 全角「足４の字固め」は core の語彙（半角 4）に当たらず pinfall になる（core は直さない）。
-test('逆エビ固めは core の扱い（pinfall）に従う', () => {
+// ボストンクラブ系と同じ submission。noah 独自の例外は持たない。
+test('逆エビ固めは core の扱い（submission）に従う', () => {
   const { event } = parse(RAW, TARGET);
   assert.equal(cards(event)[4].result.decision, decisionFrom('逆エビ固め'));
-  assert.equal(cards(event)[4].result.decision, 'pinfall');
+  assert.equal(cards(event)[4].result.decision, 'submission');
 });
 
 // フォールごとの経過が並ぶ。総時間も最終の決着の種類も 1 つの値としては
