@@ -38,3 +38,34 @@ test('無効試合は no-contest', () => {
   assert.equal(decisionFrom('無効試合'), 'no-contest');
   assert.equal(decisionFrom('ノーコンテスト'), 'no-contest');
 });
+
+// 関節技・絞め技の名前は「固め」「ホールド」で終わる。フォール系の語で
+// 先に拾うと pinfall になり、data/ の手入力（submission）と毎回食い違う。
+test('関節技・絞め技は「固め」「ホールド」で終わっても submission', () => {
+  for (const t of ['腕ひしぎ逆十字固め', 'サソリ固め', '脇固め',
+    'スリーパーホールド・ウィズ・アナル', 'クロス式アンクルホールド']) {
+    assert.equal(decisionFrom(t), 'submission', t);
+  }
+});
+
+test('片エビ固め・横入り式エビ固めはフォールのまま pinfall', () => {
+  assert.equal(decisionFrom('片エビ固め'), 'pinfall');
+  assert.equal(decisionFrom('横入り式エビ固め'), 'pinfall');
+  assert.equal(decisionFrom('外道クラッチ'), 'pinfall');
+});
+
+// レフェリーが止めたあとフォールで決まる表記。先頭の TKO で拾うと knockout。
+test('→ で連なるときは最後の決着を採る', () => {
+  assert.equal(decisionFrom('TKO→片エビ固め'), 'pinfall');
+  assert.equal(decisionFrom('腕ひしぎ逆十字固め→レフェリーストップ'), 'knockout');
+});
+
+test('→ があっても決着なしの語が優先', () => {
+  assert.equal(decisionFrom('両者リングアウト→試合続行'), 'draw');
+});
+
+// 関節技で止められた TKO は knockout。関節技の語を先に見ると submission に悪化する。
+test('胴締めスリーパーホールドによりTKO → knockout', () => {
+  assert.equal(decisionFrom('胴締めスリーパーホールドによりTKO'), 'knockout');
+  assert.equal(decisionFrom('アームロックによりレフェリーストップ'), 'knockout');
+});
