@@ -401,3 +401,40 @@ test('日時・日程のラベルが無いページは、公式のパンくず�
   const { event } = parse(raw, { id: 'x', url: 'https://example.test/event/x/', kind: 'schedule' });
   assert.equal(event.name, 'STARDOM in OSAKA 2027 Feb.');
 });
+
+// 【他団体参戦】【他団体】【他団体出場】【海外遠征】【JTO】の見出しは、スターダムの興行
+// としてではなく「他団体参戦」の印を付けて置く（試合は載らない）。
+test('【他団体参戦】のページは externalEvent: true の興行として返す（試合は無い）', () => {
+  const { event, unparsed } = parse(fixture('other-promotion-sample.txt'), TARGET);
+  assert.equal(event.name, '【他団体参戦】WRESTLE KINGDOM 20 in 東京ドーム');
+  assert.equal(event.externalEvent, true);
+  assert.equal(event.date, '2026-01-04');
+  assert.equal(event.venueName, '東京ドーム');
+  assert.deepEqual(event.matches, []);
+  assert.equal(unparsed.length, 0);
+});
+
+test('【JTO】【他団体】【他団体出場】【海外遠征】も他団体参戦の印を付ける', () => {
+  for (const tag of ['JTO', '他団体', '他団体出場', '海外遠征', '他団体参戦']) {
+    const raw = fixture('other-promotion-sample.txt').replaceAll('【他団体参戦】', `【${tag}】`);
+    assert.equal(parse(raw, TARGET).event.externalEvent, true, tag);
+  }
+});
+
+test('印の無い興行には externalEvent を付けない', () => {
+  assert.equal(parse(RAW, TARGET).event.externalEvent, undefined);
+});
+
+// 記者会見・ファンミーティング・撮影会など、試合の無い結果ページは興行として入れない。
+test('試合の無い結果ページ（印も無い）は興行として返さず、理由を返す', () => {
+  const r = parse(fixture('no-match-sample.txt'), TARGET);
+  assert.equal(r.event, null);
+  assert.equal(r.skipped, 'no-matches');
+});
+
+// 開催前の興行は日時・会場だけで公開してよい（CLAUDE.md）。
+test('試合の無い開催前ページは今までどおり興行として返す', () => {
+  const r = parse(fixture('no-match-sample.txt'), { ...TARGET, kind: 'schedule' });
+  assert.equal(r.event.name, 'STARDOM Fan Meeting 2026 in HAMAMATSU');
+  assert.equal(r.skipped, undefined);
+});

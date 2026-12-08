@@ -361,6 +361,16 @@ const CASES = [
     },
   },
   {
+    name: 'externalEvent が true 以外（false は置かない。本興行はキーごと無い）',
+    expect: 'スキーマ違反',
+    mutate: (d) => {
+      const p = pickJson(join(d, 'events'));
+      const e = readJson(p);
+      e.externalEvent = false;
+      writeJson(p, e);
+    },
+  },
+  {
     name: 'venueSlug と venueName の両方がある',
     expect: 'どちらか一方',
     mutate: (d) => {
@@ -407,6 +417,16 @@ test('通るべき: 未登録の選手と会場を名前で持つ興行', () => 
     writeJson(p, e);
   });
   assert.equal(code, 0, `未登録の名前が落ちている:\n${out}`);
+});
+
+test('通るべき: 他団体参戦の印（externalEvent: true）がある興行', () => {
+  const { code, out } = runWithMutation((d) => {
+    const p = pickJson(join(d, 'events'));
+    const e = readJson(p);
+    e.externalEvent = true;
+    writeJson(p, e);
+  });
+  assert.equal(code, 0, `他団体参戦の印が落ちている:\n${out}`);
 });
 
 test('落ちるべき: 登録済み slug の孤立参照は名前が使えるようになっても落とす', () => {

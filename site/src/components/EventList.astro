@@ -32,6 +32,7 @@ const {
           <li class="card">
             <a href={`/events/${e.eventId}`}>{e.name}</a>
             {!e.confirmed && <> <span class="badge unconfirmed">未発表</span></>}
+            {e.externalEvent && <> <span class="badge external">他団体参戦</span></>}
             <p class="meta">
               {formatDate(e.date)}
               {e.bellTime && <> {e.bellTime} 開始</>}
@@ -39,7 +40,7 @@ const {
               {showPromotion && promotion && <> ／ {promotion.shortName ?? promotion.name}</>}
             </p>
             <p class="meta">
-              {e.matches.length > 0 ? `全${e.matches.length}試合` : '対戦カード未発表'}
+              {e.matches.length > 0 ? `全${e.matches.length}試合` : e.externalEvent ? '試合の記載なし' : '対戦カード未発表'}
             </p>
           </li>
         );

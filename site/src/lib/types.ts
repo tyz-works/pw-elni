@@ -116,6 +116,8 @@ export interface PWEvent {
   venueName?: string;
   attendance: number | null;
   confirmed: boolean;
+  /** 他団体参戦の印（本興行には無い）。サイトでは「他団体参戦」と表示する */
+  externalEvent?: true;
   matches: Match[];
   officialUrl: string | null;
   sources: Source[];

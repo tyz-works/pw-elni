@@ -3,6 +3,7 @@
 // 「試合レポートを見る」が入る。ブロックの切り方はこちらを使う。
 import { decisionFrom } from '../core/decision.mjs';
 import { sinceFromEnv, monthsFrom } from '../core/since.mjs';
+import { isExternalName } from '../core/external.mjs';
 
 export const PROMOTION = 'stardom';
 
@@ -108,7 +109,15 @@ export function fetchRaw(fetcher, target) {
  */
 export function parse(raw, target) {
   const parsed = parseResult(raw, target);
-  if (target.kind !== 'schedule') return parsed;
+  if (target.kind !== 'schedule') {
+    // 試合の載っていない結果ページ（記者会見・ファンミーティング・撮影会など）は
+    // 興行として入れない。他団体参戦の印があるものは試合が載らないのが普通なので入れる。
+    // 取りこぼし（unparsed）が残るものは試合があるはずなので、ここでは落とさない。
+    if (!parsed.event.matches.length && !parsed.event.externalEvent && !parsed.unparsed.length) {
+      return { event: null, unparsed: [], skipped: 'no-matches' };
+    }
+    return parsed;
+  }
 
   // 開催前。日時・会場・大会名は同じ書式で載る。カードは第N試合の番号を
   // 持たないので、ページに載っている順に番号を振る。番号が結果ページと
@@ -228,6 +237,7 @@ function parseResult(raw, target) {
     sources: [],       // run.mjs が retrievedAt 付きで足す
     matches,
   };
+  if (isExternalName(event.name)) event.externalEvent = true;
   return { event, unparsed };
 }
 

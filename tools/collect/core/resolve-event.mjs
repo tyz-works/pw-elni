@@ -119,6 +119,8 @@ export function resolveEvent(rawEvent, index, moveIndex, venueIndex, promotion, 
     ...(!venueSlug && rawVenue ? { venueName: rawVenue } : {}),
     attendance: rawEvent.attendance,
     confirmed: rawEvent.confirmed,
+    // 他団体参戦の印。ある興行にだけ置く（他のファイルに余計なキーを足さない）
+    ...(rawEvent.externalEvent === true ? { externalEvent: true } : {}),
     matches: written,
     officialUrl: rawEvent.officialUrl,
     sources: rawEvent.sources,

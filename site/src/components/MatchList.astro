@@ -6,9 +6,11 @@ interface Props {
   matches: Match[];
   wrestlerBySlug: Map<string, Wrestler>;
   moveBySlug: Map<string, Move>;
+  /** 他団体参戦の興行（試合は載らないので「未発表」とは言わない） */
+  external?: boolean;
 }
 
-const { matches, wrestlerBySlug, moveBySlug } = Astro.props;
+const { matches, wrestlerBySlug, moveBySlug, external = false } = Astro.props;
 
 // ダークマッチは公式の試合番号の外にあり、本戦の前に行われる。
 // order は segment ごとの連番なので、まず segment で分けてから並べる。
@@ -25,7 +27,7 @@ const orderLabel = (m: Match) =>
 
 {
   ordered.length === 0 ? (
-    <p class="empty">対戦カードは未発表です。</p>
+    <p class="empty">{external ? '他団体の興行への参戦のため、この団体の公式サイトに試合の記載はありません。' : '対戦カードは未発表です。'}</p>
   ) : (
     <ol class="matches">
       {ordered.map((m) => {

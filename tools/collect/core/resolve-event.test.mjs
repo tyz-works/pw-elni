@@ -68,6 +68,11 @@ test('未登録の会場は名前のまま置く（venueSlug は null）。会�
   assert.deepEqual(unresolved.map((u) => u.name), ['会場: 未登録アリーナ']);
 });
 
+test('他団体参戦の印は、ある興行にだけ externalEvent: true として置く', () => {
+  assert.equal(run(raw({ externalEvent: true })).event.externalEvent, true);
+  assert.equal('externalEvent' in run(raw()).event, false);
+});
+
 test('登録済みの会場は slug で、venueName のキーは付けない', () => {
   const { event } = run(raw());
   assert.equal(event.venueSlug, 'tokyo-hall');
