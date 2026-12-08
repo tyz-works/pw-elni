@@ -30,6 +30,15 @@ const CARD_END = '試合詳細を見る';
 // 「12分45秒 サンプルロック」
 const CARD_TIME = /^(\d+)分(\d+)秒\s*(.*)$/;
 
+// 「⒑分59秒」のように分が丸数字（⒈〜⒛）で載ることがある。
+const toDigits = (l) => l.replace(/[⒈-⒛]/g, (c) => String(c.charCodeAt(0) - 0x2487));
+
+// 注記「※6度目の防衛戦」「※石森＆ティタンが新王者となる。」。選手名ではない。
+const CARD_NOTE = /^※/;
+
+// 時間の無い試合の決まり手は「技名→フォール」の形で載る。
+const CARD_FINISH_ARROW = /→/;
+
 // 星取「（1勝0敗＝2点）」。選手名ではない。
 // 閉じ括弧の後ろにアイコン由来の文字が付くことがある（「（3勝6敗＝6点）i」）。
 // 行末で縛らず、括弧で始まることで判定する。
@@ -301,6 +310,71 @@ function cardBlocks(lines) {
   return blocks;
 }
 
+// 見出しの次にある 1 行だけの段落は、試合名・ルール名（「Relevos Increibles」
+// 「IWGP女子選手権」「蛍光灯IPPON地獄」…）で、選手名ではない。
+// 語彙で決めない（試合名は興行ごとに増える）。構造で決める:
+// 選手名は 1 段落に連なる（2 行以上）。後ろに 2 行以上の段落があるときだけ、
+// 先頭の 1 行を試合名とみなす。名前が 1 行ずつ空行で区切られたカードでは
+// どの段落も 1 行なので、何も落とさない。
+// 取り違えても安全側に倒れる: 選手名を落とせば LLM の名前が「カードに無い」
+// ことになり、その試合は検算で弾かれる。
+function titleLine(rest) {
+  const paragraphs = [];
+  let cur = [];
+  for (const l of rest) {
+    if (l) cur.push(l);
+    else if (cur.length) { paragraphs.push(cur); cur = []; }
+  }
+  if (cur.length) paragraphs.push(cur);
+  const [first, ...later] = paragraphs;
+  if (!first || first.length !== 1) return null;
+  if (CARD_LABEL.test(first[0]) || CARD_RECORD.test(first[0]) || CARD_NOTE.test(first[0])) return null;
+  return later.some((p) => p.length >= 2) ? first[0] : null;
+}
+
+// 時間の行が無い試合で、末尾の 1 行が決まり手か選手名かを決める。
+// 「→」を含む行は決まり手。含まない行（「ドラゴンスリーパー」）は、人数が
+// 構造から決まるときだけ決まり手とみなす:
+//  - 試合名が「シングルマッチ」「N人タッグマッチ」: その人数を 1 行超えた分
+//  - ＜王者＞＜挑戦者＞の節が同じ人数で並ぶ王座戦: 最後の節が他の節を 1 行超えた分
+// どちらにも当たらなければ選手名のまま残す（決まり手を名前に混ぜるほうが、
+// 名前を決まり手に取り違えるより検算で弾かれて安全）。
+function splitUntimedTail(candidates, label, beforeTime) {
+  const arrow = candidates.filter((l) => CARD_FINISH_ARROW.test(l));
+  if (arrow.length === 1) {
+    return { names: candidates.filter((l) => l !== arrow[0]), tail: arrow[0] };
+  }
+  if (arrow.length > 1) return { names: candidates, tail: null };
+
+  const last = candidates.at(-1);
+  if (last === undefined) return { names: candidates, tail: null };
+  const size = expectedSize(label, beforeTime);
+  if (size !== null && candidates.length === size + 1) {
+    return { names: candidates.slice(0, -1), tail: last };
+  }
+  return { names: candidates, tail: null };
+}
+
+function expectedSize(label, beforeTime) {
+  if (label) {
+    if (/^シングルマッチ/.test(label)) return 2;
+    const m = /^(\d+)人タッグマッチ/.exec(label);
+    if (m) return Number(m[1]);
+  }
+  // ＜…＞で始まる節の人数。最後の節だけが 1 行多いとき、全体の人数は他の節 × 節数。
+  const sections = [];
+  for (const l of beforeTime) {
+    if (CARD_LABEL.test(l)) sections.push([]);
+    else if (sections.length && !CARD_RECORD.test(l) && !CARD_NOTE.test(l)) sections.at(-1).push(l);
+  }
+  if (sections.length >= 2) {
+    const sizes = sections.map((s) => s.length);
+    const head = sizes.slice(0, -1);
+    if (head.every((n) => n === head[0]) && sizes.at(-1) === head[0] + 1) return head[0] * sections.length;
+  }
+  return null;
+}
+
 // カードから決定論的に取れるもの。陣営の分かれ目と勝敗は書かれていない
 // （VS も ＆ も ○● も無く、選手名が平坦に並ぶだけ）。そこは LLM に回す。
 function parseCard(lines) {
@@ -311,16 +385,23 @@ function parseCard(lines) {
     const hm = CARD_HEAD.exec(head);
     if (!hm) continue; // セレモニーなど試合でない項目
 
-    const body = block.slice(block.indexOf(head) + 1).filter(Boolean);
-    const timeIdx = body.findIndex((l) => CARD_TIME.test(l));
-    const tm = timeIdx === -1 ? null : CARD_TIME.exec(body[timeIdx]);
+    const rest = block.slice(block.indexOf(head) + 1);
+    const body = rest.filter(Boolean);
+    const timeIdx = body.findIndex((l) => CARD_TIME.test(toDigits(l)));
+    const tm = timeIdx === -1 ? null : CARD_TIME.exec(toDigits(body[timeIdx]));
 
     const beforeTime = body.slice(0, timeIdx === -1 ? undefined : timeIdx);
     const subtitle = beforeTime.find((l) => CARD_SUBTITLE.test(l)) ?? null;
 
-    const names = beforeTime.filter(
-      (l) => !CARD_RECORD.test(l) && !CARD_LABEL.test(l) && !CARD_SUBTITLE.test(l),
+    const label = titleLine(rest);
+    const candidates = beforeTime.filter(
+      (l) => l !== label && !CARD_RECORD.test(l) && !CARD_LABEL.test(l) && !CARD_SUBTITLE.test(l)
+        && !CARD_NOTE.test(l),
     );
+
+    // 時間の行が無い試合（海外興行など）は、決まり手が名前の後ろに単独の行で来る。
+    const { names, tail } = timeIdx === -1 ? splitUntimedTail(candidates, label, beforeTime) : { names: candidates, tail: null };
+    const finishText = tm ? (tm[3] || null) : tail;
 
     // 「第0試合」は前座。開催前カードと同じく dark に振る（order は 1 以上）。
     const num = Number(hm[1]);
@@ -340,7 +421,7 @@ function parseCard(lines) {
       subtitle,
       names,
       durationSeconds: tm ? Number(tm[1]) * 60 + Number(tm[2]) : null,
-      finishText: tm ? (tm[3] || null) : null,
+      finishText,
     });
   }
   return out;
