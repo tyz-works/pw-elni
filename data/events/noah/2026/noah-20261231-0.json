@@ -12,92 +12,20 @@
   "matches": [
     {
       "order": 1,
-      "segment": "card",
-      "matchType": "singles",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "tetsuya-naito"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "kaito-kiyomiya"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": "GHCヘビー級選手権試合",
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": null
-    },
-    {
-      "order": 2,
-      "segment": "card",
-      "matchType": "singles",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "kai-fujimura"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "daiki-odashima"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": "GHCジュニアヘビー級選手権試合",
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": null
-    },
-    {
-      "order": 4,
-      "segment": "card",
+      "segment": "dark",
       "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
-            "manabu-soya",
-            "yuki-iino"
+            "yuto-koyanagi",
+            "hiroto-tsuruya"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "dragon-bane",
-            "alpha-wolf"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": "GHCタッグ選手権試合",
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": null
-    },
-    {
-      "order": 5,
-      "segment": "card",
-      "matchType": "singles",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "ozawa"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "yoshi-tatsu"
+            "ryusei",
+            "hiroya-namiki"
           ],
           "teamName": null
         }
@@ -109,31 +37,7 @@
       "notes": null
     },
     {
-      "order": 6,
-      "segment": "card",
-      "matchType": "singles",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "tetsuya-endo"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "ulka-sasaki"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": "GHC200選手権試合",
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": null
-    },
-    {
-      "order": 9,
+      "order": 2,
       "segment": "card",
       "matchType": "multi-man",
       "sides": [
@@ -199,26 +103,122 @@
       "notes": null
     },
     {
-      "order": 11,
+      "order": 5,
       "segment": "card",
-      "matchType": "tag",
+      "matchType": "singles",
       "sides": [
         {
           "wrestlerIds": [
-            "yuto-koyanagi",
-            "hiroto-tsuruya"
+            "tetsuya-endo"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "ryusei",
-            "hiroya-namiki"
+            "ulka-sasaki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "GHC200選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ozawa"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yoshi-tatsu"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "manabu-soya",
+            "yuki-iino"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "dragon-bane",
+            "alpha-wolf"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "GHCタッグ選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 9,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kai-fujimura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daiki-odashima"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "GHCジュニアヘビー級選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 10,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tetsuya-naito"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kaito-kiyomiya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "GHCヘビー級選手権試合",
       "timeLimitMinutes": null,
       "result": null,
       "confirmed": true,

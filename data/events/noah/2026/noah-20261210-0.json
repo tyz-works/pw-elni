@@ -11,23 +11,51 @@
   "confirmed": true,
   "matches": [
     {
-      "order": 2,
+      "order": 1,
       "segment": "card",
-      "matchType": "six-man-tag",
+      "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
-            "shuhei-taniguchi",
-            "naomichi-marufuji",
-            "muhammad-yone"
+            "kenta",
+            "tetsuya-endo"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "masa-kitamiya",
-            "takashi-sugiura",
-            "tadasuke"
+            "atsushi-kotoge",
+            "hiroya-namiki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kazuyuki-fujita"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "alejandro"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "black-mensore"
           ],
           "teamName": null
         }
@@ -45,15 +73,15 @@
       "sides": [
         {
           "wrestlerIds": [
-            "tetsuya-naito",
-            "bushi"
+            "manabu-soya",
+            "yuki-iino"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "kaito-kiyomiya",
-            "hiroto-tsuruya"
+            "yoshiki-inamura",
+            "super-crazy"
           ],
           "teamName": null
         }
@@ -95,15 +123,15 @@
       "sides": [
         {
           "wrestlerIds": [
-            "manabu-soya",
-            "yuki-iino"
+            "tetsuya-naito",
+            "bushi"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "yoshiki-inamura",
-            "super-crazy"
+            "kaito-kiyomiya",
+            "hiroto-tsuruya"
           ],
           "teamName": null
         }
@@ -117,49 +145,21 @@
     {
       "order": 6,
       "segment": "card",
-      "matchType": "multi-man",
+      "matchType": "six-man-tag",
       "sides": [
         {
           "wrestlerIds": [
-            "kazuyuki-fujita"
+            "shuhei-taniguchi",
+            "naomichi-marufuji",
+            "muhammad-yone"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "alejandro"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "black-mensore"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": null
-    },
-    {
-      "order": 7,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "kenta",
-            "tetsuya-endo"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "atsushi-kotoge",
-            "hiroya-namiki"
+            "masa-kitamiya",
+            "takashi-sugiura",
+            "tadasuke"
           ],
           "teamName": null
         }

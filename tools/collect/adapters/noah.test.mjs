@@ -6,6 +6,7 @@ import { parse, listTargets, renderCardSection, fetchRaw, fetcherOptions, PROMOT
 
 const fixture = (name) => readFileSync(new URL(`../__fixtures__/noah/${name}`, import.meta.url), 'utf8');
 const RAW = fixture('result-sample.txt');
+const cards = (event) => event.matches.filter((m) => m.segment === 'card');
 const TARGET = { id: '900', url: 'https://example.test/schedule/900/', kind: 'result' };
 
 test('団体 slug と取得ロケール', () => {
@@ -42,7 +43,7 @@ test('開場の行に注記が続いても時刻を取る', () => {
 // 「サンプルイベント」は 1 人だけの出演告知。
 test('休憩中と出演告知は試合にしない', () => {
   const { event } = parse(RAW, TARGET);
-  assert.deepEqual(event.matches.map((m) => m.order), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(cards(event).map((m) => m.order), [1, 2, 3, 4, 5, 6, 7]);
   assert.equal(event.matches.every((m) => m.sides.length >= 2), true);
 });
 
@@ -55,69 +56,83 @@ test('結果ページでは 1 人だけの出演告知を取りこぼしとし�
 
 test('シングルの陣営・勝者・時間・決まり手を取る', () => {
   const { event } = parse(RAW, TARGET);
-  assert.deepEqual(event.matches[0].sides, [
+  assert.deepEqual(cards(event)[0].sides, [
     { names: ['架空十三子'], teamName: null },
     { names: ['架空十四子'], teamName: null },
   ]);
-  assert.deepEqual(event.matches[0].result, {
+  assert.deepEqual(cards(event)[0].result, {
     winnerSideIndex: 1, decision: 'pinfall', finishText: '体固め', durationSeconds: 421,
   });
-  assert.equal(event.matches[0].segment, 'card');
+  assert.equal(cards(event)[0].segment, 'card');
+});
+
+// 公式の掲載順はメインが先頭、ダークマッチが末尾。開催順（ダークマッチ → 第 1 試合 → メイン）に
+// 直し、order は segment ごとの連番にする。
+test('掲載順を反転し、ダークマッチは dark に別連番で振る', () => {
+  const { event } = parse(RAW, TARGET);
+  assert.deepEqual(event.matches.map((m) => [m.segment, m.order]), [
+    ['dark', 1], ['card', 1], ['card', 2], ['card', 3], ['card', 4], ['card', 5], ['card', 6], ['card', 7],
+  ]);
+  // 掲載の末尾側（ダークマッチの手前・十三子）が第 1 試合、先頭（二二子の引き分け）がメイン
+  assert.deepEqual(event.matches[0].sides.map((s) => s.names), [['架空二四子'], ['架空二五子']]);
+  assert.deepEqual(cards(event)[0].sides.map((s) => s.names), [['架空十三子'], ['架空十四子']]);
+  assert.deepEqual(cards(event)[6].sides.map((s) => s.names), [['架空二二子'], ['架空二三子']]);
+  assert.equal(event.matches[0].result.winnerSideIndex, 0);
 });
 
 // 公式は 3 分未満を「193秒」と秒だけで書く。
 test('秒だけの時間を読む', () => {
   const { event } = parse(RAW, TARGET);
-  assert.equal(event.matches[1].result.durationSeconds, 193);
+  assert.equal(cards(event)[1].result.durationSeconds, 193);
   // ※の注記は決まり手ではない
-  assert.equal(event.matches[1].result.finishText, '架空トルネードクラッチ');
+  assert.equal(cards(event)[1].result.finishText, '架空トルネードクラッチ');
 });
 
 test('王座戦の名前と制限時間を見出しから取る', () => {
   const { event } = parse(RAW, TARGET);
-  assert.equal(event.matches[1].titleName, 'サンプル選手権試合');
-  assert.equal(event.matches[1].timeLimitMinutes, 30);
-  assert.equal(event.matches[0].titleName, null);
-  assert.equal(event.matches[0].timeLimitMinutes, null);
+  assert.equal(cards(event)[1].titleName, 'サンプル選手権試合');
+  assert.equal(cards(event)[1].timeLimitMinutes, 30);
+  assert.equal(cards(event)[0].titleName, null);
+  assert.equal(cards(event)[0].timeLimitMinutes, null);
 });
 
 // タッグでは決めた 1 人にしか ○ が付かない。陣営の印は陣営内の全員から拾う。
 test('タッグは ○ が 1 人でも陣営ごとの勝者にする', () => {
   const { event } = parse(RAW, TARGET);
-  assert.deepEqual(event.matches[2].sides.map((s) => s.names), [
+  assert.deepEqual(cards(event)[2].sides.map((s) => s.names), [
     ['架空一郎', '架空二郎'],
     ['架空三郎', '架空四郎'],
   ]);
-  assert.equal(event.matches[2].result.winnerSideIndex, 1);
+  assert.equal(cards(event)[2].result.winnerSideIndex, 1);
 });
 
 // 「技名 → フォールの種類」。技名は finishText、種類は decision に使う。
 test('矢印の左を技名、右を決着の種類にする', () => {
   const { event } = parse(RAW, TARGET);
-  assert.equal(event.matches[2].result.finishText, '架空パイルドライバー');
-  assert.equal(event.matches[2].result.decision, 'pinfall');
-  assert.equal(event.matches[2].result.durationSeconds, 675);
+  assert.equal(cards(event)[2].result.finishText, '架空パイルドライバー');
+  assert.equal(cards(event)[2].result.decision, 'pinfall');
+  assert.equal(cards(event)[2].result.durationSeconds, 675);
 });
 
 // 技名だけで種類が分からないものは unknown。推測で pinfall にしない。
 test('種類が判断できない決まり手は unknown にする', () => {
   const { event } = parse(RAW, TARGET);
-  assert.equal(event.matches[3].result.decision, 'unknown');
-  assert.equal(event.matches[3].result.winnerSideIndex, 0, '勝敗は ○ から取れる');
-  assert.equal(event.matches[3].result.finishText, '架空ロック');
+  assert.equal(cards(event)[3].result.decision, 'unknown');
+  assert.equal(cards(event)[3].result.winnerSideIndex, 0, '勝敗は ○ から取れる');
+  assert.equal(cards(event)[3].result.finishText, '架空ロック');
 });
 
 // 「固め」でフォールと誤判定される関節技を拾う。
 test('逆エビ固めはサブミッションにする', () => {
   const { event } = parse(RAW, TARGET);
-  assert.equal(event.matches[4].result.decision, 'submission');
+  assert.equal(cards(event)[4].result.decision, 'submission');
 });
 
 // フォールごとの経過が並ぶ。総時間も最終の決着の種類も 1 つの値としては
 // 載らないので、推測せず null / unknown にする。勝敗は ○× から取る。
 test('アイアンマンマッチは時間と決着を推測しない', () => {
   const { event } = parse(RAW, TARGET);
-  const m = event.matches[5];
+  const m = cards(event)[5];
   assert.equal(m.timeLimitMinutes, 60);
   assert.equal(m.titleName, null, '挑戦者決定戦は王座戦ではない');
   assert.deepEqual(m.result, {
@@ -129,7 +144,7 @@ test('アイアンマンマッチは時間と決着を推測しない', () => {
 // 勝者の印が無ければ勝者なしの引き分けとして読む。
 test('勝者の印が無く時間切れなら引き分けにする', () => {
   const { event } = parse(RAW, TARGET);
-  assert.deepEqual(event.matches[6].result, {
+  assert.deepEqual(cards(event)[6].result, {
     winnerSideIndex: null, decision: 'time-limit-draw', finishText: '時間切れ引き分け', durationSeconds: 1800,
   });
 });
@@ -138,14 +153,14 @@ test('勝者の印が無く時間切れなら引き分けにする', () => {
 test('勝者の印が無く引き分けでもなければ取りこぼしにする', () => {
   const raw = RAW.replace('陣営\t○\t架空十八子', '陣営\t-\t架空十八子');
   const { event, unparsed } = parse(raw, TARGET);
-  assert.equal(event.matches.length, 6);
+  assert.equal(cards(event).length, 6);
   assert.ok(unparsed.some((u) => u.includes('勝者の印が無い')));
 });
 
 test('勝者の印が複数の陣営に付いたら取りこぼしにする', () => {
   const raw = RAW.replace('陣営\t×\t架空十七子', '陣営\t○\t架空十七子');
   const { event, unparsed } = parse(raw, TARGET);
-  assert.equal(event.matches.length, 6);
+  assert.equal(cards(event).length, 6);
   assert.ok(unparsed.some((u) => u.includes('複数の陣営')));
 });
 
@@ -181,11 +196,11 @@ test('開催前: 日時・会場・時刻を取り、観衆は null', () => {
 
 test('開催前: カードは結果なしの暫定として取る', () => {
   const { event, unparsed } = parse(SCHED, SCHED_TARGET);
-  assert.deepEqual(event.matches.map((m) => [m.order, m.result]), [[1, null], [2, null]]);
-  assert.equal(event.matches[0].titleName, 'サンプル選手権試合');
-  assert.deepEqual(event.matches[0].sides.map((s) => s.names), [['架空一子'], ['架空二子']]);
-  assert.equal(event.matches[1].timeLimitMinutes, null, '「時間無制限」は制限時間ではない');
-  assert.equal(event.matches[1].titleName, null);
+  assert.deepEqual(cards(event).map((m) => [m.order, m.result]), [[1, null], [2, null]]);
+  assert.equal(cards(event)[0].titleName, 'サンプル選手権試合');
+  assert.deepEqual(cards(event)[0].sides.map((s) => s.names), [['架空一子'], ['架空二子']]);
+  assert.equal(cards(event)[1].timeLimitMinutes, null, '「時間無制限」は制限時間ではない');
+  assert.equal(cards(event)[1].titleName, null);
   // 出演告知（女子プロレス）は開催前なら黙って飛ばす
   assert.deepEqual(unparsed, []);
 });

@@ -7,6 +7,7 @@
 // 陣営と勝敗は innerText に出ない（名前が縦に並ぶだけ。○× も画像のアイコン）。
 // DOM では試合 = .c-match-wrap、陣営 = .c-match-item、勝者の印 = svg の aria-label なので、
 // fetchRaw がそこだけ構造を読み出して本文の後ろに節として足す。
+// 対戦カードの掲載順はメインが先頭で、ダークマッチも末尾に載る（parse で反転する）。
 // スナップショットから先は、これまでどおりテキストの解析で完結する。
 
 import { decisionFrom } from '../core/decision.mjs';
@@ -179,7 +180,10 @@ const titleOf = (name) => (TITLE_RE.test(name) ? name.split('／')[0].trim() : n
 // 試合ではないブロック。進行表に出る「休憩中」。
 const NOT_A_MATCH = /^(休憩中)$/;
 
-function buildMatch(block, order, isResult) {
+// 「ダークマッチ・タッグマッチ　※ダークマッチは14:40試合開始」。見出しの先頭で判定する。
+const DARK_RE = /^ダークマッチ/;
+
+function buildMatch(block, order, segment, isResult) {
   const marks = block.sides.map((s) => s.mark);
   const winners = marks.flatMap((m, i) => (m === '○' ? [i] : []));
   if (winners.length > 1) return { problem: '勝者の印が複数の陣営に付いている' };
@@ -217,7 +221,7 @@ function buildMatch(block, order, isResult) {
   return {
     match: {
       order,
-      segment: 'card',
+      segment,
       matchType: null, // 陣営の人数から run.mjs 側で決める
       sides: block.sides.map((s) => ({ names: s.names, teamName: null })),
       titleName: titleOf(block.name),
@@ -249,7 +253,11 @@ export function parse(raw, target) {
     unparsed.push('(対戦カードが 0 件)');
   }
 
-  for (const block of blocks ?? []) {
+  // 公式の掲載順はメインが先頭で、ダークマッチが末尾（DDT と同じ）。反転すると
+  // 開催順（ダークマッチ → 第 1 試合 → … → メイン）になるので、その順に連番を振る。
+  // order は segment ごとの連番（njpw の dark と同じ形）。
+  const nextOrder = { card: 0, dark: 0 };
+  for (const block of [...(blocks ?? [])].reverse()) {
     if (NOT_A_MATCH.test(block.name)) continue;
     // 陣営が 2 つ未満のブロックは試合として組めない（「女子プロレス / MIRAI」のような
     // 出演の告知）。開催前は黙って飛ばし、結果では取りこぼしとして人間に上げる。
@@ -257,8 +265,12 @@ export function parse(raw, target) {
       if (isResult) unparsed.push([block.name, ...block.sides.flatMap((s) => s.names)].join('\n'));
       continue;
     }
-    const { match, problem } = buildMatch(block, matches.length + 1, isResult);
-    if (match) matches.push(match);
+    const segment = DARK_RE.test(block.name) ? 'dark' : 'card';
+    const { match, problem } = buildMatch(block, nextOrder[segment] + 1, segment, isResult);
+    if (match) {
+      nextOrder[segment] += 1;
+      matches.push(match);
+    }
     else unparsed.push(`${block.name}\n(${problem})`);
   }
 
