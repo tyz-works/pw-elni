@@ -46,7 +46,17 @@ const REPORT_TITLE_RE = /(\d{1,2})月(\d{1,2})日[^\n]*詳報/;
 // fetcher ごとの詳報一覧。fetchRaw が結果ページのたびに一覧を取り直さないように。
 const reportCache = new WeakMap();
 
-/** @returns {Promise<Map<string,string>>} 'M-D' → 記事 URL */
+// 一覧の各行の末尾に公開日「2026.12.06」が出る。詳報は興行の翌日以降に公開されるので、
+// 興行日の年は公開日の年（公開月が興行月より前なら年またぎで前年）。
+// 年を含めないと、一括収集で過去の同じ月日の興行に別の年の詳報が当たる。
+export function reportKeyOf(listText, month, day) {
+  const p = /(\d{4})\.(\d{1,2})\.(\d{1,2})/.exec(listText);
+  if (!p) return null;
+  const year = Number(p[1]) - (Number(p[2]) < month ? 1 : 0);
+  return `${year}-${month}-${day}`;
+}
+
+/** @returns {Promise<Map<string,string>>} 'YYYY-M-D'（興行日）→ 記事 URL */
 async function loadReports(fetcher) {
   if (reportCache.has(fetcher)) return reportCache.get(fetcher);
   const map = new Map();
@@ -59,7 +69,8 @@ async function loadReports(fetcher) {
     for (const { href, text } of data) {
       const m = REPORT_TITLE_RE.exec(text);
       if (!m) continue;
-      const key = `${Number(m[1])}-${Number(m[2])}`;
+      const key = reportKeyOf(text, Number(m[1]), Number(m[2]));
+      if (!key) continue; // 公開日が読めなければ年が決められない。対応付けない
       // 同じ日の詳報が複数ある（同日 2 興行）と、どれが対応するか決められない。
       // 先に見つけたほうを採らず、曖昧なものは対応付けない（勝者を取り違えるより欠けるほうがよい）。
       map.set(key, map.has(key) ? null : href);
@@ -138,8 +149,8 @@ export async function fetchRaw(fetcher, target) {
   const date = parseDate(text.split('\n').map((s) => s.trim()));
   out.push('', ARTICLE_MARK);
   if (date) {
-    const [, m, d] = date.split('-').map(Number);
-    const reportUrl = (await loadReports(fetcher)).get(`${m}-${d}`);
+    const [y, m, d] = date.split('-').map(Number);
+    const reportUrl = (await loadReports(fetcher)).get(`${y}-${m}-${d}`);
     if (reportUrl) {
       out.push(`URL${TAB}${reportUrl}`);
       const article = await fetcher.fetchText(reportUrl);
@@ -396,10 +407,15 @@ function parseTimeLimit(head) {
 // 「世界ジュニアヘビー級選手権試合」→「世界ジュニアヘビー級王座」（既存データの表記）。
 // 「…選手権試合前哨戦」は王座戦ではないので落とす。「GAORA TVチャンピオンシップ」はそのまま。
 function parseTitleName(head) {
-  const title = /([^\s]+?)選手権試合(?!前哨戦)/.exec(head);
-  if (title) return `${title[1]}王座`;
-  const champ = /((?:[A-Za-z]+\s)?[^\s]*チャンピオンシップ)(?!前哨戦)/.exec(head);
-  return champ ? champ[1] : null;
+  // 見出しは空白区切りの語の並び。「X選手権試合＆Y選手権試合前哨戦」のように
+  // ＆でつないだ句が前哨戦に係る語は、全体が前哨戦であって X の王座戦ではない。
+  for (const word of head.split(/\s+/)) {
+    if (word.includes('前哨戦')) continue;
+    const title = /^(.+?)選手権試合/.exec(word);
+    if (title) return `${title[1]}王座`;
+  }
+  const champ = /((?:[A-Za-z]+\s)?\S*チャンピオンシップ)(?!前哨戦)/.exec(head);
+  return champ && !/前哨戦/.test(champ[0]) ? champ[1] : null;
 }
 
 /**
@@ -425,6 +441,8 @@ export function winnerFromReport(row, sides) {
 
   const winners = new Set(marked('〇').concat(marked('○')));
   const losers = new Set(marked('×'));
+  // 〇と×が同じ陣営に付く行は矛盾している（行の読み違い）。どちらも信用しない。
+  if ([...winners].some((w) => w !== null && losers.has(w))) return null;
   if (winners.size === 1 && !winners.has(null)) return [...winners][0];
   if (!winners.size && losers.size === 1 && !losers.has(null) && sides.length === 2) {
     return 1 - [...losers][0];

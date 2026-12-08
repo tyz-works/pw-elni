@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   parse, listTargets, PROMOTION, DOM_MARK, ARTICLE_MARK,
-  eventName, extractReportLines, winnerFromReport, cleanName,
+  eventName, extractReportLines, winnerFromReport, cleanName, reportKeyOf,
 } from './ajpw.mjs';
 
 const fixture = (name) => readFileSync(new URL(`../__fixtures__/ajpw/${name}`, import.meta.url), 'utf8');
@@ -119,6 +119,9 @@ test('王座戦は titleName にし、前哨戦は王座戦にしない', () => 
   assert.equal(title('第6試合　メインイベント　世界ジュニアヘビー級選手権試合　60分1本勝負'), '世界ジュニアヘビー級王座');
   assert.equal(title('第3試合　アジアタッグ選手権試合前哨戦8人タッグマッチ　30分1本勝負'), null);
   assert.equal(title('第4試合　GAORA TVチャンピオンシップ　60分1本勝負'), 'GAORA TVチャンピオンシップ');
+  // ＆でつないだ句が前哨戦で終わる見出しは、先頭の王座の王座戦ではない
+  assert.equal(title('第5試合　三冠ヘビー級選手権試合＆世界ジュニアヘビー級選手権試合前哨戦　30分1本勝負'), null);
+  assert.equal(title('第2試合　世界ジュニアヘビー級選手権試合＆アジアタッグ王座決定戦前哨戦　30分1本勝負'), null);
 });
 
 test('winnerFromReport: 〇の陣営、×だけなら相手側、当てられなければ null', () => {
@@ -129,6 +132,17 @@ test('winnerFromReport: 〇の陣営、×だけなら相手側、当てられな
   assert.equal(winnerFromReport('〇知らない人　真霜拳號　vs　羆嵐　青木優也', sides), null);
   assert.equal(winnerFromReport('関本大介　真霜拳號　vs　羆嵐　青木優也', sides), null);
   assert.equal(winnerFromReport(undefined, sides), null);
+});
+
+test('winnerFromReport: 〇と×が同じ陣営に当たる矛盾した行は null', () => {
+  const sides = [{ names: ['関本大介', '真霜拳號'] }, { names: ['羆嵐', '青木優也'] }];
+  assert.equal(winnerFromReport('〇関本大介　×真霜拳號　vs　羆嵐　青木優也', sides), null);
+});
+
+test('reportKeyOf: 詳報のキーは公開日の年を含み、年またぎは前年に', () => {
+  assert.equal(reportKeyOf('…12月6日（日）後楽園大会詳報 2026.12.06 ニュース', 12, 6), '2026-12-6');
+  assert.equal(reportKeyOf('…12月31日…詳報 2027.01.01 ニュース', 12, 31), '2026-12-31');
+  assert.equal(reportKeyOf('…詳報 ニュース', 12, 6), null);
 });
 
 test('詳報からは試合行だけを抜く（コメントは入れない）', () => {
