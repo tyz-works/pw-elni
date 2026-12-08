@@ -1,0 +1,23 @@
+{
+  "slug": "imabari-texport",
+  "name": "テクスポート今治",
+  "nameEn": null,
+  "aliases": [
+    "愛媛・テクスポート今治"
+  ],
+  "city": "今治",
+  "prefecture": "愛媛県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/627675",
+      "title": "ナッツRV Presents Road to レスリングどんたく 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20260704_imabari/",
+      "title": "STARDOM in IMABARI-EHIME 2026 Jul. | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

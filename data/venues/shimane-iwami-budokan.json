@@ -1,0 +1,18 @@
+{
+  "slug": "shimane-iwami-budokan",
+  "name": "島根県立石見武道館",
+  "nameEn": null,
+  "aliases": [
+    "島根・島根県立石見武道館"
+  ],
+  "city": "島根",
+  "prefecture": "島根県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260720_shimane/",
+      "title": "【他団体参戦】青木いつ希凱旋興行 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

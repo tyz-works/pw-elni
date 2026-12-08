@@ -1,0 +1,24 @@
+{
+  "slug": "toyohashi-loisir-hotel-holiday-hall",
+  "name": "ロワジールホテル豊橋 ホリデイホール",
+  "nameEn": null,
+  "aliases": [
+    "愛知・ロワジールホテル豊橋 ホリデイホール",
+    "ロワジールホテル豊橋 ホリデイ・ホール"
+  ],
+  "city": "豊橋",
+  "prefecture": "愛知県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/926/",
+      "title": "LETHAL ODYSSEY TOUR 2027 | noah",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20260719_toyohashi/",
+      "title": "Sammy presents STARDOM 5★STAR GP 2026 in TOYOHASHI | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

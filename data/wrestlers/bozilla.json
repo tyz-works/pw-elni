@@ -1,0 +1,26 @@
+{
+  "slug": "bozilla",
+  "name": "ボジラ",
+  "nameEn": "Bozilla",
+  "aliases": [
+    "Bozilla"
+  ],
+  "realName": null,
+  "birthDate": null,
+  "birthplace": "ドイツ　ニーダーザクセン州",
+  "debutDate": "2022-09-03",
+  "heightCm": 183,
+  "weightKg": 91,
+  "status": "active",
+  "promotionSlugs": [
+    "stardom"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/fighters/bozilla/",
+      "title": "ボジラ | スターダム",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

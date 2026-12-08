@@ -1,0 +1,24 @@
+{
+  "slug": "hiroshima-boatrace-miyajima-event-hall",
+  "name": "BOAT RACE宮島 イベントホール",
+  "nameEn": null,
+  "aliases": [
+    "広島・BOAT RACE宮島 イベントホール",
+    "ボートレース宮島 イベントホール"
+  ],
+  "city": "広島",
+  "prefecture": "広島県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/623718",
+      "title": "BOAT RACE宮島 Presents STRONG SPLASH | njpw",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20260320_miyajima/",
+      "title": "BOAT RACE宮島 Presents　The VENUS SPLASH2026 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "okayama-shigeto-arena",
+  "name": "シゲトーアリーナ岡山",
+  "nameEn": null,
+  "aliases": [
+    "岡山・シゲトーアリーナ岡山"
+  ],
+  "city": "岡山",
+  "prefecture": "岡山県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/621404",
+      "title": "NEW JAPAN CUP 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

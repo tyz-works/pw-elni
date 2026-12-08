@@ -1,0 +1,24 @@
+{
+  "slug": "kumamoto-jo-hall",
+  "name": "熊本城ホール",
+  "nameEn": null,
+  "aliases": [
+    "熊本・熊本城ホール シビックホール",
+    "熊本・熊本城ホールシビックホール"
+  ],
+  "city": "熊本",
+  "prefecture": "熊本県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260504_kumamoto/",
+      "title": "STARDOM GW TOUR 2026 in KUMAMOTO | stardom",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.noah.co.jp/schedule/861/",
+      "title": "LINEヤフー presents N-1VICTORY 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

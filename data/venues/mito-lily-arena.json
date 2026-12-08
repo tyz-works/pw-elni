@@ -1,0 +1,18 @@
+{
+  "slug": "mito-lily-arena",
+  "name": "リリーアリーナMITO",
+  "nameEn": null,
+  "aliases": [
+    "茨城・リリーアリーナMITO"
+  ],
+  "city": "茨城",
+  "prefecture": "茨城県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/624060",
+      "title": "Road to SAKURA GENESIS 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

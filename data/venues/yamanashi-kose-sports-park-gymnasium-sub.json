@@ -1,0 +1,18 @@
+{
+  "slug": "yamanashi-kose-sports-park-gymnasium-sub",
+  "name": "小瀬スポーツ公園体育館サブアリーナ",
+  "nameEn": null,
+  "aliases": [
+    "山梨・小瀬スポーツ公園体育館サブアリーナ"
+  ],
+  "city": "山梨",
+  "prefecture": "山梨県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/827/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

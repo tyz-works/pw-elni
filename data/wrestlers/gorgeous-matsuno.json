@@ -1,0 +1,26 @@
+{
+  "slug": "gorgeous-matsuno",
+  "name": "ゴージャス松野",
+  "nameEn": "GORGEOUS MATSUNO",
+  "aliases": [
+    "GORGEOUS MATSUNO"
+  ],
+  "realName": null,
+  "birthDate": "1961-04-18",
+  "birthplace": "福島県福島市",
+  "debutDate": "2002-10-01",
+  "heightCm": 180,
+  "weightKg": 75,
+  "status": "active",
+  "promotionSlugs": [
+    "ddt"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/wrestlers/67bd669b7be0880002c2f9dd",
+      "title": "ゴージャス松野 | DDT プロレスリング公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

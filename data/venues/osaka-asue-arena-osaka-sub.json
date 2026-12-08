@@ -1,0 +1,18 @@
+{
+  "slug": "osaka-asue-arena-osaka-sub",
+  "name": "大阪市中央体育館・サブアリーナ（Asue アリーナ大阪）",
+  "nameEn": null,
+  "aliases": [
+    "大阪・大阪市中央体育館・サブアリーナ（Asue アリーナ大阪）"
+  ],
+  "city": "大阪",
+  "prefecture": "大阪府",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/632099",
+      "title": "セキチュー Presents BEST OF THE SUPER Jr.33 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "osaka-176box",
+  "name": "176BOX",
+  "nameEn": null,
+  "aliases": [
+    "大阪・176BOX",
+    "大阪176BOX"
+  ],
+  "city": "大阪",
+  "prefecture": "大阪府",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/69ac3f866f17de000233126a",
+      "title": "なにわ闘士2026 | ddt",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20260329_ranmaru/",
+      "title": "【他団体】乱丸フェスタ | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

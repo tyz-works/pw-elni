@@ -1,0 +1,18 @@
+{
+  "slug": "yamaguchi-kddi-ishin-hall",
+  "name": "KDDI維新ホール",
+  "nameEn": null,
+  "aliases": [
+    "山口・KDDI維新ホール"
+  ],
+  "city": "山口",
+  "prefecture": "山口県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/627676",
+      "title": "ナッツRV Presents Road to レスリングどんたく 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

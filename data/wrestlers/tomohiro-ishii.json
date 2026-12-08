@@ -1,0 +1,27 @@
+{
+  "slug": "tomohiro-ishii",
+  "name": "石井智宏",
+  "nameEn": "Tomohiro Ishii",
+  "aliases": [
+    "石井 智宏",
+    "Tomohiro Ishii"
+  ],
+  "realName": null,
+  "birthDate": "1975-12-10",
+  "birthplace": "神奈川県川崎市",
+  "debutDate": "1996-11-02",
+  "heightCm": 170,
+  "weightKg": 100,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/704",
+      "title": "石井 智宏 | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

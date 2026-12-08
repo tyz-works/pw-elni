@@ -1,0 +1,26 @@
+{
+  "slug": "don-fale",
+  "name": "ドン・ファレ",
+  "nameEn": "Don Fale",
+  "aliases": [
+    "Don Fale"
+  ],
+  "realName": null,
+  "birthDate": "1982-01-08",
+  "birthplace": "トンガ",
+  "debutDate": "2010-04-04",
+  "heightCm": 193,
+  "weightKg": 170,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/580248",
+      "title": "ドン・ファレ | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

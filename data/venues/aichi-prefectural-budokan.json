@@ -1,0 +1,18 @@
+{
+  "slug": "aichi-prefectural-budokan",
+  "name": "愛知県武道館",
+  "nameEn": null,
+  "aliases": [
+    "愛知・愛知県武道館"
+  ],
+  "city": "愛知",
+  "prefecture": "愛知県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/611090",
+      "title": "NJPW PRESENTS CMLL FANTASTICA MANIA 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "momo-kohgo",
+  "name": "向後桃",
+  "nameEn": "MOMO KOHGO",
+  "aliases": [
+    "向後 桃",
+    "MOMO KOHGO"
+  ],
+  "realName": null,
+  "birthDate": null,
+  "birthplace": "埼玉県",
+  "debutDate": "2019-04-30",
+  "heightCm": 165,
+  "weightKg": 47,
+  "status": "active",
+  "promotionSlugs": [
+    "stardom"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/fighters/kougo/",
+      "title": "向後 桃 | スターダム",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

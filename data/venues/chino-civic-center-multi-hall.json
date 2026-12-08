@@ -1,0 +1,18 @@
+{
+  "slug": "chino-civic-center-multi-hall",
+  "name": "茅野市民館マルチホール",
+  "nameEn": null,
+  "aliases": [
+    "長野・茅野市民館マルチホール"
+  ],
+  "city": "茅野",
+  "prefecture": "長野県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/640009",
+      "title": "Road to G1 CLIMAX | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

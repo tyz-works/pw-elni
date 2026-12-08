@@ -1,0 +1,26 @@
+{
+  "slug": "mikey-nicholls",
+  "name": "マイキー・ニコルス",
+  "nameEn": "Mikey Nicholls",
+  "aliases": [
+    "Mikey Nicholls"
+  ],
+  "realName": null,
+  "birthDate": "1985-08-20",
+  "birthplace": "オーストラリア・パース",
+  "debutDate": null,
+  "heightCm": 185,
+  "weightKg": 104,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/619",
+      "title": "マイキー・ニコルス | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

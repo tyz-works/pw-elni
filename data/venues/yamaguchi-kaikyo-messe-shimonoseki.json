@@ -2,7 +2,9 @@
   "slug": "yamaguchi-kaikyo-messe-shimonoseki",
   "name": "海峡メッセ下関",
   "nameEn": null,
-  "aliases": [],
+  "aliases": [
+    "山口・海峡メッセ下関 展示見本市会場"
+  ],
   "city": "山口",
   "prefecture": "山口県",
   "capacity": null,

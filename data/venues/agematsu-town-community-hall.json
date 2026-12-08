@@ -1,0 +1,18 @@
+{
+  "slug": "agematsu-town-community-hall",
+  "name": "上松町公民館",
+  "nameEn": null,
+  "aliases": [
+    "長野・上松町公民館"
+  ],
+  "city": "上松町",
+  "prefecture": "長野県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/769/",
+      "title": "Eitaデビュー15周年記念大会 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

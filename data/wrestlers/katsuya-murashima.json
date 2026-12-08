@@ -1,0 +1,27 @@
+{
+  "slug": "katsuya-murashima",
+  "name": "村島克哉",
+  "nameEn": "Katsuya Murashima",
+  "aliases": [
+    "村島 克哉",
+    "Katsuya Murashima"
+  ],
+  "realName": null,
+  "birthDate": "2000-11-01",
+  "birthplace": "茨城県牛久市",
+  "debutDate": "2023-11-21",
+  "heightCm": 172,
+  "weightKg": 100,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/457335",
+      "title": "村島 克哉 | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

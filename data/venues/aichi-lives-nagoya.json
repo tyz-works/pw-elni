@@ -1,0 +1,18 @@
+{
+  "slug": "aichi-lives-nagoya",
+  "name": "Lives NAGOYA",
+  "nameEn": null,
+  "aliases": [
+    "愛知・Lives NAGOYA"
+  ],
+  "city": "愛知",
+  "prefecture": "愛知県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/822/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

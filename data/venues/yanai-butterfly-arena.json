@@ -1,0 +1,18 @@
+{
+  "slug": "yanai-butterfly-arena",
+  "name": "バタフライアリーナ（柳井市体育館）",
+  "nameEn": null,
+  "aliases": [
+    "山口・バタフライアリーナ（柳井市体育館）"
+  ],
+  "city": "柳井",
+  "prefecture": "山口県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/627677",
+      "title": "ナッツRV Presents Road to レスリングどんたく 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "tokyo-shinagawa-stella-ball",
+  "name": "品川プリンスホテル ステラボール",
+  "nameEn": null,
+  "aliases": [
+    "東京・品川ステラボール"
+  ],
+  "city": "東京",
+  "prefecture": "東京都",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/786/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/12430/",
+      "title": "「第13回 王道トーナメント」【開幕戦・1回戦】 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

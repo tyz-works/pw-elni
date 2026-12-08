@@ -1,0 +1,27 @@
+{
+  "slug": "harutoki",
+  "name": "晴斗希",
+  "nameEn": "Harutoki",
+  "aliases": [
+    "Harutoki",
+    "ハルトキ"
+  ],
+  "realName": null,
+  "birthDate": "1998-12-14",
+  "birthplace": "大阪府大阪市",
+  "debutDate": "2018-03-03",
+  "heightCm": 180,
+  "weightKg": 85,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/436/",
+      "title": "晴斗希 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

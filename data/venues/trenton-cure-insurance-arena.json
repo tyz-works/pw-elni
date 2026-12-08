@@ -1,0 +1,24 @@
+{
+  "slug": "trenton-cure-insurance-arena",
+  "name": "CURE Insurance Arena",
+  "nameEn": null,
+  "aliases": [
+    "アメリカ・CURE Insurance Arena（ニュージャージー州 トレントン）",
+    "CURE Insurance Aren"
+  ],
+  "city": "トレントン",
+  "prefecture": "アメリカ",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/605104",
+      "title": "THE NEW BEGINNING USA | njpw",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20260227_njpw/",
+      "title": "【他団体出場】新日本プロレス ニュージャージー大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

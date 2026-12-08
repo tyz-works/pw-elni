@@ -1,0 +1,18 @@
+{
+  "slug": "aomori-tsugaru-general-gymnasium",
+  "name": "伊藤鉱業アリーナつがる（つがる市総合体育館）",
+  "nameEn": null,
+  "aliases": [
+    "青森・伊藤鉱業アリーナつがる（つがる市総合体育館）"
+  ],
+  "city": "つがる",
+  "prefecture": "青森県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/615882",
+      "title": "ミクチャpresents Road to THE NEW BEGINNING | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

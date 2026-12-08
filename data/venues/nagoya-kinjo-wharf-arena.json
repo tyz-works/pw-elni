@@ -1,0 +1,29 @@
+{
+  "slug": "nagoya-kinjo-wharf-arena",
+  "name": "名古屋金城ふ頭アリーナ",
+  "nameEn": null,
+  "aliases": [
+    "愛知・名古屋金城ふ頭アリーナ",
+    "名古屋金城ふ頭アリーナ メインアリーナ"
+  ],
+  "city": "名古屋",
+  "prefecture": "愛知県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/621409",
+      "title": "NEW JAPAN CUP 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.noah.co.jp/schedule/811/",
+      "title": "APEX CONQUEST 2026 in NAGOYA | noah",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/10058/",
+      "title": "「チャンピオン・カーニバル2026」～株式会社瀬戸presents～ | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

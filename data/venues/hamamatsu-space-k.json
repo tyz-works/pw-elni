@@ -1,0 +1,18 @@
+{
+  "slug": "hamamatsu-space-k",
+  "name": "浜松SPACE K",
+  "nameEn": null,
+  "aliases": [
+    "静岡県・浜松SPACE K"
+  ],
+  "city": "浜松",
+  "prefecture": "静岡県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260223_diana/",
+      "title": "【他団体参戦】ディアナ浜松大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
