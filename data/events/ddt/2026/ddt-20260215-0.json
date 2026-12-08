@@ -63,14 +63,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": {
-        "winnerSideIndex": 0,
-        "decision": "pinfall",
-        "finishMoveSlug": null,
-        "durationSeconds": 684
-      },
+      "result": null,
       "confirmed": true,
-      "notes": "※プロトボム"
+      "notes": "※プロトボム。公式は2陣営に WIN の表示があり、単一の勝者は記録しない。",
+      "manualNulls": [
+        "result"
+      ]
     },
     {
       "order": 3,

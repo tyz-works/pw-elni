@@ -375,7 +375,9 @@ if (errors.length > 0) {
     for (const m of msgs) console.error(`    - ${m}`);
   }
   console.error('');
-  process.exit(1);
+  // process.exit() は stderr がパイプで詰まっていると未書き込みの出力を捨てる。
+  // exitCode を立てて自然に終わらせ、出力を書き切らせる。
+  process.exitCode = 1;
+} else {
+  console.log(`検証 OK  (${counts})`);
 }
-
-console.log(`検証 OK  (${counts})`);
