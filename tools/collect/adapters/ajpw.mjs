@@ -25,6 +25,9 @@ const BASE = 'https://www.all-japan.co.jp';
 
 export const DOM_MARK = '=== pw-elni: 対戦カード（DOM から） ===';
 export const ARTICLE_MARK = '=== pw-elni: 詳報（記事から） ===';
+// 詳報の試合ごとの戦評（地の文）。〇×の無い詳報から勝者を LLM で読むための材料。
+// コメント・マイクは入れない。スナップショットは .cache/（gitignore 済み）に置くだけで、公開しない。
+export const BODY_MARK = '=== pw-elni: 詳報本文（試合ごとの戦評） ===';
 
 // 結果一覧を何ページ見るか。1 ページに 15 件前後。日次の運用では直近しか要らない。
 // 過去の一括収集は別 task（この mission の範囲外）。
@@ -151,6 +154,7 @@ function readPage() {
 }
 
 const TAB = '\t';
+const BR = '⏎';
 
 /**
  * 結果ページの「関連ニュース」から、その興行の日の詳報への直リンクを選ぶ。
@@ -213,8 +217,15 @@ export async function fetchRaw(fetcher, target) {
   if (date) {
     const reportUrl = await findReportUrl(fetcher, page.related, date);
     if (reportUrl) {
+      const article = await fetchArticle(fetcher, reportUrl);
       out.push(`URL${TAB}${reportUrl}`);
-      out.push(...extractReportLines(await fetchArticle(fetcher, reportUrl)));
+      out.push(...extractReportLines(article));
+      // 本文は別の節に。1 試合 1 行（段落の区切りの改行は ⏎ に畳む）。
+      const bodies = extractReportBodies(article);
+      if (bodies.length) {
+        out.push('', BODY_MARK);
+        for (const b of bodies) out.push(['B', b.key, b.text.replaceAll(TAB, ' ').replaceAll('\n', BR)].join(TAB));
+      }
     }
   }
   return out.join('\n');
@@ -227,16 +238,50 @@ const zen2han = (s) => s.normalize('NFKC');
  * コメントや戦評は取らない。
  * @returns {string[]} `W<TAB>N<TAB>行` の配列
  */
+// 括弧は記事によって ＜＞ 〈〉 《》 が混ざる。「第4試合・セミファイナル」のように後ろに語が付くこともある。
+const REPORT_HEAD_RE = /^[＜〈《](ダークマッチ|第[０-９0-9]+試合)[^＞〉》]*[＞〉》]/;
+
 export function extractReportLines(article) {
   const lines = article.split('\n').map((s) => s.trim());
   const out = [];
   for (let i = 0; i < lines.length; i++) {
-    // 括弧は記事によって ＜＞ 〈〉 《》 が混ざる。「第4試合・セミファイナル」のように後ろに語が付くこともある。
-    const h = /^[＜〈《](ダークマッチ|第[０-９0-9]+試合)[^＞〉》]*[＞〉》]/.exec(lines[i]);
+    const h = REPORT_HEAD_RE.exec(lines[i]);
     if (!h) continue;
     // 見出しの下に「試合形式 時間」の行があり、その次が対戦行。余裕をみて 4 行まで探す。
     const row = lines.slice(i + 1, i + 5).find((l) => /\bvs\b|vs/i.test(l) && /[〇○×]|vs/.test(l));
     if (row) out.push(`W${TAB}${zen2han(h[1])}${TAB}${row}`);
+  }
+  return out;
+}
+
+// 戦評 1 試合ぶんの上限。異常に長い記事を LLM に丸ごと渡さないための歯止め。
+const BODY_LIMIT = 6000;
+
+/**
+ * 詳報本文から、`〈第N試合〉` の見出しの下の戦評を試合ごとに取る。
+ * 次の `〈…〉` の見出し（バックステージコメント・リング上のマイク・次の試合）までが 1 試合ぶん。
+ * コメントは取らない。ダークマッチは番号で突き合わせられないので対象にしない。
+ * @returns {{key: string, text: string}[]} key は `第N試合`（半角）
+ */
+export function extractReportBodies(article) {
+  let lines = article.split('\n').map((s) => s.trim());
+  // 末尾のナビ（TOP / ニュース一覧 / COPYRIGHT）は本文ではない
+  const nav = lines.lastIndexOf('TOP');
+  if (nav > 0) lines = lines.slice(0, nav);
+
+  const out = [];
+  const seen = new Set();
+  for (let i = 0; i < lines.length; i++) {
+    const h = REPORT_HEAD_RE.exec(lines[i]);
+    if (!h || h[1] === 'ダークマッチ') continue;
+    const key = zen2han(h[1]);
+    const body = [];
+    for (let j = i + 1; j < lines.length && !/^[＜〈《]/.test(lines[j]); j++) {
+      if (lines[j]) body.push(lines[j]);
+    }
+    if (seen.has(key) || !body.length) continue;
+    seen.add(key);
+    out.push({ key, text: body.join('\n').slice(0, BODY_LIMIT) });
   }
   return out;
 }
@@ -319,7 +364,9 @@ export function eventName(title, unwrap) {
 /**
  * @param {string} raw
  * @param {Target} target
- * @returns {{ event: RawEvent, unparsed: string[] }}
+ * @returns {{ event: RawEvent, unparsed: string[], winnerFill: WinnerFill | null }}
+ *   winnerFill: 詳報に〇×が無く勝者が決まらなかった試合（陣営は DOM で分かっている）と、
+ *   LLM に渡す材料。run.mjs が LLM で勝者を読み、検算を通ったものだけ結果にする
  */
 export function parse(raw, target) {
   const head = raw.split(DOM_MARK)[0];
@@ -328,14 +375,15 @@ export function parse(raw, target) {
 
   let matches = [];
   let unparsed = [];
+  let winnerFill = null;
   if (target.kind !== 'schedule') {
-    ({ matches, unparsed } = parseMatches(raw));
+    ({ matches, unparsed, winnerFill } = parseMatches(raw));
   }
 
   const name = eventName(parseTitle(ls), target.kind === 'schedule');
   // 名前が無い興行は書けない（スキーマ上必須）。公式が名前を付けるまで取らない。
   // 結果ページに名前が無いことは無いので、失敗にせず null を返す。
-  if (!name && target.kind === 'schedule') return { event: null, unparsed: [] };
+  if (!name && target.kind === 'schedule') return { event: null, unparsed: [], winnerFill: null };
 
   const event = {
     eventId: date ? `ajpw-${date.replaceAll('-', '')}-0` : null,
@@ -353,7 +401,7 @@ export function parse(raw, target) {
     sources: [],     // run.mjs が retrievedAt 付きで足す
     matches,
   };
-  return { event, unparsed };
+  return { event, unparsed, winnerFill };
 }
 
 // 「（Aブロック1位）」「【第74代王者】」「※…優勝」のような装飾は選手名ではない。
@@ -365,7 +413,8 @@ const MATCH_TYPE_BY_SIZE = { 1: 'singles', 2: 'tag', 3: 'six-man-tag', 4: 'eight
 function parseMatches(raw) {
   const [head, rest = ''] = raw.split(DOM_MARK);
   const notes = titleNotesByOrder(head);
-  const [domPart, articlePart = ''] = rest.split(ARTICLE_MARK);
+  const [domPart, afterDom = ''] = rest.split(ARTICLE_MARK);
+  const [articlePart, bodyPart = ''] = afterDom.split(BODY_MARK);
 
   // 詳報の試合行: 番号 → 対戦行
   const reportRows = new Map();
@@ -387,21 +436,54 @@ function parseMatches(raw) {
     else if (cells[0] === 'X') cards.at(-1).bad = true;
   }
 
+  // 詳報の戦評: 番号 → 本文
+  const bodies = new Map();
+  for (const l of bodyPart.split('\n')) {
+    const [tag, key, text] = l.split(TAB);
+    if (tag === 'B' && key && text) bodies.set(key, text.replaceAll(BR, '\n'));
+  }
+
   const matches = [];
   const unparsed = [];
+  const pendings = [];
   let darkSeq = 0;
   for (const c of cards) {
-    const m = buildMatch(c, reportRows, notes, () => ++darkSeq);
-    if (m) matches.push(m);
-    else unparsed.push(`${c.title}\n${c.left.join(' / ')} vs ${c.right.join(' / ')}`);
+    const built = buildMatch(c, reportRows, notes, () => ++darkSeq);
+    if (built) {
+      matches.push(built.match);
+      if (built.pending && bodies.has(built.pending.key)) {
+        pendings.push({ match: built.match, ...built.pending, body: bodies.get(built.pending.key) });
+      }
+    } else unparsed.push(`${c.title}\n${c.left.join(' / ')} vs ${c.right.join(' / ')}`);
   }
-  return { matches, unparsed };
+  return { matches, unparsed, winnerFill: renderWinnerFill(pendings) };
+}
+
+/**
+ * 勝者を LLM に読ませる対象（陣営は DOM で決まっている）と、渡すテキスト。
+ * 渡すのは対象の試合のカード（選手名を平坦に並べたもの）と戦評だけ。
+ * @returns {WinnerFill | null}
+ */
+function renderWinnerFill(pendings) {
+  if (!pendings.length) return null;
+  const targets = pendings.map(({ match, decision, finishText, durationSeconds }) => ({
+    order: match.order,
+    segment: match.segment,
+    names: match.sides.flatMap((s) => s.names),
+    sides: match.sides.map((s) => s.names),
+    pending: { decision, finishText, durationSeconds },
+  }));
+  const card = pendings.map((p) => `第${p.match.order}試合 ${p.title}\n${p.match.sides.flatMap((s) => s.names).join(' / ')}`);
+  const body = pendings.map((p) => `〈第${p.match.order}試合〉\n${p.body}`);
+  return { targets, text: ['【公式の対戦カード】', ...card, '', '【記事本文】', ...body].join('\n\n') };
 }
 
 // 「第6試合　メインイベント　世界ジュニアヘビー級選手権試合　60分1本勝負」
 const CARD_HEAD = /^第([０-９0-9]+)試合\s*(.*)$/;
 const DARK_HEAD = /^(ダークマッチ|オープニングマッチ)/;
 
+// 戻りは { match, pending }。pending は「詳報に〇×が無く、勝者が決まらなかった」試合の、
+// 結果に入れる値（勝者以外）。無ければ null。
 function buildMatch(c, reportRows, notes, nextDark) {
   // 公式の見出しが「第N試合」でもダークマッチでもないものは番号を決められない。
   // 連番を振ると取りこぼしで番号がずれるので、取りこぼしに回す。
@@ -451,7 +533,16 @@ function buildMatch(c, reportRows, notes, nextDark) {
   // 「pinfall なのに勝者なし」を書くと検証器に落ちるし、嘘になる。
   const hasResult = durationSeconds !== null && (drawn || winnerSideIndex !== null);
 
-  return {
+  // 詳報に〇×が無く、注記からも決まらなかった試合は、戦評の文章からだけ勝者が読める。
+  // 〇×があるのに読めなかった・二つの読みが食い違った試合は、行の読み違いかもしれないので
+  // LLM に回さない（決めない）。
+  const marked = /[〇○×]/.test(reportRows.get(reportKey) ?? '');
+  const pending = hm && !hasResult && durationSeconds !== null && !drawn && !marked
+    && fromReport === null && fromNote === null
+    ? { key: reportKey, title: c.title.trim(), decision, finishText, durationSeconds }
+    : null;
+
+  const match = {
     order,
     segment: dark ? 'dark' : 'card',
     matchType,
@@ -463,6 +554,7 @@ function buildMatch(c, reportRows, notes, nextDark) {
       : null,
     notes: null,
   };
+  return { match, pending };
 }
 
 // 「技名→フォール」の形。→ より前が技名（run.mjs が技の名寄せに使う）。
