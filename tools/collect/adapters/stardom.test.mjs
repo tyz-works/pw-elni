@@ -325,3 +325,50 @@ LOSE
 架空はな：TKO→片エビ固め`), T);
   assert.deepEqual(event.matches.map((m) => m.result.decision), ['submission', 'pinfall']);
 });
+
+const fixture = (name) => readFileSync(new URL(`../__fixtures__/stardom/${name}`, import.meta.url), 'utf8');
+
+// 開催前のページには「日時」ではなく「日程」と書かれるものがある（一括収集で
+// 145 件が大会名を取れず落ちた）。大会名はそのラベルの手前の見出し。
+test('「日程」ラベルのページでも大会名を取る', () => {
+  const { event } = parse(fixture('nichitei-sample.txt'), { id: '270228_osaka', url: 'https://example.test/event/270228_osaka/', kind: 'schedule' });
+  assert.equal(event.name, 'STARDOM in OSAKA 2027 Feb.');
+  assert.equal(event.date, '2027-02-28');
+  assert.equal(event.venueName, '大阪・ATCホール');
+});
+
+// 公式が 2 名（2 陣営）に WIN を付ける試合は単一の勝者にしない。
+test('複数の陣営に WIN が付く試合は result null にして notes に公式の表示を残す', () => {
+  const { event } = parse(fixture('double-win-sample.txt'), TARGET);
+  const m = event.matches[1];
+  assert.equal(m.sides.length, 3);
+  assert.equal(m.result, null);
+  assert.match(m.notes, /5分37秒/);
+  assert.match(m.notes, /月山和香/);
+  assert.match(m.notes, /儛島エマ/);
+  assert.match(m.notes, /ダブル首固め/);
+  assert.match(m.notes, /2名/);
+  // 隣の試合は影響を受けない
+  assert.equal(event.matches[0].result.winnerSideIndex, 0);
+});
+
+// 時間の記載が無い試合は次の試合の時間を拾わず、時間 null で 1 試合として取る。
+test('時間の記載が無い試合は durationSeconds null で、次の試合の時間を拾わない', () => {
+  const { event, unparsed } = parse(fixture('no-time-sample.txt'), TARGET);
+  assert.equal(unparsed.length, 0);
+  assert.deepEqual(event.matches.map((m) => m.order), [1, 2]);
+  const [goddess, wonder] = event.matches;
+  assert.equal(goddess.titleName, 'ゴッデス・オブ・スターダム選手権試合');
+  assert.deepEqual(goddess.sides.map((s) => s.names), [['ＡＺＭ', '天咲光由'], ['渡辺桃', '上谷沙弥']]);
+  assert.equal(goddess.result.winnerSideIndex, 0);
+  assert.equal(goddess.result.durationSeconds, null);
+  assert.equal(goddess.result.finishText, 'ヌメロ・ウノ');
+  assert.equal(wonder.titleName, 'ワンダー・オブ・スターダム選手権試合');
+  assert.equal(wonder.result.durationSeconds, 1012);
+});
+
+test('日時・日程のラベルが無いページは、公式のパンくずから大会名を取る', () => {
+  const raw = fixture('nichitei-sample.txt').replace('日程\n', '');
+  const { event } = parse(raw, { id: 'x', url: 'https://example.test/event/x/', kind: 'schedule' });
+  assert.equal(event.name, 'STARDOM in OSAKA 2027 Feb.');
+});
