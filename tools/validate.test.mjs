@@ -308,6 +308,68 @@ const CASES = [
       writeJson(p, e);
     },
   },
+  {
+    name: '未登録の選手の name が空白だけ',
+    expect: 'スキーマ違反',
+    mutate: (d) => {
+      const p = pickJson(join(d, 'events'), (e) => e.matches.length > 0);
+      const e = readJson(p);
+      e.matches[0].sides[0].wrestlerIds.push({ name: '   ' });
+      writeJson(p, e);
+    },
+  },
+  {
+    name: '未登録の選手が両陣営にいる（表記ゆれでも）',
+    expect: '複数の陣営',
+    mutate: (d) => {
+      const p = pickJson(join(d, 'events'), (e) => e.matches.some((m) => m.sides.length >= 2));
+      const e = readJson(p);
+      const m = e.matches.find((x) => x.sides.length >= 2);
+      m.sides[0].wrestlerIds.push({ name: '謎 選手' });
+      m.sides[1].wrestlerIds.push({ name: '謎選手' });
+      writeJson(p, e);
+    },
+  },
+  {
+    name: 'singles の陣営に未登録の名前を足して 2 名にする',
+    expect: 'singles',
+    mutate: (d) => {
+      const p = pickJson(join(d, 'events'), (e) => e.matches.some((m) => m.matchType === 'singles'));
+      const e = readJson(p);
+      e.matches.find((x) => x.matchType === 'singles').sides[0].wrestlerIds.push({ name: '謎の選手' });
+      writeJson(p, e);
+    },
+  },
+  {
+    name: '未登録の名前に余計なキー',
+    expect: 'スキーマ違反',
+    mutate: (d) => {
+      const p = pickJson(join(d, 'events'), (e) => e.matches.length > 0);
+      const e = readJson(p);
+      e.matches[0].sides[0].wrestlerIds.push({ name: '謎の選手', slug: 'x' });
+      writeJson(p, e);
+    },
+  },
+  {
+    name: 'venueSlug が null なのに venueName が無い',
+    expect: 'venueName が無い',
+    mutate: (d) => {
+      const p = pickJson(join(d, 'events'));
+      const e = readJson(p);
+      e.venueSlug = null;
+      writeJson(p, e);
+    },
+  },
+  {
+    name: 'venueSlug と venueName の両方がある',
+    expect: 'どちらか一方',
+    mutate: (d) => {
+      const p = pickJson(join(d, 'events'));
+      const e = readJson(p);
+      e.venueName = '未登録アリーナ';
+      writeJson(p, e);
+    },
+  },
 ];
 
 // ダークマッチは公式の試合番号の外にあり、本戦とは別の連番。同じ興行に
@@ -333,3 +395,27 @@ for (const c of CASES) {
     );
   });
 }
+
+// 未登録の選手・会場は名前のまま置ける（落とさない）。登録済みの slug と同じ陣営に混在してよい。
+test('通るべき: 未登録の選手と会場を名前で持つ興行', () => {
+  const { code, out } = runWithMutation((d) => {
+    const p = pickJson(join(d, 'events'), (e) => e.matches.some((m) => m.matchType !== 'singles'));
+    const e = readJson(p);
+    e.matches.find((m) => m.matchType !== 'singles').sides[0].wrestlerIds.push({ name: '謎の来日選手' });
+    e.venueSlug = null;
+    e.venueName = '未登録アリーナ';
+    writeJson(p, e);
+  });
+  assert.equal(code, 0, `未登録の名前が落ちている:\n${out}`);
+});
+
+test('落ちるべき: 登録済み slug の孤立参照は名前が使えるようになっても落とす', () => {
+  const { code, out } = runWithMutation((d) => {
+    const p = pickJson(join(d, 'events'), (e) => e.matches.length > 0);
+    const e = readJson(p);
+    e.matches[0].sides[0].wrestlerIds.push('nonexistent-wrestler');
+    writeJson(p, e);
+  });
+  assert.equal(code, 1);
+  assert.ok(out.includes('孤立参照'), out);
+});

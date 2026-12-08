@@ -47,12 +47,15 @@ const orderLabel = (m: Match) =>
                   {i > 0 && <span class="vs">vs</span>}
                   <span class={`side${m.result?.winnerSideIndex === i ? ' winner' : ''}`}>
                     {side.teamName && <span class="team">{side.teamName}／</span>}
-                    {side.wrestlerIds.map((id, j) => {
-                      const w = wrestlerBySlug.get(id);
+                    {side.wrestlerIds.map((member, j) => {
+                      // 登録済みは slug（リンク）、未登録は { name }（テキストだけ）
+                      const w = typeof member === 'string' ? wrestlerBySlug.get(member) : undefined;
                       return (
                         <>
                           {j > 0 && <span>・</span>}
-                          {w ? <a href={`/wrestlers/${w.slug}`}>{w.name}</a> : <span>{id}</span>}
+                          {w
+                            ? <a href={`/wrestlers/${w.slug}`}>{w.name}</a>
+                            : <span>{typeof member === 'string' ? member : member.name}</span>}
                         </>
                       );
                     })}

@@ -77,7 +77,8 @@ function duration(sec) {
 }
 
 function sideText(side, wrestlerNames) {
-  const names = side.wrestlerIds.map((id) => link(wrestlerNames[id] ?? id));
+  // 未登録の選手（{ name }）は Vault に選手ノートが無いのでリンクにしない
+  const names = side.wrestlerIds.map((m) => (typeof m === 'string' ? link(wrestlerNames[m] ?? m) : m.name));
   const team = side.teamName ? `${side.teamName}（${names.join(' & ')}）` : names.join(' & ');
   return team;
 }
@@ -91,6 +92,7 @@ export function renderEvent(event, { wrestlerNames = {}, venueNames = {} } = {})
   out.push(`- 日付: ${event.date}`);
   out.push(`- 団体: ${link(promo)}`);
   if (event.venueSlug) out.push(`- 会場: ${link(venueNames[event.venueSlug] ?? event.venueSlug)}`);
+  else if (event.venueName) out.push(`- 会場: ${event.venueName}`);
   if (event.attendance) out.push(`- 観衆: ${event.attendance.toLocaleString('ja-JP')}人`);
   if (event.officialUrl) out.push(`- 公式: ${event.officialUrl}`);
   out.push('');

@@ -2,6 +2,7 @@
 // ファイル I/O・ネットワーク・git は一切呼ばない。
 import { isDeepStrictEqual } from 'node:util';
 
+import { memberKey } from './aliases.mjs';
 import { matchKey, matchRank } from './match-label.mjs';
 
 const isEmpty = (v) => v === undefined || v === null || (Array.isArray(v) && v.length === 0);
@@ -16,6 +17,12 @@ const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArr
 export function merge(existing, incoming, { sourceUrl = null } = {}) {
   const conflicts = [];
   const merged = mergeValue(existing, incoming, '', conflicts, sourceUrl, null);
+  // 会場は slug か名前のどちらか一方（スキーマの約束）。slug が決まったら名前は要らない。
+  // 未登録だった会場を足した翌日に venueSlug へ置き換わるのも、登録済みの会場を
+  // 名前に戻さないのも、conflict にしない。
+  if (isPlainObject(merged) && merged.venueSlug && 'venueName' in merged) {
+    delete merged.venueName;
+  }
   return { merged, conflicts };
 }
 
@@ -92,10 +99,21 @@ function mergeArray(existing, incoming, path, conflicts, sourceUrl, key) {
 
   // wrestlerIds は集合。並び順に意味は無く、公式の並びは記事ごとに変わる。
   // 順序違いを食い違いにすると毎回同じ conflict が出続ける。
+  // 要素は slug か未登録の { name }。後で wrestler を足すと、既存の { name } が
+  // 抽出側では slug になる。これは conflict ではなく置き換え。逆（既存の slug が
+  // 抽出側で name に戻る）は置き換えず conflict にする。
   if (key === 'wrestlerIds') {
-    const same = existing.length === incoming.length
-      && isDeepStrictEqual([...existing].sort(), [...incoming].sort());
-    if (same) return existing;
+    const restE = [...existing];
+    const restI = [];
+    for (const m of incoming) {
+      const i = restE.findIndex((e) => memberKey(e) === memberKey(m));
+      if (i === -1) restI.push(m); else restE.splice(i, 1);
+    }
+    if (!restE.length && !restI.length) return existing;
+    const upgrade = restE.length === restI.length
+      && restE.every((e) => typeof e !== 'string')
+      && restI.every((m) => typeof m === 'string');
+    if (upgrade) return incoming;
     conflicts.push({ path, existing, incoming, sourceUrl });
     return existing;
   }

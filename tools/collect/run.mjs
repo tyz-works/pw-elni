@@ -12,6 +12,7 @@ import {
   writeExtraction, readExtraction,
 } from './core/snapshot.mjs';
 import { buildIndex, resolve as resolveName } from './core/aliases.mjs';
+import { resolveEvent } from './core/resolve-event.mjs';
 import { merge } from './core/merge.mjs';
 import { renderReport } from './core/report.mjs';
 import { buildVenueIndex } from './core/venues.mjs';
@@ -38,14 +39,6 @@ const SUMMARY = join(ROOT, '.cache', 'summary.txt');
 const ADAPTERS = { ddt, stardom, njpw, ajpw, noah };
 
 let extractor = null;
-
-const MATCH_TYPE_BY_SIZE = { 1: 'singles', 2: 'tag', 3: 'six-man-tag', 4: 'eight-man-tag' };
-
-function inferMatchType(sideCount, sizeOfFirstSide) {
-  if (sideCount === 1) return 'battle-royal';
-  if (sideCount > 2) return 'multi-man';
-  return MATCH_TYPE_BY_SIZE[sizeOfFirstSide] ?? 'multi-man';
-}
 
 function parseArgs(argv) {
   const get = (flag) => {
@@ -87,100 +80,6 @@ function buildMoveIndex() {
 function eventPath(base, promotion, eventId) {
   const year = eventId.split('-')[1].slice(0, 4);
   return join(base, 'events', promotion, year, `${eventId}.json`);
-}
-
-// RawEvent（表示名）→ PartialEvent（slug）。解決できない選手名があれば
-// その興行は書かない（spec §5）。
-// 出力はスキーマの形ちょうどにする。アダプタ由来の余分なキー（finishText）を
-// そのまま流すと additionalProperties で検証に落ちる。
-function resolveEvent(rawEvent, index, moveIndex, venueIndex, promotion, sourceUrl) {
-  const unresolved = [];
-  // 同じリングネームが 1 つの陣営に複数並ぶ試合。公式がそう書いていることが
-  // あり（覆面・分身）、スキーマでは許している。ただし黙って通すと
-  // こちらの取り違えを見逃すので、レポートに上げて人間に見せる。
-  const duplicateNames = [];
-
-  // 会場はスキーマ上必須。解決できない会場を勝手に作らないので、
-  // 解決できなければこの興行は書かない（選手名と同じ扱い）。
-  const venueSlug = rawEvent.venueName ? resolveName(rawEvent.venueName, venueIndex) : null;
-  if (!venueSlug) {
-    unresolved.push({
-      promotion,
-      eventName: rawEvent.name,
-      name: `会場: ${rawEvent.venueName ?? '(取得できず)'}`,
-      sourceUrl,
-    });
-  }
-
-  const matches = rawEvent.matches.map((m) => {
-    const sides = m.sides.map((s) => {
-      const wrestlerIds = s.names.map((n) => {
-        const slug = resolveName(n, index);
-        if (!slug) unresolved.push({ promotion, eventName: rawEvent.name, name: n, sourceUrl });
-        return slug;
-      });
-      const dupes = wrestlerIds.filter((v, i) => v && wrestlerIds.indexOf(v) !== i);
-      if (dupes.length) {
-        duplicateNames.push({
-          promotion,
-          eventId: rawEvent.eventId,
-          label: matchLabel(m),
-          names: [...new Set(dupes)],
-        });
-      }
-      return { wrestlerIds, teamName: s.teamName };
-    });
-    // 陣営が 3 つ以上なら人数に関係なく multi-man。1 人ずつの 3 way を
-    // singles にすると検証器に落とされる。
-    const size = sides[0]?.wrestlerIds.length ?? 0;
-    const matchType = m.matchType ?? inferMatchType(sides.length, size);
-
-    // 技名は完全一致だけで解決する。解決できなければ null。
-    // 未登録の技を勝手に作らないのは選手と同じ方針（CLAUDE.md）。
-    // ただし技は興行の書き出しを止めない（止めると 1 件も書けない）。
-    const finishMoveSlug = m.result?.finishText
-      ? resolveName(m.result.finishText, moveIndex)
-      : null;
-
-    return {
-      order: m.order,
-      // ダークマッチを区別するのは DDT と新日本（第0試合）だけ。他のアダプタは
-      // 公式が番号を振った本戦しか返さないので card に倒す。
-      segment: m.segment ?? 'card',
-      matchType,
-      sides,
-      titleName: m.titleName,
-      timeLimitMinutes: m.timeLimitMinutes,
-      result: m.result
-        ? {
-          winnerSideIndex: m.result.winnerSideIndex,
-          decision: m.result.decision,
-          finishMoveSlug,
-          durationSeconds: m.result.durationSeconds,
-        }
-        : null,
-      confirmed: true,
-      notes: m.notes,
-    };
-  });
-  // スキーマのキーだけを持つ形に組み直す。rawEvent を展開すると
-  // アダプタ由来の venueName が混ざって additionalProperties で落ちる。
-  const event = {
-    eventId: rawEvent.eventId,
-    promotionSlug: rawEvent.promotionSlug,
-    name: rawEvent.name,
-    series: rawEvent.series,
-    date: rawEvent.date,
-    doorsOpen: rawEvent.doorsOpen,
-    bellTime: rawEvent.bellTime,
-    venueSlug,
-    attendance: rawEvent.attendance,
-    confirmed: rawEvent.confirmed,
-    matches,
-    officialUrl: rawEvent.officialUrl,
-    sources: rawEvent.sources,
-  };
-  return { event, unresolved, duplicateNames };
 }
 
 async function runPromotion(promotion, opts, result) {
@@ -347,20 +246,12 @@ async function runPromotion(promotion, opts, result) {
 
       event.sources = [{ url, title: `${event.name} | ${promotion}`, retrievedAt: today() }];
 
-      // 開催前のカードは新人・来日選手を含みやすい。未登録の選手が 1 人いる
-      // だけで興行ごと落とすと、既に取れている日時・会場まで失われて、
-      // カードを取り始める前より悪くなる。解決できなかった試合だけ落として
-      // 興行は書く。名前は unresolved として報告済みなので黙って消えるわけ
-      // ではないし、暫定カードは丸ごと差し替わるので、選手を足せば翌日入る。
-      // 公式の試合番号はそのまま残すので、抜けた試合は番号の飛びで分かる。
-      // 会場が解決できない場合は従来どおり興行ごと書かない（スキーマ上必須）。
-      let blocked = unresolved.length > 0;
-      if (kind === 'schedule' && event.venueSlug) {
-        event.matches = event.matches.filter(
-          (m) => m.sides.every((side) => side.wrestlerIds.every(Boolean)),
-        );
-        blocked = false;
-      }
+      // 未登録の選手がいても試合は落とさない（resolveEvent が公式の表記のまま
+      // { name } で置く）。名前は unresolved として報告済みで、wrestler を足せば
+      // 次の収集で slug に置き換わる。
+      // 会場も同じで、名前だけで書く（venue は作らない）。書かないのは会場の名前も
+      // 取れなかった興行だけ。
+      const blocked = !event.venueSlug && !event.venueName;
 
       // 試合が 1 つも取れず、取りこぼしが残っている興行は書かない。
       // 空のカードで書くと「対戦カード未発表」と見分けが付かなくなる。
@@ -376,7 +267,7 @@ async function runPromotion(promotion, opts, result) {
       const p = eventPath(DATA, promotion, event.eventId);
       const existing = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
       if (!existing) {
-        // 未解決の名前を含む興行は書かない（spec §5）
+        // 会場が解決できない興行は書かない
         if (!blocked) stage(promotion, event, null, result);
         continue;
       }

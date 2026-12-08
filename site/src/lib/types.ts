@@ -57,7 +57,8 @@ export interface Move {
 }
 
 export interface MatchSide {
-  wrestlerIds: string[];
+  /** 登録済みは slug、未登録の選手は { name }（リンクしないテキストで出す）。掲載順。 */
+  wrestlerIds: (string | { name: string })[];
   teamName: string | null;
 }
 
@@ -108,7 +109,9 @@ export interface PWEvent {
   date: string;
   doorsOpen: string | null;
   bellTime: string | null;
-  venueSlug: string;
+  /** 未登録の会場は null。venueName に公式の表記が入る。 */
+  venueSlug: string | null;
+  venueName?: string;
   attendance: number | null;
   confirmed: boolean;
   matches: Match[];

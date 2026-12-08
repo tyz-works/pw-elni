@@ -178,3 +178,49 @@ test('取得側のカードが空なら既存を消さない', () => {
   const { merged } = merge(existing, { matches: [] });
   assert.equal(merged.matches.length, 1);
 });
+
+// --- 未登録の名前 → 登録済み slug への置き換え ---
+const evWith = (ids, extra = {}) => ({
+  venueSlug: 'tokyo-hall',
+  matches: [{ order: 1, segment: 'card', result: { winnerSideIndex: 0 }, sides: [{ wrestlerIds: ids, teamName: null }, { wrestlerIds: ['z'], teamName: null }] }],
+  ...extra,
+});
+
+test('wrestler を足した翌日、既存の { name } は slug に置き換わり conflict にならない', () => {
+  const { merged, conflicts } = merge(evWith(['a', { name: '謎の選手' }]), evWith(['a', 'new-wrestler']), SRC);
+  assert.deepEqual(conflicts, []);
+  assert.deepEqual(merged.matches[0].sides[0].wrestlerIds, ['a', 'new-wrestler']);
+});
+
+test('既存の slug を { name } に戻さない（conflict にして既存を残す）', () => {
+  const { merged, conflicts } = merge(evWith(['a', 'b']), evWith(['a', { name: '謎の選手' }]), SRC);
+  assert.deepEqual(merged.matches[0].sides[0].wrestlerIds, ['a', 'b']);
+  assert.equal(conflicts.length, 1);
+});
+
+test('同じ未登録の名前は同一とみなす（順序・表記ゆれは conflict にしない）', () => {
+  const { conflicts } = merge(evWith([{ name: '謎 選手' }, 'a']), evWith(['a', { name: '謎選手' }]), SRC);
+  assert.deepEqual(conflicts, []);
+});
+
+test('未登録の会場を足した翌日、venueName は消えて venueSlug に置き換わる', () => {
+  const { merged, conflicts } = merge(
+    { venueSlug: null, venueName: '未登録アリーナ' },
+    { venueSlug: 'new-arena' },
+    SRC,
+  );
+  assert.deepEqual(conflicts, []);
+  assert.equal(merged.venueSlug, 'new-arena');
+  assert.equal('venueName' in merged, false);
+});
+
+test('登録済みの会場を名前に戻さない（venueSlug を残し venueName は付けない）', () => {
+  const { merged, conflicts } = merge(
+    { venueSlug: 'tokyo-hall' },
+    { venueSlug: null, venueName: '東京ホール(別表記)' },
+    SRC,
+  );
+  assert.deepEqual(conflicts, []);
+  assert.equal(merged.venueSlug, 'tokyo-hall');
+  assert.equal('venueName' in merged, false);
+});

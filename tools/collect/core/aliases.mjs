@@ -47,3 +47,13 @@ export function buildIndex(wrestlers) {
 export function resolve(name, index) {
   return index.get(normalize(name)) ?? null;
 }
+
+/**
+ * 陣営の出場者（match.sides[].wrestlerIds の要素）の同一性の鍵。
+ * 登録済みは slug 文字列、未登録は { name }。名前は名寄せと同じ正規化で比べる
+ * （表記ゆれで同じ選手が両陣営に入っても見逃さない）。
+ * @param {string | {name: string}} member
+ */
+export function memberKey(member) {
+  return typeof member === 'string' ? member : `name:${normalize(member.name)}`;
+}
