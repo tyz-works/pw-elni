@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   parse, listTargets, PROMOTION, DOM_MARK, ARTICLE_MARK,
-  eventName, extractReportLines, winnerFromReport, cleanName, reportKeyOf,
+  eventName, extractReportLines, winnerFromReport, cleanName, reportKeyOf, newsPages, loadReports,
 } from './ajpw.mjs';
 
 const fixture = (name) => readFileSync(new URL(`../__fixtures__/ajpw/${name}`, import.meta.url), 'utf8');
@@ -230,4 +230,24 @@ test('listTargets: AJPW_RESULT_PAGES で /match/page/N/ へ遡る。既定は 1 
   assert.deepEqual(await ids({ AJPW_RESULT_PAGES: '' }), ['m3']);
   assert.deepEqual(await ids({ AJPW_RESULT_PAGES: '2' }), ['m3', 'm2']);
   assert.ok(seen.includes('https://www.all-japan.co.jp/match/page/2/'));
+});
+
+test('AJPW_NEWS_PAGES: 既定は 3 ページ、指定すると /news/news/page/N/ まで遡る', async () => {
+  assert.equal(newsPages({}), 3);
+  assert.equal(newsPages({ AJPW_NEWS_PAGES: 'x' }), 3);
+  assert.equal(newsPages({ AJPW_NEWS_PAGES: '7' }), 7);
+  const run = async (env) => {
+    const seen = [];
+    const fetcher = { fetchWithDom: async (url) => { seen.push(url); return { data: [] }; } };
+    await withEnv(env, () => loadReports(fetcher));
+    return seen;
+  };
+  assert.deepEqual(await run({ AJPW_NEWS_PAGES: '' }), [
+    'https://www.all-japan.co.jp/news/news/',
+    'https://www.all-japan.co.jp/news/news/page/2/',
+    'https://www.all-japan.co.jp/news/news/page/3/',
+  ]);
+  const wide = await run({ AJPW_NEWS_PAGES: '5' });
+  assert.equal(wide.length, 5);
+  assert.equal(wide[4], 'https://www.all-japan.co.jp/news/news/page/5/');
 });

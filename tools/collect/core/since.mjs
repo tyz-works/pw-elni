@@ -33,8 +33,8 @@ export function monthsFrom(since, today, ahead = 0) {
   return out;
 }
 
-/** ページ数の環境変数。未指定・不正は 1（日次の既定） */
-export function pagesFromEnv(name, env = process.env) {
+/** ページ数の環境変数。未指定・不正は fallback（既定 1 = 日次の既定） */
+export function pagesFromEnv(name, env = process.env, fallback = 1) {
   const n = Number(env[name]);
-  return Number.isInteger(n) && n >= 1 ? n : 1;
+  return Number.isInteger(n) && n >= 1 ? n : fallback;
 }

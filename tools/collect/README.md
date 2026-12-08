@@ -205,7 +205,7 @@ DDT の場合はさらに:
 | `ddt` | `COLLECT_SINCE` | `/results?period=YYYYMM`（公開月）を since の月から今月まで。月の一覧は「もっと見る」なしで全件出る |
 | `stardom` | `COLLECT_SINCE` | `/results/` は 2 件ほどしか返さないので、`/schedule/?ym=` を since の月から先 2 か月まで。過去の月の興行は result として取る |
 | `njpw` | `NJPW_RESULT_PAGES=N` | `/result?page=N`。2026-12 時点で 11 で 2025-12 まで届く |
-| `ajpw` | `AJPW_RESULT_PAGES=N` | `/match/page/N/`（1 ページ 16 件）。2026-12 時点で 6 で 2025-11 まで届く |
+| `ajpw` | `AJPW_RESULT_PAGES=N` | `/match/page/N/`（1 ページ 16 件）。2026-12 時点で 6 で 2025-11 まで届く。勝者は詳報記事（`/news/news/`）からしか取れないので、遡るときは `AJPW_NEWS_PAGES=N`（既定 3）も増やす |
 | `noah` | 不要 | `/result/` が今年の全興行を 1 ページに並べる（年を跨ぐ分は別ページで未対応） |
 
 ```bash
