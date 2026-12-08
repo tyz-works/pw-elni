@@ -1,0 +1,26 @@
+{
+  "slug": "ultimo-guerrero",
+  "name": "ウルティモ・ゲレーロ",
+  "nameEn": "Ultimo Guerrero",
+  "aliases": [
+    "Ultimo Guerrero"
+  ],
+  "realName": null,
+  "birthDate": null,
+  "birthplace": "ドゥランゴ州ゴメスパラシオ",
+  "debutDate": "1990-09-19",
+  "heightCm": 176,
+  "weightKg": 95,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/404",
+      "title": "ウルティモ・ゲレーロ | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

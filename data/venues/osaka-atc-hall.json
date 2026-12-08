@@ -1,0 +1,30 @@
+{
+  "slug": "osaka-atc-hall",
+  "name": "ATCホール",
+  "nameEn": null,
+  "aliases": [
+    "大阪・ATCホール Cホール",
+    "大阪・ATCホール",
+    "大阪・ATCホール ※B2階"
+  ],
+  "city": "大阪",
+  "prefecture": "大阪府",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/611089",
+      "title": "NJPW PRESENTS CMLL FANTASTICA MANIA 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20260705_osaka/",
+      "title": "STARDOM in OSAKA-BAY 2026 Jul. | stardom",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.noah.co.jp/schedule/915/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

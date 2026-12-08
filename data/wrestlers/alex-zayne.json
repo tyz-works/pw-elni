@@ -1,0 +1,26 @@
+{
+  "slug": "alex-zayne",
+  "name": "アレックス・ゼイン",
+  "nameEn": "Alex Zayne",
+  "aliases": [
+    "Alex Zayne"
+  ],
+  "realName": null,
+  "birthDate": "1986-10-28",
+  "birthplace": "アメリカ・ケンタッキー州",
+  "debutDate": null,
+  "heightCm": 186,
+  "weightKg": 92,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/224578",
+      "title": "アレックス・ゼイン | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

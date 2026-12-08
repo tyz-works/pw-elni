@@ -1,0 +1,18 @@
+{
+  "slug": "nagano-arcs",
+  "name": "長野アークス",
+  "nameEn": null,
+  "aliases": [
+    "長野・長野アークス"
+  ],
+  "city": "長野",
+  "prefecture": "長野県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/894/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

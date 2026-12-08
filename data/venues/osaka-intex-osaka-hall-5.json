@@ -1,0 +1,18 @@
+{
+  "slug": "osaka-intex-osaka-hall-5",
+  "name": "インテックス大阪 5号館",
+  "nameEn": null,
+  "aliases": [
+    "大阪・インテックス大阪 5号館"
+  ],
+  "city": "大阪",
+  "prefecture": "大阪府",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/845/",
+      "title": "HaRENO Presents SUMMER EPIC 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

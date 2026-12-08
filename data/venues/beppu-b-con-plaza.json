@@ -1,0 +1,18 @@
+{
+  "slug": "beppu-b-con-plaza",
+  "name": "B-Con Plaza（別府国際コンベンションセンター）",
+  "nameEn": null,
+  "aliases": [
+    "大分・B-Con Plaza（別府国際コンベンションセンター）"
+  ],
+  "city": "別府",
+  "prefecture": "大分県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/935/",
+      "title": "NOAH Jr. TAG LEAGUE 2027 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

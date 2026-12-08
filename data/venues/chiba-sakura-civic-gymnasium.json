@@ -1,0 +1,18 @@
+{
+  "slug": "chiba-sakura-civic-gymnasium",
+  "name": "佐倉市民体育館",
+  "nameEn": null,
+  "aliases": [
+    "千葉・佐倉市民体育館"
+  ],
+  "city": "佐倉",
+  "prefecture": "千葉県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/609611",
+      "title": "永田裕志 Produce Blue Justice XVII ～青義変遷～ | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

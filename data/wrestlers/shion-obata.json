@@ -1,0 +1,27 @@
+{
+  "slug": "shion-obata",
+  "name": "小畑詩音",
+  "nameEn": "Shion Obata",
+  "aliases": [
+    "小畑 詩音",
+    "Shion Obata"
+  ],
+  "realName": null,
+  "birthDate": "2001-08-04",
+  "birthplace": "宮城県",
+  "debutDate": "2022-11-19",
+  "heightCm": 185,
+  "weightKg": 130,
+  "status": "active",
+  "promotionSlugs": [
+    "njpw"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/profile/681076",
+      "title": "小畑 詩音 | 新日本プロレス",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

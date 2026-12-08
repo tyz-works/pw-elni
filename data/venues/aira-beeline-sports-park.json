@@ -1,0 +1,18 @@
+{
+  "slug": "aira-beeline-sports-park",
+  "name": "ビーラインスポーツパーク姶良（姶良市総合運動公園体育館）",
+  "nameEn": null,
+  "aliases": [
+    "鹿児島・ビーラインスポーツパーク姶良（姶良市総合運動公園体育館）"
+  ],
+  "city": "姶良",
+  "prefecture": "鹿児島県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/627679",
+      "title": "ナッツRV Presents Road to レスリングどんたく 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

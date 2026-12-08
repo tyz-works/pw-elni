@@ -1,0 +1,18 @@
+{
+  "slug": "yonago-convention-center-big-ship",
+  "name": "米子コンベンションセンターBIG SHIP",
+  "nameEn": null,
+  "aliases": [
+    "鳥取・米子コンベンションセンターBIG SHIP"
+  ],
+  "city": "米子",
+  "prefecture": "鳥取県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/914/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

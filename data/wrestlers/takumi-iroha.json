@@ -1,0 +1,27 @@
+{
+  "slug": "takumi-iroha",
+  "name": "彩羽匠",
+  "nameEn": "Takumi Iroha",
+  "aliases": [
+    "Takumi Iroha",
+    "イロハタクミ"
+  ],
+  "realName": null,
+  "birthDate": "1993-01-04",
+  "birthplace": "福岡県福岡市",
+  "debutDate": "2013-04-29",
+  "heightCm": 170,
+  "weightKg": null,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/406/",
+      "title": "彩羽匠 | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "tokyo-boatrace-tamagawa",
+  "name": "BOAT RACE 多摩川",
+  "nameEn": null,
+  "aliases": [
+    "東京・BOAT RACE 多摩川",
+    "東京・BOATRACE多摩川"
+  ],
+  "city": "東京",
+  "prefecture": "東京都",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/6968b87292175200028727ee",
+      "title": "ドラマティック・ドリーム・タマガワ in BOAT RACE 多摩川 | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

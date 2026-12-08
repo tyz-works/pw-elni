@@ -1,0 +1,18 @@
+{
+  "slug": "tsubame-civic-gymnasium",
+  "name": "燕市民体育館",
+  "nameEn": null,
+  "aliases": [
+    "新潟・燕市民体育館"
+  ],
+  "city": "燕",
+  "prefecture": "新潟県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/632108",
+      "title": "セキチュー Presents BEST OF THE SUPER Jr.33 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

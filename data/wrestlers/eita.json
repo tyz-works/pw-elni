@@ -1,0 +1,26 @@
+{
+  "slug": "eita",
+  "name": "Eita",
+  "nameEn": "Eita",
+  "aliases": [
+    "エイタ"
+  ],
+  "realName": null,
+  "birthDate": "1991-10-27",
+  "birthplace": "長野県",
+  "debutDate": "2011-05-30",
+  "heightCm": 170,
+  "weightKg": 75,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/216/",
+      "title": "Eita | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

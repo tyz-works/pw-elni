@@ -1,0 +1,18 @@
+{
+  "slug": "toyokawa-city-gymnasium",
+  "name": "豊川市総合体育館",
+  "nameEn": null,
+  "aliases": [
+    "愛知県・豊川市総合体育館"
+  ],
+  "city": "豊川",
+  "prefecture": "愛知県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260223_inaba/",
+      "title": "【他団体参戦】稲葉姉妹自主興行 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

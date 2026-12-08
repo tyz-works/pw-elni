@@ -1,0 +1,26 @@
+{
+  "slug": "titus-alexander",
+  "name": "タイタス・アレクサンダー",
+  "nameEn": "Titus Alexander",
+  "aliases": [
+    "Titus Alexander"
+  ],
+  "realName": null,
+  "birthDate": "2000-09-27",
+  "birthplace": "カリフォルニア州サクラメント（アメリカ合衆国）",
+  "debutDate": "2018-07-17",
+  "heightCm": 182,
+  "weightKg": 92,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/414/",
+      "title": "タイタス・アレクサンダー | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

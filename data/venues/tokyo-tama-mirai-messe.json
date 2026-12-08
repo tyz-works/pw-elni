@@ -1,0 +1,18 @@
+{
+  "slug": "tokyo-tama-mirai-messe",
+  "name": "東京たま未来メッセ",
+  "nameEn": null,
+  "aliases": [
+    "東京・東京たま未来メッセ"
+  ],
+  "city": "東京",
+  "prefecture": "東京都",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/809/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

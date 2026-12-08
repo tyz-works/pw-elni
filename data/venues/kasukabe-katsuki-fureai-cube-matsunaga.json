@@ -1,0 +1,25 @@
+{
+  "slug": "kasukabe-katsuki-fureai-cube-matsunaga",
+  "name": "活樹ふれあいキューブ マツナガ 多目的ホール（旧：春日部ふれあいキューブ）",
+  "nameEn": null,
+  "aliases": [
+    "埼玉・活樹ふれあいキューブ マツナガ 多目的ホール（旧：春日部ふれあいキューブ）",
+    "埼玉・活樹ふれあいキューブ マツナガ 多目的ホール",
+    "春日部ふれあいキューブ"
+  ],
+  "city": "春日部",
+  "prefecture": "埼玉県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/897/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/10062/",
+      "title": "「チャンピオン・カーニバル2026」～正和工業株式会社presents～ | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

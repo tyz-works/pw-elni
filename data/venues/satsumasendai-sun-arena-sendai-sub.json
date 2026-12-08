@@ -1,0 +1,18 @@
+{
+  "slug": "satsumasendai-sun-arena-sendai-sub",
+  "name": "サンアリーナせんだいサブアリーナ",
+  "nameEn": null,
+  "aliases": [
+    "鹿児島・サンアリーナせんだいサブアリーナ"
+  ],
+  "city": "鹿児島",
+  "prefecture": "鹿児島県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/775/",
+      "title": "LETHAL ODYSSEY TOUR 2026 ～BASE FOOD PRESENTS NOAH Jr. TAG LEAGUE 2026～ | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

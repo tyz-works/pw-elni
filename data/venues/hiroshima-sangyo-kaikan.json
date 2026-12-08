@@ -1,0 +1,30 @@
+{
+  "slug": "hiroshima-sangyo-kaikan",
+  "name": "広島産業会館",
+  "nameEn": null,
+  "aliases": [
+    "広島県・広島産業会館 東館",
+    "広島・広島産業会館 東展示館",
+    "広島産業会館 東展示館"
+  ],
+  "city": "広島",
+  "prefecture": "広島県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260419_jto/",
+      "title": "【JTO】広島大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.noah.co.jp/schedule/774/",
+      "title": "LETHAL ODYSSEY TOUR 2026 ～BASE FOOD PRESENTS NOAH Jr. TAG LEAGUE 2026～ | noah",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/11675/",
+      "title": "「熱闘！サマーアクションウォーズ2026」～株式会社平岡presents～ | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

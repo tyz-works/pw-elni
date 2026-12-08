@@ -1,0 +1,18 @@
+{
+  "slug": "saga-saga-arena",
+  "name": "SAGAアリーナ",
+  "nameEn": null,
+  "aliases": [
+    "佐賀・SAGAアリーナ"
+  ],
+  "city": "佐賀",
+  "prefecture": "佐賀県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/627682",
+      "title": "ナッツRV Presents Road to レスリングどんたく 2026 ～レスリング肥前の国～ | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

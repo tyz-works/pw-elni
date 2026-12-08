@@ -1,0 +1,23 @@
+{
+  "slug": "kanagawa-kalutz-kawasaki",
+  "name": "カルッツかわさき",
+  "nameEn": null,
+  "aliases": [
+    "神奈川・カルッツかわさき"
+  ],
+  "city": "神奈川",
+  "prefecture": "神奈川県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/856/",
+      "title": "KAWASAKI SUMMER VOYAGE 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20260705_gokigen/",
+      "title": "【他団体参戦】ゴキゲンプロレス | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "shizuoka-shimizu-marine-building",
+  "name": "清水マリンビル",
+  "nameEn": null,
+  "aliases": [
+    "静岡・清水マリンビル"
+  ],
+  "city": "静岡",
+  "prefecture": "静岡県",
+  "capacity": null,
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/767/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20261017_gokigen/",
+      "title": "【他団体参戦】ゴキゲンプロレス | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

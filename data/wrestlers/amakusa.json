@@ -1,0 +1,26 @@
+{
+  "slug": "amakusa",
+  "name": "AMAKUSA",
+  "nameEn": "Amakusa",
+  "aliases": [
+    "アマクサ"
+  ],
+  "realName": null,
+  "birthDate": null,
+  "birthplace": "熊本県",
+  "debutDate": "2022-11-03",
+  "heightCm": null,
+  "weightKg": null,
+  "status": "active",
+  "promotionSlugs": [
+    "noah"
+  ],
+  "finishingMoveSlugs": [],
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/profile/323/",
+      "title": "AMAKUSA | プロレスリング・ノア公式サイト",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
