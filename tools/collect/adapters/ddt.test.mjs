@@ -424,3 +424,15 @@ test('番号の付かない試合（再試合）が挟まったら位置を優�
   assert.equal(orders[2], 3, '再試合は第二試合の次');
   assert.equal(orders[3], 4, '第三試合は再試合の後ろ');
 });
+
+// 公式が 2 陣営以上に WIN を付ける試合は、最初の WIN を勝者にしない。
+// 単一の勝者は推測せず、公式の表示を notes に残す（STARDOM の 2 名勝利と同じ扱い）。
+test('両陣営に WIN が出る試合は勝者を決めず notes に残す', () => {
+  const raw = RAW.replace(/(サンプル選手権試合\n)LOSE(\n+＜王者＞)/, '$1WIN$2');
+  assert.notEqual(raw, RAW);
+  const m = parse(raw, TARGET).event.matches[2];
+  assert.equal(m.sides.length, 2);
+  assert.equal(m.result, null);
+  assert.match(m.notes, /2陣営.*WIN/);
+  assert.match(m.notes, /単一の勝者は記録しない/);
+});

@@ -344,7 +344,7 @@ function parseMatch(block, order, segment) {
   // 大きくなりすぎたとき。中身を推測で切り出さず、丸ごと取りこぼしに回す。
   if (body.some((l) => l.length > NARRATIVE_MIN_LENGTH)) return null;
 
-  const { sides, winnerSideIndex } = parseSides(body);
+  const { sides, winnerSideIndex, winCount } = parseSides(body);
   if (sides.length < 1) return null;
 
   return {
@@ -356,7 +356,7 @@ function parseMatch(block, order, segment) {
       titleName,
       timeLimitMinutes,
       result: resultOf({ winnerSideIndex, decision, finishText, durationSeconds }),
-      notes: noteLine ?? null,
+      notes: winCount > 1 ? doubleWinNotes(noteLine, winCount) : (noteLine ?? null),
     },
     // この試合が消費した範囲の終わり。以降に中身が残っていれば別の試合。
     endIdx: Math.max(durIdx + 1, noteIdx + 1),
@@ -370,6 +370,14 @@ const NO_WINNER_OK = new Set(['draw', 'time-limit-draw', 'no-contest']);
 function resultOf(result) {
   if (result.winnerSideIndex === null && !NO_WINNER_OK.has(result.decision)) return null;
   return result;
+}
+
+// 公式が複数の陣営に WIN を付ける試合の notes。公式の表示を残し、勝者は決めない
+// （STARDOM の 2 名勝利と同じ考え）。既存の手入力の notes と同じ書式にする。
+function doubleWinNotes(noteLine, winCount) {
+  const official = `公式は${winCount}陣営に WIN の表示があり、単一の勝者は記録しない。`;
+  if (!noteLine) return official;
+  return `${noteLine}${/[。.]$/.test(noteLine) ? '' : '。'}${official}`;
 }
 
 // WIN/LOSE は名前の前にも後ろにも出る。直近に出た勝敗ラベルを
@@ -404,9 +412,13 @@ function parseSides(lines) {
     }
   }
 
-  const winnerSideIndex = outcome.indexOf('WIN');
+  // WIN が 2 陣営以上に出る試合（ダブル首固めなど）は、最初の WIN を勝者に
+  // しない。陣営の勝敗のモデルで表せないので勝者は決めず、数だけ返す。
+  const winCount = outcome.filter((o) => o === 'WIN').length;
+  const winnerSideIndex = winCount === 1 ? outcome.indexOf('WIN') : -1;
   return {
     sides: sides.filter((s) => s.names.length > 0),
     winnerSideIndex: winnerSideIndex === -1 ? null : winnerSideIndex,
+    winCount,
   };
 }
