@@ -22,6 +22,7 @@ import { mergeLlmMatch, pairWithCards } from './core/llm-merge.mjs';
 import * as ddt from './adapters/ddt.mjs';
 import * as stardom from './adapters/stardom.mjs';
 import * as njpw from './adapters/njpw.mjs';
+import * as ajpw from './adapters/ajpw.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const DATA = join(ROOT, 'data');
@@ -33,7 +34,7 @@ const ACKNOWLEDGED = join(ROOT, 'tools', 'collect', 'acknowledged-conflicts.json
 // 通知用の 1 行要約。レポート全文は長すぎて通知に載らない。
 const SUMMARY = join(ROOT, '.cache', 'summary.txt');
 
-const ADAPTERS = { ddt, stardom, njpw };
+const ADAPTERS = { ddt, stardom, njpw, ajpw };
 
 let extractor = null;
 
