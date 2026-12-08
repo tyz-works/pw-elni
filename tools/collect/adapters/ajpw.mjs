@@ -17,6 +17,7 @@
 // 行にする。詳報の記事本文（コメント等）はスナップショットに入れない。
 // 試合行だけを抜き出して入れる（記事の転載にしない）。
 import { decisionFrom } from '../core/decision.mjs';
+import { pagesFromEnv } from '../core/since.mjs';
 
 export const PROMOTION = 'ajpw';
 
@@ -28,7 +29,6 @@ export const ARTICLE_MARK = '=== pw-elni: 詳報（記事から） ===';
 // 結果一覧を何ページ見るか。1 ページに 15 件前後。日次の運用では直近しか要らない。
 // 過去の一括収集は別 task（この mission の範囲外）。
 // 環境変数 AJPW_RESULT_PAGES で増やせる（過去分をまとめて取るとき・調査用）。
-const RESULT_PAGES = Number(process.env.AJPW_RESULT_PAGES) || 1;
 // 詳報を探すためのニュース一覧を何ページ見るか。1 ページ 16 件で、1 興行あたり
 // 記事が 3〜5 本出るので、直近の結果ページ（15 件）の詳報を覆うには 3 ページ要る。
 const NEWS_PAGES = 3;
@@ -86,7 +86,8 @@ export async function listTargets(fetcher) {
   const targets = [];
   const seen = new Set();
 
-  for (let page = 1; page <= RESULT_PAGES; page++) {
+  const resultPages = pagesFromEnv('AJPW_RESULT_PAGES');
+  for (let page = 1; page <= resultPages; page++) {
     const url = page === 1 ? `${BASE}/match/` : `${BASE}/match/page/${page}/`;
     const ids = uniq((await fetcher.fetchLinks(url)).flatMap((h) => RESULT_ID_RE.exec(h)?.[1] ?? []));
     for (const id of ids) {

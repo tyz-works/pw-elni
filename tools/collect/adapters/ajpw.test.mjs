@@ -209,3 +209,25 @@ test('listTargets: /match/ と /events/ 直下だけ。/news/events/ は興行�
     { id: 'e14517', url: 'https://www.all-japan.co.jp/events/14517/', kind: 'schedule' },
   ]);
 });
+
+// 環境変数を一時的に差し替えて fn を実行する（他のテストに漏らさない）。
+async function withEnv(vars, fn) {
+  const saved = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
+  Object.assign(process.env, vars);
+  try { return await fn(); } finally {
+    for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+}
+
+test('listTargets: AJPW_RESULT_PAGES で /match/page/N/ へ遡る。既定は 1 ページ', async () => {
+  const links = {
+    'https://www.all-japan.co.jp/match/': ['https://www.all-japan.co.jp/match/3/'],
+    'https://www.all-japan.co.jp/match/page/2/': ['https://www.all-japan.co.jp/match/2/', 'https://www.all-japan.co.jp/match/3/'],
+  };
+  const seen = [];
+  const fetcher = { fetchLinks: async (url) => { seen.push(url); return links[url] ?? []; } };
+  const ids = async (env) => (await withEnv(env, () => listTargets(fetcher))).map((t) => t.id);
+  assert.deepEqual(await ids({ AJPW_RESULT_PAGES: '' }), ['m3']);
+  assert.deepEqual(await ids({ AJPW_RESULT_PAGES: '2' }), ['m3', 'm2']);
+  assert.ok(seen.includes('https://www.all-japan.co.jp/match/page/2/'));
+});
