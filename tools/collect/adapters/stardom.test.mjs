@@ -60,7 +60,7 @@ test('勝者・時間・決まり手を取る', () => {
 
 test('選手権試合から王座名を取る', () => {
   const { event } = parse(RAW, TARGET);
-  assert.equal(event.matches[1].titleName, 'サンプル王座');
+  assert.equal(event.matches[1].titleName, 'サンプル王座選手権試合');
   assert.equal(event.matches[0].titleName, null);
 });
 
@@ -194,4 +194,134 @@ test('日付で始まらない slug は落とさない', async () => {
   });
   const targets = await listTargets(f, '2026-09-01');
   assert.deepEqual(targets.map((t) => t.id), ['special-event']);
+});
+
+// ---- 実データで崩れた形（inline の最小スナップショット） ----
+
+const HEADER = `TOP サンプル
+サンプル大会
+日時
+2026年11月22日（日）
+会場
+福島・サンプルホール
+チケット詳細はこちら`;
+const raw = (body) => `${HEADER}\n${body}\n試合レポートを見る\nPREV\n`;
+const T = { id: 'x', url: 'https://example.test/event/x/', kind: 'result' };
+
+// 王座戦の陣営ラベル「≪王者≫」「≪挑戦者≫」を選手名にすると、解決できない
+// null が陣営に混ざる（実データでは [null, "mizumori"] になり singles が tag に化けた）。
+test('≪王者≫≪挑戦者≫のラベルを選手名にしない', () => {
+  const { event } = parse(raw(`サンプル選手権試合
+≪王者≫
+架空きど
+WIN
+
+VS
+
+≪挑戦者≫
+架空すず
+LOSE
+
+13分43秒
+
+架空きど：サンプル脚殺→片エビ固め`), T);
+  assert.deepEqual(event.matches[0].sides.map((s) => s.names), [['架空きど'], ['架空すず']]);
+});
+
+// 結果ページの冒頭には大会の総括が並ぶ。第 1 ブロックの先頭に付くので、
+// 選手名として拾うと unresolved が 1 興行で 9 件出ていた。
+test('第 1 ブロックの手前の本文を選手名にしない', () => {
+  const { event } = parse(raw(`スターダムは11月22日、福島で「サンプル大会」を開催した。全6試合が行われ、架空はなが勝利した。
+
+第1試合は、架空はな＆架空ゆきと架空そら＆架空うみのタッグマッチ。
+
+「残り2週間、楽しみにしていてください」
+
+タッグマッチ
+架空はな
+WIN
+架空ゆき
+
+VS
+
+架空そら
+LOSE
+架空うみ
+
+10分15秒
+
+架空はな：サンプルボム`), T);
+  assert.equal(event.matches.length, 1);
+  assert.deepEqual(event.matches[0].sides.map((s) => s.names), [['架空はな', '架空ゆき'], ['架空そら', '架空うみ']]);
+  assert.equal(event.matches[0].result.decision, 'unknown');
+});
+
+// リーグ戦の時間切れ引き分けは「15分」の次の行が星取。決まり手にすると
+// decision が unknown のまま勝者なしで検証器に落ち、興行ごと反映されなかった。
+test('時間切れ引き分けは星取の行を決まり手にせず time-limit-draw', () => {
+  const { event } = parse(raw(`ブルーゴッデス公式戦
+架空はな
+DRAW
+架空ゆき
+
+VS
+
+架空そら
+DRAW
+架空うみ
+
+15分
+
+GORI N' ROSES（3勝2敗1分＝7点）
+チーム教室（2勝4敗1分＝5点）`), T);
+  assert.deepEqual(event.matches[0].result, {
+    winnerSideIndex: null, decision: 'time-limit-draw', finishText: null, durationSeconds: 900,
+  });
+});
+
+test('秒つきの DRAW は draw', () => {
+  const { event } = parse(raw(`公式戦
+架空はな
+DRAW
+
+VS
+
+架空そら
+DRAW
+
+14分59秒
+
+架空はな：両者ダウン`), T);
+  assert.equal(event.matches[0].result.decision, 'draw');
+});
+
+test('関節技は submission、TKO→フォールは pinfall', () => {
+  const { event } = parse(raw(`シングルマッチ
+架空はな
+WIN
+
+VS
+
+架空そら
+LOSE
+
+10分46秒
+
+架空はな：腕ひしぎ逆十字固め
+試合レポートを見る
+タッグマッチ
+架空はな
+WIN
+架空ゆき
+
+VS
+
+架空そら
+LOSE
+架空うみ
+
+13分32秒
+
+架空はな：TKO→片エビ固め`), T);
+  assert.deepEqual(event.matches.map((m) => m.result.decision), ['submission', 'pinfall']);
 });

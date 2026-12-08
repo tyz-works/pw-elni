@@ -275,3 +275,65 @@ test('時刻が無ければ null にする', () => {
   assert.equal(event.bellTime, null);
   assert.equal(event.date, '2026-10-01', '時刻が無くても日付は取れる');
 });
+
+// ---- 実データで崩れた形（inline の最小スナップショット） ----
+
+const DDT_HEADER = `TOP
+試合結果
+2026/09/27
+
+試合結果
+
+サンプル大会2026
+サンプル大会2026
+日時
+2026年9月27日
+会場
+東京・サンプルホール
+`;
+
+// 公式に WIN/LOSE の表示が無い試合。decision だけ pinfall で勝者なしの result を
+// 作ると、検証器が「decision が pinfall なのに winnerSideIndex が null」で落とし、
+// 興行ごと反映されなくなる（ddt-20260927-0）。勝者を決められないので未確定にする。
+test('勝敗表示のない試合は result を null にする', () => {
+  const { event } = parse(`${DDT_HEADER}
+第一試合　15分一本勝負
+
+架空一郎
+
+VS
+
+架空二郎
+
+11分20秒
+
+片エビ固め
+
+※サンプルボム
+`, TARGET);
+  assert.equal(event.matches[0].result, null);
+  assert.equal(event.matches[0].sides.length, 2);
+});
+
+test('勝敗表示があれば result を作る', () => {
+  const { event } = parse(`${DDT_HEADER}
+第一試合　15分一本勝負
+
+架空一郎
+
+WIN
+
+VS
+
+架空二郎
+
+LOSE
+
+11分20秒
+
+脇固め
+`, TARGET);
+  assert.deepEqual(event.matches[0].result, {
+    winnerSideIndex: 0, decision: 'submission', finishText: null, durationSeconds: 680,
+  });
+});
