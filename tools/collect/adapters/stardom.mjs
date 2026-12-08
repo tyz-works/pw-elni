@@ -216,10 +216,14 @@ function parseResult(raw, target) {
   const date = parseDate(lines);
 
   const matches = [];
-  for (const block of splitMatches(lines)) {
-    const parsed = parseMatch(block, matches.length + 1);
-    if (parsed) matches.push(parsed);
-    else unparsed.push(block.join('\n'));
+  for (const raw of splitMatches(lines)) {
+    const { blocks, orphan } = splitRematch(raw);
+    for (const block of blocks) {
+      const parsed = parseMatch(block, matches.length + 1);
+      if (parsed) matches.push(parsed);
+      else unparsed.push(block.join('\n'));
+    }
+    if (orphan) unparsed.push(orphan.join('\n'));
   }
 
   const event = {
@@ -296,6 +300,30 @@ function splitMatches(lines) {
     cur.push(l);
   }
   return blocks;
+}
+
+// 1 ブロック（「試合レポートを見る」から次まで）に、短い決着の後ろへ再試合が
+// 続くことがある（時間 → 決まり手 → 注記 → 次の見出し・陣営・時間）。最初の
+// 時間だけ読むと再試合が黙って消えるので、最初の時間より後ろの最初の VS から
+// 見出しまで遡って、そこから次の試合として切り出す（再帰で 3 試合以上も扱う）。
+// 見出しの手前は決まり手（：）・※ 注記・本文のどれかで区切られている。
+// 2 つ目の時間があるのに切り出せないときは orphan として返し、取りこぼしに回す。
+function splitRematch(block) {
+  const d = block.findIndex((l) => DURATION_RE.test(l));
+  if (d === -1) return { blocks: [block], orphan: null };
+  const v = block.findIndex((l, k) => k > d && l === 'VS');
+  if (v === -1) {
+    const rest = block.slice(d + 1);
+    return rest.some((l) => DURATION_RE.test(l))
+      ? { blocks: [block.slice(0, d + 1)], orphan: rest }
+      : { blocks: [block], orphan: null };
+  }
+  let k = v - 1;
+  while (k > d && !(block[k] && (block[k].includes('：') || block[k].startsWith('※') || isProse(block[k])))) k--;
+  const start = block.findIndex((l, i) => i > k && l);
+  if (start === -1 || start >= v) return { blocks: [block], orphan: null };
+  const tail = splitRematch(block.slice(start));
+  return { blocks: [block.slice(0, k + 1), ...tail.blocks], orphan: tail.orphan };
 }
 
 function parseMatch(block, order) {

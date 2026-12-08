@@ -462,3 +462,34 @@ test('試合の無い開催前ページは今までどおり興行として返�
   assert.equal(r.event.name, 'STARDOM Fan Meeting 2026 in HAMAMATSU');
   assert.equal(r.skipped, undefined);
 });
+
+// 1 ブロックに「短い決着 + 再試合」が続く形（stardom-20260220 第2試合）。
+// 最初の時間だけ読んで再試合を捨てると、勝敗が逆の試合が黙って消える。
+test('1 ブロックの再試合を捨てず、後ろを次の order の試合にする（見出しの前に本文がある形）', () => {
+  const { event, unparsed } = parse(fixture('rematch-sample.txt'), TARGET);
+  assert.equal(unparsed.length, 0);
+  assert.deepEqual(event.matches.map((m) => m.order), [1, 2, 3]);
+  const [first, again, tag] = event.matches;
+  assert.equal(first.result.durationSeconds, 7);
+  assert.equal(again.result.durationSeconds, 231);
+  assert.equal(again.result.winnerSideIndex, 1);
+  assert.deepEqual(again.sides.map((s) => s.names), [['安納サオリ'], ['鹿島沙希']]);
+  assert.equal(tag.sides[0].names[0], '山下りな');
+});
+
+test('再試合の見出しが ※ 注記の直後にある形（stardom-20260221 第5試合）も 2 試合にする', () => {
+  const { event, unparsed } = parse(fixture('rematch-note-sample.txt'), TARGET);
+  assert.equal(unparsed.length, 0);
+  assert.equal(event.matches.length, 2);
+  assert.equal(event.matches[0].result.durationSeconds, 7);
+  assert.equal(event.matches[1].result.durationSeconds, 756);
+  assert.equal(event.matches[1].result.winnerSideIndex, 1);
+});
+
+test('2 つ目の時間があるのに再試合を組めないブロックは unparsed に回す（黙って捨てない）', () => {
+  const raw = fixture('rematch-sample.txt').replace('スペシャルシングルマッチ\n安納サオリ\nLOSE\n\nVS\n\n鹿島沙希\nWIN\n\n3分51秒', '再試合\n\n3分51秒');
+  const { event, unparsed } = parse(raw, TARGET);
+  assert.ok(unparsed.length >= 1);
+  assert.ok(unparsed.some((u) => u.includes('3分51秒')));
+  assert.equal(event.matches.filter((m) => m.result?.durationSeconds === 7).length, 1);
+});
