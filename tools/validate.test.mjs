@@ -9,10 +9,10 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readdirSync, readFileSync, writeFileSync, rmSync, renameSync, mkdirSync } from 'node:fs';
+import { openSync, closeSync, cpSync, mkdtempSync, readdirSync, readFileSync, writeFileSync, rmSync, renameSync, mkdirSync } from 'node:fs';
 import { basename, join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -22,14 +22,28 @@ const VALIDATE = join(ROOT, 'tools', 'validate.mjs');
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const writeJson = (p, o) => writeFileSync(p, JSON.stringify(o, null, 2) + '\n', 'utf8');
 
+/**
+ * validate.mjs を実行する。stdout / stderr は一時ファイルの fd に向ける。
+ * パイプだと容量 (64KB) を超えた出力が読み手次第で欠けるため、テストをその影響から切り離す。
+ */
+function runValidate(dataDir, workDir) {
+  const outPath = join(workDir, 'validate.out');
+  const fd = openSync(outPath, 'w');
+  try {
+    const r = spawnSync(process.execPath, [VALIDATE, '--data', dataDir], { stdio: ['ignore', fd, fd] });
+    return { code: r.status, out: readFileSync(outPath, 'utf8') };
+  } finally {
+    closeSync(fd);
+  }
+}
+
 /** data/ を複製して mutate を適用し、validate.mjs を実行した結果を返す。 */
 function runWithMutation(mutate) {
   const dir = mkdtempSync(join(tmpdir(), 'pw-elni-test-'));
   try {
     cpSync(SRC_DATA, join(dir, 'data'), { recursive: true });
     mutate(join(dir, 'data'));
-    const r = spawnSync(process.execPath, [VALIDATE, '--data', join(dir, 'data')], { encoding: 'utf8' });
-    return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') };
+    return runValidate(join(dir, 'data'), dir);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -57,12 +71,33 @@ function pickJson(dir, pred = () => true) {
   return hit;
 }
 
+/**
+ * どの興行・ニュースからも参照されていない選手のファイルを 1 件選ぶ。
+ * 壊しても孤立参照などの二次エラーが出ず、出力が 1 件に絞れる。
+ */
+function pickUnreferencedWrestler(d) {
+  const refs = new Set();
+  const walk = (v) => {
+    if (typeof v === 'string') refs.add(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  for (const dir of ['events', 'news', 'promotions']) {
+    for (const f of readdirSync(join(d, dir), { recursive: true }).map(String)) {
+      if (f.endsWith('.json')) walk(readJson(join(d, dir, f)));
+    }
+  }
+  const hit = readdirSync(join(d, 'wrestlers')).sort().find((f) => f.endsWith('.json') && !refs.has(f.replace(/\.json$/, '')));
+  assert.ok(hit, 'どこからも参照されていない選手が data/wrestlers にない');
+  return join(d, 'wrestlers', hit);
+}
+
 const CASES = [
   {
     name: 'スキーマ違反: slug に大文字',
     expect: 'スキーマ違反',
     mutate: (d) => {
-      const p = join(d, 'wrestlers', 'mao.json');
+      const p = pickUnreferencedWrestler(d);
       const w = readJson(p);
       w.slug = 'MAO';
       writeJson(p, w);
@@ -155,7 +190,7 @@ const CASES = [
     name: '日付整合: debutDate が birthDate 以前',
     expect: '日付整合',
     mutate: (d) => {
-      const p = join(d, 'wrestlers', 'mao.json');
+      const p = pickUnreferencedWrestler(d);
       const w = readJson(p);
       w.birthDate = '1994-05-05';
       w.debutDate = '1990-01-01';
@@ -477,4 +512,39 @@ test('落ちるべき: manualNulls が未知の欄名（スキーマ）', () => 
     m.manualNulls = ['sides']; m.notes = '理由';
   }));
   assert.equal(code, 1);
+});
+
+/**
+ * 回帰: 失敗の出力が 64KB (パイプ容量) を超え、読み手が遅れても、最後のファイルの行まで出る。
+ * 以前は console.error の直後に process.exit(1) していて、詰まったパイプの残りが捨てられた。
+ * ここだけは意図的にパイプで受ける (fd に逃がすと再現しない)。
+ */
+test('出力が 64KB を超えて読み手が遅れても、最後のファイルの行まで出る', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pw-elni-test-'));
+  try {
+    cpSync(SRC_DATA, join(dir, 'data'), { recursive: true });
+    const wdir = join(dir, 'data', 'wrestlers');
+    const bad = [];
+    // スキーマに通る選手を、ファイル名と slug が食い違う形で大量に複製する (1 ファイルにつき 1 件以上の失敗が出る)
+    const base = readJson(pickJson(wdir));
+    for (let i = 0; i < 800; i++) {
+      const slug = `zz-bad-${String(i).padStart(4, '0')}`;
+      writeJson(join(wdir, `${slug}.json`), base);
+      bad.push(slug);
+    }
+    const child = spawn(process.execPath, [VALIDATE, '--data', join(dir, 'data')], { stdio: ['ignore', 'pipe', 'pipe'] });
+    child.stderr.pause();
+    const chunks = [];
+    child.stderr.on('data', (c) => chunks.push(c));
+    const closed = new Promise((res) => child.on('close', res));
+    await new Promise((r) => setTimeout(r, 1000)); // 子が詰まったパイプに書き続ける時間
+    child.stderr.resume();
+    const code = await closed;
+    const out = Buffer.concat(chunks).toString('utf8');
+    assert.ok(Buffer.byteLength(out) > 64 * 1024, `出力が 64KB を超えていない (${Buffer.byteLength(out)}B): テストの前提が崩れた`);
+    assert.equal(code, 1);
+    assert.ok(out.includes(`${bad.at(-1)}.json`), `最後のファイル ${bad.at(-1)} の行が出力に無い (出力が途中で切れた)`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
