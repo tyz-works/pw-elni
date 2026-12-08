@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { buildIndex } from './aliases.mjs';
 import { buildVenueIndex } from './venues.mjs';
-import { resolveEvent } from './resolve-event.mjs';
+import { resolveEvent, canWrite } from './resolve-event.mjs';
 
 const wrestlers = buildIndex([
   { slug: 'a-san', name: '甲野 一', aliases: [] },
@@ -83,6 +83,28 @@ test('会場の名前すら取れない興行は venueSlug も venueName も無�
   const { event } = run(raw({ venueName: null }));
   assert.equal(event.venueSlug, null);
   assert.equal(event.venueName, undefined);
+});
+
+test('他団体参戦で会場が取れなければ、会場不明のまま書ける（unresolved にも出さない）', () => {
+  const { event, unresolved } = run(raw({ venueName: null, externalEvent: true }));
+  assert.equal(event.venueSlug, null);
+  assert.equal('venueName' in event, false);
+  assert.equal(event.externalEvent, true);
+  assert.deepEqual(unresolved, []);
+  assert.equal(canWrite(event), true);
+});
+
+test('canWrite: 通常の興行は会場の名前すら無ければ書かない。他団体参戦は書く', () => {
+  assert.equal(canWrite({ venueSlug: null }), false);
+  assert.equal(canWrite({ venueSlug: null, venueName: '未登録アリーナ' }), true);
+  assert.equal(canWrite({ venueSlug: 'tokyo-hall' }), true);
+  assert.equal(canWrite({ venueSlug: null, externalEvent: true }), true);
+});
+
+test('他団体参戦でも、会場の表記が取れたときは今までどおり名前で置く', () => {
+  const { event, unresolved } = run(raw({ venueName: '未登録アリーナ', externalEvent: true }));
+  assert.equal(event.venueName, '未登録アリーナ');
+  assert.deepEqual(unresolved.map((u) => u.name), ['会場: 未登録アリーナ']);
 });
 
 test('未登録の名前が両陣営に表記ゆれで入っても重複として上げる', () => {

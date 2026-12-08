@@ -46,7 +46,7 @@ const venue = event.venueSlug ? venueBySlug.get(event.venueSlug) : undefined;
 
     <dt>会場</dt>
     <dd>
-      {venue ? <a href={`/venues/${venue.slug}`}>{venue.name}</a> : (event.venueName ?? event.venueSlug)}
+      {venue ? <a href={`/venues/${venue.slug}`}>{venue.name}</a> : (event.venueName ?? event.venueSlug ?? '不明')}
       {venue && <>（{venue.prefecture}{venue.city}）</>}
     </dd>
 

@@ -76,6 +76,12 @@ test('勝者がいない試合は勝者を書かない', () => {
   assert.ok(!md.includes('勝者'));
 });
 
+test('会場が公式に載らない他団体参戦は「会場: 不明」と書く（空の会場を黙って出さない）', () => {
+  const { venueSlug: _drop, ...rest } = EVENT;
+  const e = { ...rest, venueSlug: null, externalEvent: true, matches: [] };
+  assert.match(renderEvent(e, { wrestlerNames: NAMES, venueNames: VENUES }), /- 会場: 不明/);
+});
+
 test('選手ノートに出場興行を並べる', () => {
   const md = renderWrestlerBody('a', [EVENT], { wrestlerNames: NAMES });
   assert.match(md, /\[\[njpw-20260816-0\]\]/);

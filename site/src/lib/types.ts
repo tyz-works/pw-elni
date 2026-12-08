@@ -111,7 +111,7 @@ export interface PWEvent {
   date: string;
   doorsOpen: string | null;
   bellTime: string | null;
-  /** 未登録の会場は null。venueName に公式の表記が入る。 */
+  /** 未登録の会場は null。venueName に公式の表記が入る。他団体参戦で会場が公式に載らないものは null で venueName も無い（サイトは「不明」と出す）。 */
   venueSlug: string | null;
   venueName?: string;
   attendance: number | null;

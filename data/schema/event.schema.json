@@ -18,7 +18,7 @@
     "doorsOpen": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/nullableTime" },
     "bellTime": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/nullableTime" },
     "venueSlug": {
-      "description": "登録済みの会場の slug（存在しないと CI が落ちる。サイトではリンク）。未登録の会場は null にして venueName に公式の表記を置く。",
+      "description": "登録済みの会場の slug（存在しないと CI が落ちる。サイトではリンク）。未登録の会場は null にして venueName に公式の表記を置く。例外: 他団体参戦（externalEvent: true）で公式のページに会場が載らないものだけ、null かつ venueName なし（会場不明）を許す。サイトは「不明」と出す。",
       "oneOf": [
         { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/slug" },
         { "type": "null" }

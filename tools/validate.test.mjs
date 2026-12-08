@@ -389,7 +389,7 @@ const CASES = [
     name: 'venueSlug が null なのに venueName が無い',
     expect: 'venueName が無い',
     mutate: (d) => {
-      const p = pickJson(join(d, 'events'));
+      const p = pickJson(join(d, 'events'), (e) => e.externalEvent !== true);
       const e = readJson(p);
       e.venueSlug = null;
       writeJson(p, e);
@@ -462,6 +462,45 @@ test('通るべき: 他団体参戦の印（externalEvent: true）がある興�
     writeJson(p, e);
   });
   assert.equal(code, 0, `他団体参戦の印が落ちている:\n${out}`);
+});
+
+// 他団体参戦の興行は、公式のページに会場が載らないことがある（海外のテレビ収録など）。
+// そのときだけ venueSlug: null かつ venueName なしを許す（サイトは「不明」と出す）。
+test('通るべき: 他団体参戦の興行は会場が不明（venueSlug: null で venueName なし）でもよい', () => {
+  const { code, out } = runWithMutation((d) => {
+    const p = pickJson(join(d, 'events'));
+    const e = readJson(p);
+    e.externalEvent = true;
+    e.venueSlug = null;
+    delete e.venueName;
+    writeJson(p, e);
+  });
+  assert.equal(code, 0, `会場不明の他団体参戦が落ちている:\n${out}`);
+});
+
+test('落ちるべき: 他団体参戦でない興行は会場が不明のままでは通らない', () => {
+  const { code, out } = runWithMutation((d) => {
+    const p = pickJson(join(d, 'events'), (e) => e.externalEvent !== true);
+    const e = readJson(p);
+    e.venueSlug = null;
+    delete e.venueName;
+    writeJson(p, e);
+  });
+  assert.equal(code, 1);
+  assert.ok(out.includes('venueName が無い'), out);
+});
+
+test('落ちるべき: 会場不明の他団体参戦でも venueName が空白だけなら落とす', () => {
+  const { code, out } = runWithMutation((d) => {
+    const p = pickJson(join(d, 'events'));
+    const e = readJson(p);
+    e.externalEvent = true;
+    e.venueSlug = null;
+    e.venueName = '  ';
+    writeJson(p, e);
+  });
+  assert.equal(code, 1);
+  assert.ok(out.includes('スキーマ違反') || out.includes('venueName'), out);
 });
 
 test('落ちるべき: 登録済み slug の孤立参照は名前が使えるようになっても落とす', () => {

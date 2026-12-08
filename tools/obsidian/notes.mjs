@@ -93,6 +93,7 @@ export function renderEvent(event, { wrestlerNames = {}, venueNames = {} } = {})
   out.push(`- 団体: ${link(promo)}`);
   if (event.venueSlug) out.push(`- 会場: ${link(venueNames[event.venueSlug] ?? event.venueSlug)}`);
   else if (event.venueName) out.push(`- 会場: ${event.venueName}`);
+  else out.push('- 会場: 不明'); // 他団体参戦で会場が公式に載らないもの（validate が他は許さない）
   if (event.attendance) out.push(`- 観衆: ${event.attendance.toLocaleString('ja-JP')}人`);
   if (event.officialUrl) out.push(`- 公式: ${event.officialUrl}`);
   out.push('');
