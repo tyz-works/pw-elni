@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+import { decisionFrom } from '../core/decision.mjs';
 import { parse, listTargets, renderCardSection, fetchRaw, fetcherOptions, PROMOTION } from './noah.mjs';
 
 const fixture = (name) => readFileSync(new URL(`../__fixtures__/noah/${name}`, import.meta.url), 'utf8');
@@ -43,7 +44,9 @@ test('開場の行に注記が続いても時刻を取る', () => {
 // 「サンプルイベント」は 1 人だけの出演告知。
 test('休憩中と出演告知は試合にしない', () => {
   const { event } = parse(RAW, TARGET);
-  assert.deepEqual(cards(event).map((m) => m.order), [1, 2, 3, 4, 5, 6, 7]);
+  // 番号は番組表の位置で振る。出演告知の枠（開催順で第 5 試合の次）も 1 つ消費し、
+  // 休憩中だけが番号を取らない。
+  assert.deepEqual(cards(event).map((m) => m.order), [1, 2, 3, 4, 5, 7, 8]);
   assert.equal(event.matches.every((m) => m.sides.length >= 2), true);
 });
 
@@ -71,7 +74,7 @@ test('シングルの陣営・勝者・時間・決まり手を取る', () => {
 test('掲載順を反転し、ダークマッチは dark に別連番で振る', () => {
   const { event } = parse(RAW, TARGET);
   assert.deepEqual(event.matches.map((m) => [m.segment, m.order]), [
-    ['dark', 1], ['card', 1], ['card', 2], ['card', 3], ['card', 4], ['card', 5], ['card', 6], ['card', 7],
+    ['dark', 1], ['card', 1], ['card', 2], ['card', 3], ['card', 4], ['card', 5], ['card', 7], ['card', 8],
   ]);
   // 掲載の末尾側（ダークマッチの手前・十三子）が第 1 試合、先頭（二二子の引き分け）がメイン
   assert.deepEqual(event.matches[0].sides.map((s) => s.names), [['架空二四子'], ['架空二五子']]);
@@ -122,10 +125,13 @@ test('種類が判断できない決まり手は unknown にする', () => {
   assert.equal(cards(event)[3].result.finishText, '架空ロック');
 });
 
-// 「固め」でフォールと誤判定される関節技を拾う。
-test('逆エビ固めはサブミッションにする', () => {
+// 決着の語彙は core/decision.mjs に任せる（団体をまたいで同じ扱い）。逆エビ固めは
+// core が既存データ 17 件の扱いを決めるまで pinfall。noah 独自の例外は持たない。
+// 全角「足４の字固め」は core の語彙（半角 4）に当たらず pinfall になる（core は直さない）。
+test('逆エビ固めは core の扱い（pinfall）に従う', () => {
   const { event } = parse(RAW, TARGET);
-  assert.equal(cards(event)[4].result.decision, 'submission');
+  assert.equal(cards(event)[4].result.decision, decisionFrom('逆エビ固め'));
+  assert.equal(cards(event)[4].result.decision, 'pinfall');
 });
 
 // フォールごとの経過が並ぶ。総時間も最終の決着の種類も 1 つの値としては
@@ -155,6 +161,19 @@ test('勝者の印が無く引き分けでもなければ取りこぼしにす�
   const { event, unparsed } = parse(raw, TARGET);
   assert.equal(cards(event).length, 6);
   assert.ok(unparsed.some((u) => u.includes('勝者の印が無い')));
+});
+
+// 組めなかった試合も番号を消費する。消費しないと以降の試合が 1 つずつ繰り上がり、
+// 別の試合の番号になる（DDT と同じ不変条件）。
+test('組めなかった試合も番号を消費し、後続の番号がずれない', () => {
+  const base = parse(RAW, TARGET).event;
+  const raw = RAW.replace('陣営\t○\t架空十八子', '陣営\t-\t架空十八子');
+  const { event, unparsed } = parse(raw, TARGET);
+  assert.equal(unparsed.length, 2);
+  const key = (m) => `${m.sides.flatMap((s) => s.names).join('/')}`;
+  const orderOf = (e) => new Map(e.matches.map((m) => [key(m), `${m.segment}${m.order}`]));
+  const before = orderOf(base);
+  for (const [k, v] of orderOf(event)) assert.equal(before.get(k), v, `${k} の番号が変わった`);
 });
 
 test('勝者の印が複数の陣営に付いたら取りこぼしにする', () => {

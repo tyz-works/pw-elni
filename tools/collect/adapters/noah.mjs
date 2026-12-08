@@ -149,14 +149,8 @@ function durationOf(line) {
   return Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0);
 }
 
-// 決着の語彙は core/decision.mjs を使う。ただし「足4の字固め」「逆エビ固め」は
-// 「固め」でフォールと誤判定されるので、サブミッションとして先に拾う。
-// 他団体の結果にも効く直しだが、ここでは広げない（検証した範囲だけ）。
-const SUBMISSION_HOLD = /[4４四]の字固め|逆エビ固め|腕ひしぎ/;
-
-function decisionOf(line) {
-  return SUBMISSION_HOLD.test(line) ? 'submission' : decisionFrom(line);
-}
+// 決着の語彙は core/decision.mjs に任せる（団体をまたいで同じ扱い）。noah 独自の例外は持たない。
+const decisionOf = decisionFrom;
 
 const DRAWISH = new Set(['draw', 'time-limit-draw', 'no-contest']);
 
@@ -256,21 +250,24 @@ export function parse(raw, target) {
   // 公式の掲載順はメインが先頭で、ダークマッチが末尾（DDT と同じ）。反転すると
   // 開催順（ダークマッチ → 第 1 試合 → … → メイン）になるので、その順に連番を振る。
   // order は segment ごとの連番（njpw の dark と同じ形）。
+  // 番号は「組めた試合の連番」ではなく「番組表の位置」で振る。休憩中以外は、組めなくても
+  // 出場 1 名の告知枠でも番号を消費する。消費しないと以降の試合が繰り上がり、
+  // 別の試合の番号になる（DDT と同じ不変条件）。
   const nextOrder = { card: 0, dark: 0 };
   for (const block of [...(blocks ?? [])].reverse()) {
     if (NOT_A_MATCH.test(block.name)) continue;
+    const segment = DARK_RE.test(block.name) ? 'dark' : 'card';
+    nextOrder[segment] += 1;
+    const order = nextOrder[segment];
+
     // 陣営が 2 つ未満のブロックは試合として組めない（「女子プロレス / MIRAI」のような
     // 出演の告知）。開催前は黙って飛ばし、結果では取りこぼしとして人間に上げる。
     if (block.sides.length < 2 || block.sides.some((s) => !s.names.length)) {
       if (isResult) unparsed.push([block.name, ...block.sides.flatMap((s) => s.names)].join('\n'));
       continue;
     }
-    const segment = DARK_RE.test(block.name) ? 'dark' : 'card';
-    const { match, problem } = buildMatch(block, nextOrder[segment] + 1, segment, isResult);
-    if (match) {
-      nextOrder[segment] += 1;
-      matches.push(match);
-    }
+    const { match, problem } = buildMatch(block, order, segment, isResult);
+    if (match) matches.push(match);
     else unparsed.push(`${block.name}\n(${problem})`);
   }
 
