@@ -235,7 +235,10 @@
         "durationSeconds": null
       },
       "confirmed": true,
-      "notes": "公式の時間表記は「19時21分」で分秒として扱えない。上野勇希が防衛に失敗し、勝俣瞬馬が第1916代王者。このあとのエニウェアフォール8人タッグは番組表外のため未収録。横入り式エビ固め"
+      "notes": "公式の時間表記は「19時21分」で分秒として扱えない。上野勇希が防衛に失敗し、勝俣瞬馬が第1916代王者。このあとのエニウェアフォール8人タッグは番組表外のため未収録。横入り式エビ固め",
+      "manualNulls": [
+        "result.durationSeconds"
+      ]
     }
   ],
   "officialUrl": "https://www.ddtpro.jp/results/6ac756d05e9ddb00021b4c30",

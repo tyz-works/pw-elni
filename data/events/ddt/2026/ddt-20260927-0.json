@@ -32,7 +32,10 @@
       "timeLimitMinutes": 15,
       "result": null,
       "confirmed": true,
-      "notes": "公式に勝敗表示がない。11分20秒、片エビ固め（エクスプロイダー）。"
+      "notes": "公式に勝敗表示がない。11分20秒、片エビ固め（エクスプロイダー）。",
+      "manualNulls": [
+        "result"
+      ]
     },
     {
       "order": 2,
@@ -204,7 +207,10 @@
       "timeLimitMinutes": null,
       "result": null,
       "confirmed": true,
-      "notes": "4人ずつの4WAYイリミネーション。公式に勝利陣営の表示がない。26分15秒、最後の決まり手はキャノンボール450°。"
+      "notes": "4人ずつの4WAYイリミネーション。公式に勝利陣営の表示がない。26分15秒、最後の決まり手はキャノンボール450°。",
+      "manualNulls": [
+        "result"
+      ]
     }
   ],
   "officialUrl": "https://www.ddtpro.jp/results/6ab8e3507f967a0002be18c1",

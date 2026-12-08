@@ -74,7 +74,10 @@ function mergeArray(existing, incoming, path, conflicts, sourceUrl, key) {
     // result を持つ（未確定なら null）ので、キーが無いものは match 以外の
     // 何かか、組み立て途中のもの。黙って消さないほうを既定にする。
     const provisional = (m) => isPlainObject(m) && 'result' in m && m.result === null;
-    if (existing.length && existing.every(provisional)) return incoming;
+    // 手で固定した null（manualNulls）を持つ試合がある興行は対象にしない。
+    // 丸ごと差し替えると固定した試合と印が消える。
+    const pinned = (m) => isPlainObject(m) && Array.isArray(m.manualNulls) && m.manualNulls.length > 0;
+    if (existing.length && existing.every(provisional) && !existing.some(pinned)) return incoming;
 
     const out = existing.slice();
     const indexByKey = new Map(out.map((m, i) => [matchKey(m), i]));
@@ -97,7 +100,8 @@ function mergeArray(existing, incoming, path, conflicts, sourceUrl, key) {
         out.push(m);
         continue;
       }
-      out[i] = mergeValue(out[i], m, `${path}[${conflictPath(m)}]`, conflicts, sourceUrl, null);
+      const where = `${path}[${conflictPath(m)}]`;
+      out[i] = mergeValue(out[i], withoutPinned(out[i], m, where, conflicts, sourceUrl), where, conflicts, sourceUrl, null);
     }
     // ダークマッチは本戦の前に行われるので先に並べる。
     return out.sort((a, b) => matchRank(a) - matchRank(b));
@@ -138,6 +142,30 @@ function mergeArray(existing, incoming, path, conflicts, sourceUrl, key) {
   if (isDeepStrictEqual(existing, incoming)) return existing;
   conflicts.push({ path, existing, incoming, sourceUrl });
   return existing;
+}
+
+// 手で「記録しない」と決めた null。match.manualNulls に欄のパス（"result" /
+// "result.durationSeconds" / "titleName" など）を持つ。null には「まだ分からない」と
+// 「分かったうえで記録しない」があり、前者だけを抽出で埋める。区別は notes の文言で
+// 推測せず、この印で行う。印のある欄に抽出値が来たら埋めず、conflict として出す
+// （抽出が正しくなったのか、パーサの誤りなのかは人間が決める）。
+function withoutPinned(existingMatch, incomingMatch, where, conflicts, sourceUrl) {
+  const pinned = existingMatch?.manualNulls;
+  if (!Array.isArray(pinned) || !pinned.length) return incomingMatch;
+  const out = { ...incomingMatch };
+  for (const field of pinned) {
+    const [top, sub] = field.split('.');
+    if (sub === undefined) {
+      if (isEmpty(out[top])) continue;
+      conflicts.push({ path: `${where}.${field}`, existing: null, incoming: out[top], sourceUrl, pinned: true });
+      delete out[top];
+    } else if (isPlainObject(out[top]) && !isEmpty(out[top][sub])) {
+      conflicts.push({ path: `${where}.${field}`, existing: null, incoming: out[top][sub], sourceUrl, pinned: true });
+      out[top] = { ...out[top] };
+      delete out[top][sub];
+    }
+  }
+  return out;
 }
 
 // 同じ試合か。顔ぶれ（陣営の集合）が同じで、試合時間が同じ（null 同士は

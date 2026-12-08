@@ -260,3 +260,59 @@ test('正当な再試合（同じ顔ぶれで試合時間が違う）は足す�
   assert.deepEqual(added.merged.matches.map((m) => m.order), [3, 4]);
   assert.deepEqual(added.conflicts, []);
 });
+
+// --- 手で「記録しない」と決めた null（manualNulls）---
+// null は「まだ分からない」と「分かったうえで記録しない」の 2 つがあり、前者だけ抽出で埋める。
+// 区別は notes の文言で推測せず、match.manualNulls に欄のパスを明示して行う。
+const res = (over = {}) => ({ winnerSideIndex: 0, decision: 'pinfall', finishMoveSlug: null, durationSeconds: 337, ...over });
+const pm = (over = {}) => ({
+  order: 2, segment: 'card', matchType: 'multi-man',
+  sides: [{ wrestlerIds: ['a'], teamName: null }, { wrestlerIds: ['b'], teamName: null }],
+  titleName: null, timeLimitMinutes: null, result: res(), confirmed: true, notes: null, ...over,
+});
+
+test('manualNulls の result は抽出で埋めず、conflict として出す', () => {
+  const existing = { matches: [pm({ result: null, notes: '公式は2名の勝利表示で、単一の勝者は記録しない。', manualNulls: ['result'] })] };
+  const { merged, conflicts } = merge(existing, { matches: [pm()] }, SRC);
+  assert.equal(merged.matches[0].result, null, '固定した null を埋めない');
+  assert.deepEqual(merged.matches[0].manualNulls, ['result'], '印は残る');
+  assert.equal(conflicts.length, 1);
+  assert.equal(conflicts[0].path, 'matches[order=2].result');
+  assert.equal(conflicts[0].existing, null);
+  assert.equal(conflicts[0].incoming.winnerSideIndex, 0);
+});
+
+test('manualNulls は欄ごと: 固定した durationSeconds だけ埋めず、ほかの null は埋める', () => {
+  const existing = { matches: [pm({
+    titleName: null,
+    result: res({ durationSeconds: null, finishMoveSlug: null }),
+    manualNulls: ['result.durationSeconds'],
+  })] };
+  const incoming = pm({ titleName: '王座', result: res({ durationSeconds: 1012, finishMoveSlug: 'rainmaker' }) });
+  const { merged, conflicts } = merge(existing, { matches: [incoming] }, SRC);
+  const m = merged.matches[0];
+  assert.equal(m.result.durationSeconds, null);
+  assert.equal(m.result.finishMoveSlug, 'rainmaker', '固定していない null は今までどおり埋める');
+  assert.equal(m.titleName, '王座');
+  assert.deepEqual(conflicts.map((c) => c.path), ['matches[order=2].result.durationSeconds']);
+});
+
+test('印の無い null は今までどおり埋める（回帰）', () => {
+  const existing = { matches: [pm({ result: null, notes: '単一の勝者は記録しない' })] };
+  const { merged, conflicts } = merge(existing, { matches: [pm()] }, SRC);
+  assert.equal(merged.matches[0].result.winnerSideIndex, 0, 'notes の文言では推測しない');
+  assert.deepEqual(conflicts, []);
+});
+
+test('固定した欄に抽出側も null なら conflict にならない', () => {
+  const existing = { matches: [pm({ result: null, manualNulls: ['result'] })] };
+  const { merged, conflicts } = merge(existing, { matches: [pm({ result: null })] }, SRC);
+  assert.equal(merged.matches[0].result, null);
+  assert.deepEqual(conflicts, []);
+});
+
+test('固定した null の試合がある興行は、暫定カードの丸ごと差し替えの対象にしない', () => {
+  const existing = { matches: [pm({ result: null, manualNulls: ['result'] })] };
+  const { merged } = merge(existing, { matches: [pm({ order: 1 })] }, SRC);
+  assert.deepEqual(merged.matches.map((m) => m.order).sort(), [1, 2], '固定した試合が消えない');
+});

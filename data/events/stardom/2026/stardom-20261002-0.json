@@ -75,7 +75,10 @@
       "timeLimitMinutes": null,
       "result": null,
       "confirmed": true,
-      "notes": "5分37秒。月山和香と儛島エマのダブル首固め。公式は2名の勝利表示で、単一の勝者は記録しない。"
+      "notes": "5分37秒。月山和香と儛島エマのダブル首固め。公式は2名の勝利表示で、単一の勝者は記録しない。",
+      "manualNulls": [
+        "result"
+      ]
     },
     {
       "order": 3,

@@ -419,3 +419,42 @@ test('落ちるべき: 登録済み slug の孤立参照は名前が使えるよ
   assert.equal(code, 1);
   assert.ok(out.includes('孤立参照'), out);
 });
+
+// --- manualNulls（手で「記録しない」と決めた null）---
+const withFirstMatch = (d, fn) => {
+  const p = pickJson(join(d, 'events'), (e) => e.matches.some((m) => m.result));
+  const e = readJson(p);
+  const m = e.matches.find((x) => x.result);
+  fn(m);
+  writeJson(p, e);
+};
+
+test('通るべき: result を null にして manualNulls と notes（理由）を持つ試合', () => {
+  const { code, out } = runWithMutation((d) => withFirstMatch(d, (m) => {
+    m.result = null; m.manualNulls = ['result']; m.notes = '公式は2名の勝利表示で、単一の勝者は記録しない。';
+  }));
+  assert.equal(code, 0, `落ちている:\n${out}`);
+});
+
+test('落ちるべき: manualNulls に挙げた欄に値が入っている', () => {
+  const { code, out } = runWithMutation((d) => withFirstMatch(d, (m) => {
+    m.manualNulls = ['result']; m.notes = '理由';
+  }));
+  assert.equal(code, 1);
+  assert.ok(out.includes('manualNulls'), out);
+});
+
+test('落ちるべき: manualNulls があるのに notes（理由）が無い', () => {
+  const { code, out } = runWithMutation((d) => withFirstMatch(d, (m) => {
+    m.result = null; m.manualNulls = ['result']; m.notes = null;
+  }));
+  assert.equal(code, 1);
+  assert.ok(out.includes('notes'), out);
+});
+
+test('落ちるべき: manualNulls が未知の欄名（スキーマ）', () => {
+  const { code } = runWithMutation((d) => withFirstMatch(d, (m) => {
+    m.manualNulls = ['sides']; m.notes = '理由';
+  }));
+  assert.equal(code, 1);
+});
