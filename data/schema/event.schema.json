@@ -17,7 +17,19 @@
     "date": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/date" },
     "doorsOpen": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/nullableTime" },
     "bellTime": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/nullableTime" },
-    "venueSlug": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/slug" },
+    "venueSlug": {
+      "description": "登録済みの会場の slug（存在しないと CI が落ちる。サイトではリンク）。未登録の会場は null にして venueName に公式の表記を置く。",
+      "oneOf": [
+        { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/slug" },
+        { "type": "null" }
+      ]
+    },
+    "venueName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "未登録の会場の公式の表記（venueSlug が null のときだけ置く。サイトではリンクしないテキスト。venue は作らない）。会場を足すと次の収集で venueSlug に置き換わり、この欄は消える。"
+    },
     "attendance": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/nullablePositiveInt" },
     "confirmed": {
       "type": "boolean",

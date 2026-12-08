@@ -28,9 +28,21 @@
         "properties": {
           "wrestlerIds": {
             "type": "array",
-            "description": "wrestler の slug。存在しない slug を指すと CI が落ちる。",
+            "description": "陣営の出場者を掲載順に並べる。要素は登録済みの wrestler の slug（存在しない slug を指すと CI が落ちる。サイトではリンクになる）か、未登録の選手の表記 { \"name\": \"公式の表記\" }（サイトではリンクしないテキストで出す。wrestler は作らない）。同じ陣営の中で混在してよい。後で wrestler を足すと、次の収集で name が slug に置き換わる。",
             "minItems": 1,
-            "items": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/slug" }
+            "items": {
+              "oneOf": [
+                { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/slug" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string", "minLength": 1, "pattern": "\\S" }
+                  },
+                  "required": ["name"],
+                  "additionalProperties": false
+                }
+              ]
+            }
           },
           "teamName": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/nullableNonEmptyString" }
         },

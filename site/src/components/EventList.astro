@@ -27,7 +27,7 @@ const {
     <ul class="card-list">
       {events.map((e) => {
         const promotion = promotionBySlug.get(e.promotionSlug);
-        const venue = venueBySlug.get(e.venueSlug);
+        const venue = e.venueSlug ? venueBySlug.get(e.venueSlug) : undefined;
         return (
           <li class="card">
             <a href={`/events/${e.eventId}`}>{e.name}</a>
@@ -35,7 +35,7 @@ const {
             <p class="meta">
               {formatDate(e.date)}
               {e.bellTime && <> {e.bellTime} 開始</>}
-              {venue && <> ／ {venue.name}</>}
+              {venue ? <> ／ {venue.name}</> : e.venueName && <> ／ {e.venueName}</>}
               {showPromotion && promotion && <> ／ {promotion.shortName ?? promotion.name}</>}
             </p>
             <p class="meta">

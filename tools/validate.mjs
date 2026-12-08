@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import ajvModule from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
 
-import { normalize } from './collect/core/aliases.mjs';
+import { memberKey, normalize } from './collect/core/aliases.mjs';
 
 const Ajv2020 = ajvModule.default ?? ajvModule;
 const addFormats = addFormatsModule.default ?? addFormatsModule;
@@ -203,13 +203,23 @@ for (const { data, file } of store.venue.values()) requireSourcesFor(file, data,
 
 // --- event ---
 for (const { data, file } of store.event.values()) {
-  const { eventId, promotionSlug, date, venueSlug } = data;
+  const { eventId, promotionSlug, date, venueSlug, venueName } = data;
 
   if (!has('promotion', promotionSlug)) {
     fail(file, `孤立参照: promotionSlug "${promotionSlug}" に対応する団体がない`);
   }
-  if (!has('venue', venueSlug)) {
-    fail(file, `孤立参照: venueSlug "${venueSlug}" に対応する会場がない`);
+  // 会場は登録済み（venueSlug）か未登録の名前（venueSlug: null + venueName）のどちらか一方。
+  if (venueSlug === null) {
+    if (typeof venueName !== 'string' || !venueName.trim()) {
+      fail(file, '会場: venueSlug が null なのに venueName が無い（または空白だけ）');
+    }
+  } else {
+    if (!has('venue', venueSlug)) {
+      fail(file, `孤立参照: venueSlug "${venueSlug}" に対応する会場がない`);
+    }
+    if (venueName !== undefined) {
+      fail(file, '会場: venueSlug があるのに venueName も置かれている（どちらか一方）');
+    }
   }
 
   // eventId の構成要素が中身と一致しているか
@@ -249,20 +259,25 @@ for (const { data, file } of store.event.values()) {
     seenOrder.add(orderKey);
 
     for (const [i, s] of match.sides.entries()) {
-      for (const id of s.wrestlerIds) {
-        if (!has('wrestler', id)) {
-          fail(file, `孤立参照: ${label} sides[${i}].wrestlerIds の "${id}" に対応する選手がない`);
+      for (const member of s.wrestlerIds) {
+        // 未登録の選手は { name } で持つ。登録済みの slug だけが孤立参照の対象。
+        if (typeof member === 'string') {
+          if (!has('wrestler', member)) {
+            fail(file, `孤立参照: ${label} sides[${i}].wrestlerIds の "${member}" に対応する選手がない`);
+          }
+        } else if (!member.name.trim()) {
+          fail(file, `${label} sides[${i}].wrestlerIds: 未登録の選手の name が空（空白だけ）`);
         }
       }
     }
 
-    // 同一選手が複数陣営に入っていないか。
-    // 1 つの陣営の中の重複はスキーマ（uniqueItems）の担当なので、ここでは数えない。
+    // 同一選手が複数陣営に入っていないか（slug でも未登録の名前でも）。
+    // 1 つの陣営の中の重複は公式がそう書くことがある（覆面・分身）ので数えない。
     // 混ぜると陣営内の重複まで「複数の陣営に含まれている」と報告してしまう。
-    const all = match.sides.flatMap((s) => [...new Set(s.wrestlerIds)]);
+    const all = match.sides.flatMap((s) => [...new Set(s.wrestlerIds.map(memberKey))]);
     const dupes = all.filter((v, i) => all.indexOf(v) !== i);
     if (dupes.length) {
-      fail(file, `${label}: 同一選手が複数の陣営に含まれている (${[...new Set(dupes)].join(', ')})`);
+      fail(file, `${label}: 同一選手が複数の陣営に含まれている (${[...new Set(dupes)].map((k) => k.replace(/^name:/, '')).join(', ')})`);
     }
 
     // singles は 2 陣営 × 各 1 名

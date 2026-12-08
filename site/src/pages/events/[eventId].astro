@@ -14,7 +14,7 @@ const { event } = Astro.props;
 const { promotionBySlug, venueBySlug, wrestlerBySlug, moveBySlug } = await loadAll();
 
 const promotion = promotionBySlug.get(event.promotionSlug);
-const venue = venueBySlug.get(event.venueSlug);
+const venue = event.venueSlug ? venueBySlug.get(event.venueSlug) : undefined;
 ---
 
 <Base
@@ -45,7 +45,7 @@ const venue = venueBySlug.get(event.venueSlug);
 
     <dt>会場</dt>
     <dd>
-      {venue ? <a href={`/venues/${venue.slug}`}>{venue.name}</a> : event.venueSlug}
+      {venue ? <a href={`/venues/${venue.slug}`}>{venue.name}</a> : (event.venueName ?? event.venueSlug)}
       {venue && <>（{venue.prefecture}{venue.city}）</>}
     </dd>
 

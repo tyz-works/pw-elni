@@ -23,8 +23,8 @@ export function renderReport(result) {
   }
 
   if (unresolved.length) {
-    out.push('## unresolved', '', '解決できなかった名前。**この興行は書いていない。**',
-      '選手を `data/wrestlers/` に足してから再実行すると通る。', '',
+    out.push('## unresolved', '', '解決できなかった名前。**試合・興行は書いている**（選手は公式の表記のまま名前で、会場は `venueName` で置き、サイトではリンクしない）。',
+      '選手を `data/wrestlers/`、会場を `data/venues/` に足すと、次の収集で slug に置き換わる。', '',
       '| 団体 | 興行 | 名前 | 出典 |', '|---|---|---|---|');
     for (const u of unresolved) {
       out.push(`| ${cell(u.promotion)} | ${cell(u.eventName)} | ${cell(u.name)} | ${cell(u.sourceUrl)} |`);
