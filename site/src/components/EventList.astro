@@ -36,7 +36,7 @@ const {
             <p class="meta">
               {formatDate(e.date)}
               {e.bellTime && <> {e.bellTime} 開始</>}
-              {venue ? <> ／ {venue.name}</> : e.venueName && <> ／ {e.venueName}</>}
+              {venue ? <> ／ {venue.name}</> : e.venueName ? <> ／ {e.venueName}</> : <> ／ 会場不明</>}
               {showPromotion && promotion && <> ／ {promotion.shortName ?? promotion.name}</>}
             </p>
             <p class="meta">

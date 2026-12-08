@@ -176,6 +176,8 @@ npm run validate
   サイトではリンクしない）、会場は `venueSlug: null` + `venueName`。wrestler / venue は作らない。
   同一選手が両陣営にいないか・singles が 2 陣営×各 1 名か（ID でも名前でも）・名前が空白だけでないか・
   `venueSlug` と `venueName` のどちらか一方か、を検査する。足した後は次の収集で slug に置き換わる
+  例外として、他団体参戦（`externalEvent: true`）で公式のページに会場が載らないものだけ、`venueSlug: null` かつ
+  `venueName` なし（会場不明。サイトは「不明」と出す）を許す。通常の興行は会場の名前が無ければ落ちる
 - **孤立参照** — `sides[].wrestlerIds`（slug のもの）/ `venueSlug` / `promotionSlug` / `finishMoveSlug` /
   `finishingMoveSlugs` / ニュースの関連 ID が、存在しないエンティティを指していないか
 - **重複** — 同一 `eventId`、同一 `slug`

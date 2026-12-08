@@ -364,6 +364,95 @@ test('reportFromRelated: 「7.22新木場大会詳報」の書き方も読む（
   assert.equal(reportFromRelated([notReport], '2026-07-22').url, null);
 });
 
+// --- 王座戦の注記（「※第32代王者・MUSASHI、2度目の防衛に失敗。」）から勝者を取る ---
+// 詳報に〇×が無い興行でも、結果ページ自身が王座の移動を書いている。決定論的に取れる。
+import { titleNoteWinner, titleNotesByOrder } from './ajpw.mjs';
+
+const sidesOf = (l, r) => [{ names: l, teamName: null }, { names: r, teamName: null }];
+
+test('王座戦の注記: 防衛に失敗なら挑戦者側、成功なら王者側（個人）', () => {
+  const sides = sidesOf(['MUSASHI'], ['サングレ・アステカJr']);
+  assert.equal(titleNoteWinner('※第32代王者・MUSASHI、2度目の防衛に失敗。', sides), 1);
+  assert.equal(titleNoteWinner('※第72代王者・青柳亮生が4度目の防衛に成功。', sidesOf(['青柳亮生'], ['KURAMA'])), 0);
+  assert.equal(titleNoteWinner('※第73代王者・立花誠吾が防衛に失敗。田村男児が第74代王者となる。', sidesOf(['田村男児'], ['立花誠吾'])), 0);
+});
+
+test('王座戦の注記: 組（A&B）は先頭の名前で陣営を決める', () => {
+  const sides = sidesOf(['ザイオン', 'オデッセイ'], ['綾部蓮', 'タロース']);
+  assert.equal(titleNoteWinner('※第102代王者組・ザイオン&オデッセイが3度目の防衛に失敗。綾部蓮&タロースが第103代王者となる。', sides), 1);
+  assert.equal(titleNoteWinner('※第11代王者組・大森北斗&羆嵐&他花師が7度目の防衛に失敗。', sidesOf(['大森北斗', '羆嵐', '他花師'], ['諏訪魔', '鈴木秀樹', '田村男児'])), 1);
+});
+
+test('王座戦の注記: 陣営に当てられない・注記が無い・成否が読めないときは null（推測しない）', () => {
+  const sides = sidesOf(['A'], ['B']);
+  assert.equal(titleNoteWinner('※第1代王者・Cが防衛に成功。', sides), null);
+  assert.equal(titleNoteWinner(undefined, sides), null);
+  assert.equal(titleNoteWinner('※第1代王者・Aが防衛戦に臨む。', sides), null);
+  // 両陣営に同じ名前があるなら決められない
+  assert.equal(titleNoteWinner('※第1代王者・Aが防衛に成功。', sidesOf(['A'], ['A'])), null);
+});
+
+test('注記は試合ごとに分ける（第N試合の見出しから次の見出しまで）', () => {
+  const head = [
+    '第5試合　シングルマッチ', '関本大介', '10', '分', '体固め', '',
+    '第6試合　世界タッグ選手権試合　60分1本勝負', '【第102代王者組】ザイオン',
+    '※第102代王者組・ザイオン&オデッセイが3度目の防衛に失敗。',
+    '第7試合　メインイベント', '安齊勇馬',
+  ].join('\n');
+  const notes = titleNotesByOrder(head);
+  assert.deepEqual([...notes.keys()], [6]);
+  assert.match(notes.get(6), /防衛に失敗/);
+});
+
+test('parse: 詳報に〇×が無い興行でも、王座戦だけは注記から勝者と結果が入る', () => {
+  const raw = [
+    '開催日', '2026年6月12日（金）', '会場', '後楽園ホール', '大会情報', 'Information',
+    '第6試合 「東北ジュニアヘビー級選手権」LUCHA ESTELAR', '【第32代王者】MUSASHI', 'MUSASHI',
+    'サングレ・アステカJr【挑戦者】', 'Sangre Azteca Jr', '',
+    '※第32代王者・MUSASHI、2度目の防衛に失敗。', '25', '分', '02', '秒', 'ラ・ピラミデ→エビ固め',
+    DOM_MARK,
+    '#\t第6試合 「東北ジュニアヘビー級選手権」LUCHA ESTELAR',
+    'L\t【第32代王者】MUSASHI', 'R\tサングレ・アステカJr【挑戦者】', 'T\t25\t02', 'F\tラ・ピラミデ→エビ固め',
+    ARTICLE_MARK,
+  ].join('\n');
+  const { event } = parse(raw, { id: 'm12120', url: 'https://www.all-japan.co.jp/match/12120/', kind: 'result' });
+  assert.equal(event.matches.length, 1);
+  assert.equal(event.matches[0].result.winnerSideIndex, 1);
+  assert.equal(event.matches[0].result.decision, 'pinfall');
+  assert.equal(event.matches[0].result.durationSeconds, 1502);
+});
+
+test('parse: 詳報の〇×と注記が食い違うときは勝者を決めない', () => {
+  const raw = [
+    '開催日', '2026年6月12日（金）', '会場', '後楽園ホール', '大会情報', 'Information',
+    '第6試合 王座戦', '【第32代王者】MUSASHI', '挑戦者X【挑戦者】',
+    '※第32代王者・MUSASHI、2度目の防衛に失敗。',
+    DOM_MARK,
+    '#\t第6試合 王座戦', 'L\t【第32代王者】MUSASHI', 'R\t挑戦者X【挑戦者】', 'T\t10\t00', 'F\t体固め',
+    ARTICLE_MARK,
+    'W\t第6試合\t〇MUSASHI　vs　挑戦者X',
+  ].join('\n');
+  const { event } = parse(raw, { id: 'm1', url: 'https://www.all-japan.co.jp/match/1/', kind: 'result' });
+  assert.equal(event.matches[0].result, null);
+});
+
+// 反則・リングアウト・決着不明では、王者の防衛が成功でも勝者は挑戦者になりうる
+// （王者が反則負けしても王座は動かない）。注記の「防衛に成功/失敗」を勝者に読み替えない。
+for (const [finish, label] of [['反則', '反則'], ['場外カウント→リングアウト', 'リングアウト'], ['', '決着不明']]) {
+  test(`parse: ${label}決着の王座戦は、防衛に成功の注記があっても詳報なしでは勝者を決めない`, () => {
+    const raw = [
+      '開催日', '2026年6月12日（金）', '会場', '後楽園ホール', '大会情報', 'Information',
+      '第6試合 王座戦', '【第32代王者】MUSASHI', '挑戦者X【挑戦者】',
+      '※第32代王者・MUSASHIが防衛に成功。',
+      DOM_MARK,
+      '#\t第6試合 王座戦', 'L\t【第32代王者】MUSASHI', 'R\t挑戦者X【挑戦者】', 'T\t10\t00', `F\t${finish}`,
+      ARTICLE_MARK,
+    ].join('\n');
+    const { event } = parse(raw, { id: 'm1', url: 'https://www.all-japan.co.jp/match/1/', kind: 'result' });
+    assert.equal(event.matches[0].result, null);
+  });
+}
+
 // 「第0試合」は前座。スキーマの order は 1 以上なので、番号の外の試合として dark に振る
 // （新日本の第0試合と同じ扱い）。本戦の番号は公式のまま。
 test('第0試合は dark の 1 番にし、第1試合は card の 1 番のまま', () => {
@@ -371,4 +460,23 @@ test('第0試合は dark の 1 番にし、第1試合は card の 1 番のまま
   const raw = `${head}${DOM_MARK}\n#\t第0試合　シングルマッチ　15分1本勝負\nL\tA\nR\tB\nT\t15\t00\nF\t引き分け\n#\t第1試合　シングルマッチ　20分1本勝負\nL\tC\nR\tD\nT\t6\t53\nF\tスモールパッケージホールド\n`;
   const { event } = parse(raw, RESULT_TARGET);
   assert.deepEqual(event.matches.map((m) => `${m.segment}:${m.order}`), ['dark:1', 'card:1']);
+});
+
+// 注記は公式の試合番号（第N試合）で引く。第0試合が dark の 1 番になっても、
+// 第1試合の王座戦の注記を第0試合に当てない。
+test('parse: 第0試合の結果は、第1試合の王座戦の注記から決めない', () => {
+  const raw = [
+    '開催日', '2026年6月12日（金）', '会場', '後楽園ホール', '大会情報', 'Information',
+    '第0試合 シングルマッチ', 'MUSASHI', '挑戦者X', '10', '分', '00', '秒', '体固め',
+    '第1試合 王座戦', '【第32代王者】MUSASHI', '挑戦者X【挑戦者】',
+    '※第32代王者・MUSASHIが防衛に成功。',
+    DOM_MARK,
+    '#\t第0試合 シングルマッチ', 'L\tMUSASHI', 'R\t挑戦者X', 'T\t10\t00', 'F\t体固め',
+    '#\t第1試合 王座戦', 'L\t【第32代王者】MUSASHI', 'R\t挑戦者X【挑戦者】', 'T\t10\t00', 'F\t体固め',
+    ARTICLE_MARK,
+  ].join('\n');
+  const { event } = parse(raw, { id: 'm1', url: 'https://www.all-japan.co.jp/match/1/', kind: 'result' });
+  const byKey = Object.fromEntries(event.matches.map((m) => [`${m.segment}:${m.order}`, m]));
+  assert.equal(byKey['dark:1'].result, null);
+  assert.equal(byKey['card:1'].result.winnerSideIndex, 0);
 });

@@ -203,14 +203,17 @@ for (const { data, file } of store.venue.values()) requireSourcesFor(file, data,
 
 // --- event ---
 for (const { data, file } of store.event.values()) {
-  const { eventId, promotionSlug, date, venueSlug, venueName } = data;
+  const { eventId, promotionSlug, date, venueSlug, venueName, externalEvent } = data;
 
   if (!has('promotion', promotionSlug)) {
     fail(file, `孤立参照: promotionSlug "${promotionSlug}" に対応する団体がない`);
   }
   // 会場は登録済み（venueSlug）か未登録の名前（venueSlug: null + venueName）のどちらか一方。
+  // 例外: 他団体参戦（externalEvent）は公式のページに会場が載らないことがある。そのときだけ
+  // venueSlug: null かつ venueName なし（＝会場不明。サイトは「不明」と出す）を許す。
   if (venueSlug === null) {
-    if (typeof venueName !== 'string' || !venueName.trim()) {
+    const unknownOk = externalEvent === true && venueName === undefined;
+    if (!unknownOk && (typeof venueName !== 'string' || !venueName.trim())) {
       fail(file, '会場: venueSlug が null なのに venueName が無い（または空白だけ）');
     }
   } else {

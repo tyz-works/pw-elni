@@ -363,7 +363,8 @@ export const cleanName = (s) => zen2han(s).replace(DECORATION, '').trim();
 const MATCH_TYPE_BY_SIZE = { 1: 'singles', 2: 'tag', 3: 'six-man-tag', 4: 'eight-man-tag' };
 
 function parseMatches(raw) {
-  const [, rest = ''] = raw.split(DOM_MARK);
+  const [head, rest = ''] = raw.split(DOM_MARK);
+  const notes = titleNotesByOrder(head);
   const [domPart, articlePart = ''] = rest.split(ARTICLE_MARK);
 
   // 詳報の試合行: 番号 → 対戦行
@@ -390,7 +391,7 @@ function parseMatches(raw) {
   const unparsed = [];
   let darkSeq = 0;
   for (const c of cards) {
-    const m = buildMatch(c, reportRows, () => ++darkSeq);
+    const m = buildMatch(c, reportRows, notes, () => ++darkSeq);
     if (m) matches.push(m);
     else unparsed.push(`${c.title}\n${c.left.join(' / ')} vs ${c.right.join(' / ')}`);
   }
@@ -401,7 +402,7 @@ function parseMatches(raw) {
 const CARD_HEAD = /^第([０-９0-9]+)試合\s*(.*)$/;
 const DARK_HEAD = /^(ダークマッチ|オープニングマッチ)/;
 
-function buildMatch(c, reportRows, nextDark) {
+function buildMatch(c, reportRows, notes, nextDark) {
   // 公式の見出しが「第N試合」でもダークマッチでもないものは番号を決められない。
   // 連番を振ると取りこぼしで番号がずれるので、取りこぼしに回す。
   const head = zen2han(c.title);
@@ -435,7 +436,16 @@ function buildMatch(c, reportRows, nextDark) {
   const decision = decisionFrom(finishFull || c.title);
 
   // 勝者は詳報の試合行から。結果ページには印が無い。
-  const winnerSideIndex = hm ? winnerFromReport(reportRows.get(reportKey), sides) : null;
+  // 詳報の〇×が無い興行（2026-01 分など）でも、王座戦は結果ページ自身が防衛の成否を書いている。
+  // 二つの読みが食い違うときはどちらも信用しない（行の読み違いかもしれない）。
+  const fromReport = hm ? winnerFromReport(reportRows.get(reportKey), sides) : null;
+  // 反則・リングアウト・決着不明では「防衛に成功/失敗」が勝敗を表さない（王者が反則負けしても
+  // 王座は動かず、勝者は挑戦者）。そのときは注記から勝者を決めない。
+  const noteUsable = decision !== 'disqualification' && decision !== 'countout' && decision !== 'unknown';
+  const fromNote = hm && noteUsable ? titleNoteWinner(notes.get(num), sides) : null;
+  const winnerSideIndex = fromReport !== null && fromNote !== null && fromReport !== fromNote
+    ? null
+    : (fromReport ?? fromNote);
   const drawn = decision === 'draw' || decision === 'time-limit-draw' || decision === 'no-contest';
   // 勝者が分からない（詳報が無い / 行が合わない）勝負は結果を持たせない。
   // 「pinfall なのに勝者なし」を書くと検証器に落ちるし、嘘になる。
@@ -480,6 +490,42 @@ function parseTitleName(head) {
   }
   const champ = /((?:[A-Za-z]+\s)?\S*チャンピオンシップ)(?!前哨戦)/.exec(head);
   return champ && !/前哨戦/.test(champ[0]) ? champ[1] : null;
+}
+
+/**
+ * 結果ページの本文（innerText）から、試合ごとの防衛の注記（「※第32代王者・MUSASHI、2度目の防衛に失敗。」）を
+ * 拾う。注記は試合の「第N試合」の見出しから次の見出しまでの間に出る。
+ * @param {string} head DOM の節より前の本文
+ * @returns {Map<number, string>} 試合番号 → 注記の 1 行
+ */
+export function titleNotesByOrder(head) {
+  const notes = new Map();
+  let order = null;
+  for (const l of lines(head)) {
+    const h = CARD_HEAD.exec(zen2han(l));
+    if (h) { order = Number(h[1]); continue; }
+    if (DARK_HEAD.test(zen2han(l))) { order = null; continue; }
+    if (order !== null && l.startsWith('※') && /防衛に(成功|失敗)/.test(l) && !notes.has(order)) notes.set(order, l);
+  }
+  return notes;
+}
+
+/**
+ * 防衛の注記から勝者の陣営を決める。「※第N代王者(組)・A&Bが…防衛に成功/失敗」の
+ * 先頭の名前がどちらの陣営かを見て、成功ならその陣営、失敗なら反対側。
+ * 陣営に当てられない・両陣営に同じ名前がある・成否が読めないときは null（推測しない）。
+ * @returns {number | null}
+ */
+export function titleNoteWinner(note, sides) {
+  if (!note || sides.length !== 2) return null;
+  const m = /^※第[０-９0-9]+代王者組?・([^、。]+?)(?:が|、)/.exec(zen2han(note));
+  const outcome = /防衛に(成功|失敗)/.exec(note)?.[1];
+  if (!m || !outcome) return null;
+  const first = cleanName(m[1].split(/[&＆]/)[0]).replace(/[\s・]/g, '').toLowerCase();
+  const hits = sides.flatMap((s, i) =>
+    s.names.some((x) => x.replace(/[\s・]/g, '').toLowerCase() === first) ? [i] : []);
+  if (hits.length !== 1) return null;
+  return outcome === '成功' ? hits[0] : 1 - hits[0];
 }
 
 /**

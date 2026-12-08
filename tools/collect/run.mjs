@@ -12,7 +12,7 @@ import {
   writeExtraction, readExtraction,
 } from './core/snapshot.mjs';
 import { buildIndex, resolve as resolveName } from './core/aliases.mjs';
-import { resolveEvent } from './core/resolve-event.mjs';
+import { resolveEvent, canWrite } from './core/resolve-event.mjs';
 import { allocateNew, identityOf, planDay } from './core/event-seq.mjs';
 import { merge } from './core/merge.mjs';
 import { renderReport } from './core/report.mjs';
@@ -350,7 +350,7 @@ async function buildEvent({ promotion, opts, id, url, kind, rawEvent, unparsed, 
   // 次の収集で slug に置き換わる。
   // 会場も同じで、名前だけで書く（venue は作らない）。書かないのは会場の名前も
   // 取れなかった興行だけ。
-  const blocked = !event.venueSlug && !event.venueName;
+  const blocked = !canWrite(event);
 
   // 試合が 1 つも取れず、取りこぼしが残っている興行は書かない（merge もしない）。
   // 空のカードで書くと「対戦カード未発表」と見分けが付かなくなる。

@@ -30,7 +30,10 @@ export function resolveEvent(rawEvent, index, moveIndex, venueIndex, promotion, 
   // 名前もまったく取れない興行だけは書けない（会場の手がかりが無い）。
   const rawVenue = rawEvent.venueName?.trim() || null;
   const venueSlug = rawVenue ? resolveName(rawVenue, venueIndex) : null;
-  if (!venueSlug) {
+  // 他団体参戦で会場の手がかりが無いものは、会場不明のまま書く。足せる会場も無いので
+  // unresolved にも出さない（人間に上げても何もできない）。
+  const venueUnknownOk = rawEvent.externalEvent === true && !rawVenue;
+  if (!venueSlug && !venueUnknownOk) {
     unresolved.push({
       promotion,
       eventName: rawEvent.name,
@@ -131,3 +134,12 @@ export function resolveEvent(rawEvent, index, moveIndex, venueIndex, promotion, 
   return { event, unresolved, duplicateNames };
 }
 
+
+/**
+ * 書いてよい興行か。会場の名前すら取れない興行は書かない（会場の手がかりが無い）。
+ * 例外は他団体参戦（externalEvent）で、公式のページに会場が載らないことがあるので
+ * 会場不明のまま書く（venueSlug: null・venueName なし。サイトは「不明」と出す）。
+ */
+export function canWrite(event) {
+  return Boolean(event.venueSlug || event.venueName || event.externalEvent === true);
+}
