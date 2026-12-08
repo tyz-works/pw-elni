@@ -396,6 +396,30 @@ test('時間の記載が無い試合は durationSeconds null で、次の試合�
   assert.equal(wonder.result.durationSeconds, 1012);
 });
 
+// 秒だけの試合（「11秒」「7秒」）。時間として読み、選手名に混ぜない。
+test('秒だけの試合時間を durationSeconds にし、選手名に入れない', () => {
+  for (const [text, sec] of [['11秒', 11], ['7秒', 7], ['1分', 60], ['16分52秒', 1012]]) {
+    const raw = fixture('no-time-sample.txt').replace('16分52秒', text);
+    const { event, unparsed } = parse(raw, TARGET);
+    assert.equal(unparsed.length, 0, text);
+    const wonder = event.matches[1];
+    assert.equal(wonder.result.durationSeconds, sec, text);
+    const names = event.matches.flatMap((m) => m.sides.flatMap((s) => s.names));
+    assert.ok(!names.some((n) => /[0-9０-９]+(秒|分)/.test(n)), `時間が選手名に混ざっている: ${names}`);
+    assert.deepEqual(wonder.sides.map((s) => s.names), [['羽南'], ['壮麗亜美']], text);
+  }
+});
+
+// 公式に勝敗・時間・決まり手のどれも載っていない試合（stardom-20260221 第6試合）。
+test('結果が何も載っていない試合は result null（decision unknown の結果を作らない）', () => {
+  const raw = fixture('no-time-sample.txt').replace('16分52秒\n\n羽南：リストクラッチ式バックドロップホールド', '').replace('WIN\n\nVS\n\n≪挑戦者≫', 'VS\n\n≪挑戦者≫').replace('LOSE\n\n', '');
+  const { event, unparsed } = parse(raw, TARGET);
+  assert.equal(unparsed.length, 0);
+  const wonder = event.matches[1];
+  assert.equal(wonder.result, null);
+  assert.deepEqual(wonder.sides.map((s) => s.names), [['羽南'], ['壮麗亜美']]);
+});
+
 test('日時・日程のラベルが無いページは、公式のパンくずから大会名を取る', () => {
   const raw = fixture('nichitei-sample.txt').replace('日程\n', '');
   const { event } = parse(raw, { id: 'x', url: 'https://example.test/event/x/', kind: 'schedule' });

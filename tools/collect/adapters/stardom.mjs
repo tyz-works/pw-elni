@@ -31,7 +31,8 @@ const STANDINGS_RE = /[（(]\d+勝\d+敗.*＝\d+点[）)]/;
 
 // 時間切れ引き分けは「15分」と秒なしで書かれる。秒は 0 とみなす（推測ではなく
 // 制限時間ちょうどという意味）。
-const DURATION_RE = /^(\d+)分(?:(\d+)秒)?$/;
+// 秒だけの短い試合（「11秒」）もある。分なし秒ありも時間として受ける。
+const DURATION_RE = /^(?:(\d+)分(?:(\d+)秒)?|(\d+)秒)$/;
 const EVENT_ID_RE = /\/event\/([^/]+)\/?$/;
 
 // 今後の興行を何か月ぶん見るか。スターダムは直前まで発表しないので、
@@ -303,7 +304,7 @@ function parseMatch(block, order) {
   // 切ってあるので、時間の記載が無い試合が次の試合の時間を拾うことはない。
   const durIdx = block.findIndex((l) => DURATION_RE.test(l));
   const dm = durIdx === -1 ? null : DURATION_RE.exec(block[durIdx]);
-  const durationSeconds = dm ? Number(dm[1]) * 60 + Number(dm[2] ?? 0) : null;
+  const durationSeconds = dm ? Number(dm[1] ?? 0) * 60 + Number(dm[2] ?? dm[3] ?? 0) : null;
 
   // 時間が無いときは、決まり手の行（「選手名：技名」）か ※ 注記の手前までが陣営。
   // 時間も無く陣営も 2 つ取れないブロックは試合ではないので取りこぼしに回す。
@@ -343,6 +344,12 @@ function parseMatch(block, order) {
       result: null,
       notes: doubleWinNotes(winners, durationSeconds, finishText),
     };
+  }
+
+  // 勝敗・引き分け・時間・決まり手のどれも載っていない試合は、結果を作らない
+  // （decision unknown の結果は勝者なしで validate に落ちる）。対戦カードだけ置く。
+  if (durIdx === -1 && winnerSideIndex === null && !hasDraw && !finishText) {
+    return { order, matchType: null, sides, titleName, timeLimitMinutes: null, result: null, notes: null };
   }
 
   return {
