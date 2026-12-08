@@ -12,7 +12,7 @@
   "matches": [
     {
       "order": 1,
-      "segment": "card",
+      "segment": "dark",
       "matchType": "singles",
       "sides": [
         {
@@ -40,7 +40,7 @@
       "notes": null
     },
     {
-      "order": 2,
+      "order": 1,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -71,7 +71,7 @@
       "notes": "※ランニング・エルボーバット"
     },
     {
-      "order": 3,
+      "order": 2,
       "segment": "card",
       "matchType": "multi-man",
       "sides": [
@@ -109,7 +109,7 @@
       "notes": "※隈取のみ場外に出ることが禁止となる特別ルール"
     },
     {
-      "order": 4,
+      "order": 3,
       "segment": "card",
       "matchType": "eight-man-tag",
       "sides": [
@@ -144,7 +144,7 @@
       "notes": "※GURU-GURUドライバー"
     },
     {
-      "order": 5,
+      "order": 4,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -173,7 +173,7 @@
       "notes": null
     },
     {
-      "order": 6,
+      "order": 5,
       "segment": "card",
       "matchType": "six-man-tag",
       "sides": [
@@ -206,7 +206,7 @@
       "notes": "※正田のチカラKOBUムキムキ。第60代王者組が2度目の防衛に成功。"
     },
     {
-      "order": 7,
+      "order": 6,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -235,7 +235,7 @@
       "notes": "※第64代王者が初防衛に成功。"
     },
     {
-      "order": 8,
+      "order": 7,
       "segment": "card",
       "matchType": "singles",
       "sides": [
