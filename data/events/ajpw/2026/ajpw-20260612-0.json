@@ -1,0 +1,46 @@
+{
+  "eventId": "ajpw-20260612-0",
+  "promotionSlug": "ajpw",
+  "name": "MUSASHI参戦｜「みちのくプロレス2026年東京大会第１弾～VIVA!MEXICO!～」",
+  "series": null,
+  "date": "2026-06-12",
+  "doorsOpen": "17:45",
+  "bellTime": "18:30",
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "musashi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "sangre-azteca-jr"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/12120/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/12120/",
+      "title": "MUSASHI参戦｜「みちのくプロレス2026年東京大会第１弾～VIVA!MEXICO!～」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

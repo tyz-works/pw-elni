@@ -4,7 +4,7 @@
   "name": "ニューイヤーウォーズ2027",
   "series": "ニューイヤーウォーズ2027",
   "date": "2027-01-30",
-  "doorsOpen": null,
+  "doorsOpen": "14:00",
   "bellTime": "15:00",
   "venueSlug": "hachioji-esforta-arena",
   "attendance": null,

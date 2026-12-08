@@ -17,7 +17,7 @@ export function renderReport(result) {
     out.push('## conflict', '', '既存値と食い違ったため**上書きしていない**箇所。', '',
       '| 団体 | 興行 | パス | 既存 | 抽出 | 出典 |', '|---|---|---|---|---|---|');
     for (const c of conflicts) {
-      out.push(`| ${cell(c.promotion)} | ${cell(c.eventId)} | \`${cell(c.path)}\` | ${cell(JSON.stringify(c.existing))} | ${cell(JSON.stringify(c.incoming))} | ${cell(c.sourceUrl)} |`);
+      out.push(`| ${cell(c.promotion)} | ${cell(c.eventId)} | \`${cell(c.path)}\` | ${cell(c.pinned ? 'null（手で固定: manualNulls）' : JSON.stringify(c.existing))} | ${cell(JSON.stringify(c.incoming))} | ${cell(c.sourceUrl)} |`);
     }
     out.push('');
   }

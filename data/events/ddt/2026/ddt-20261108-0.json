@@ -20,11 +20,142 @@
       "url": "https://x.com/ddtpro/status/2112831270640349535",
       "title": "DDT公式X UTANフェスタ2026",
       "retrievedAt": "2026-10-22"
+    },
+    {
+      "url": "https://www.ddtpro.jp/results/6aefdf59cd50f50002207dfd",
+      "title": "UTANフェスタ2026 | ddt",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
     {
       "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kazuma-sumi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "tomomitsu-matsunaga"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 421
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "daisuke-sasaki",
+            "hideki-okatani",
+            "mj-paul"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "chris-brookes",
+            "harashima",
+            "hinata-kasai"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 669
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuki-ishida"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuni"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "enshou",
+        "durationSeconds": 799
+      },
+      "confirmed": true,
+      "notes": "※炎掌。石田が世界大森級王座次期挑戦者となる。"
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuki-ueno",
+            "to-y",
+            {
+              "name": "力"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "jun-akiyama",
+            "junta-miyawaki",
+            "masami-inahata"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 605
+      },
+      "confirmed": true,
+      "notes": "※フランケンシュタイナー"
+    },
+    {
+      "order": 5,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -41,11 +172,49 @@
           "teamName": null
         }
       ],
-      "titleName": "世界大森級王座",
-      "timeLimitMinutes": null,
-      "result": null,
+      "titleName": null,
+      "timeLimitMinutes": 60,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "swanton-bomb",
+        "durationSeconds": 555
+      },
       "confirmed": true,
-      "notes": "第10代王座決定戦。試合順未発表。公式はメインを先頭に掲載しているため、掲載順を反転して番号を振った。次期挑戦者決定バトルロイヤルは出場者未定のため未収録。ほかの試合は未発表。"
+      "notes": "※スワントーンボム。イルシオンが第10代王者となる。"
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "mao",
+            "kanon",
+            "yukio-naya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "takeshi-masada",
+            "yuya-koroku",
+            "daichi-satoh"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 912
+      },
+      "confirmed": true,
+      "notes": "※キャノンボール450°"
     }
   ]
 }

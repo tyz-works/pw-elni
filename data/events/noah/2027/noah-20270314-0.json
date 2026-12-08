@@ -1,0 +1,22 @@
+{
+  "eventId": "noah-20270314-0",
+  "promotionSlug": "noah",
+  "name": "LETHAL ODYSSEY TOUR 2026",
+  "series": null,
+  "date": "2027-03-14",
+  "doorsOpen": "12:00",
+  "bellTime": "13:00",
+  "venueSlug": null,
+  "venueName": "埼玉・活樹ふれあいキューブ マツナガ 多目的ホール",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/938/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/938/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

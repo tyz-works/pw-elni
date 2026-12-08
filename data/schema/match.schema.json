@@ -93,7 +93,17 @@
       "type": "boolean",
       "description": "対戦カードが公式発表済みか。false なら UI 上で「未発表」と明示する。"
     },
-    "notes": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/nullableNonEmptyString" }
+    "notes": { "$ref": "https://pw.elni.net/schema/common.schema.json#/$defs/nullableNonEmptyString" },
+    "manualNulls": {
+      "type": "array",
+      "description": "人が「分かったうえで記録しない」と決めた null の欄。収集は、ここに挙げた欄を抽出値で埋めず（埋められそうなら conflict としてレポートに出す）、挙げていない null だけを今までどおり埋める。挙げた欄は null でなければならず、理由を notes に書く。",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["result", "result.winnerSideIndex", "result.finishMoveSlug", "result.durationSeconds", "titleName", "timeLimitMinutes"]
+      }
+    }
   },
   "required": ["order", "segment", "matchType", "sides", "titleName", "timeLimitMinutes", "result", "confirmed", "notes"],
   "additionalProperties": false

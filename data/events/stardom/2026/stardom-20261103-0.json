@@ -7,7 +7,7 @@
   "doorsOpen": "12:15",
   "bellTime": "13:00",
   "venueSlug": "numazu-kiramesse-hall-1",
-  "attendance": null,
+  "attendance": 437,
   "confirmed": true,
   "officialUrl": "https://wwr-stardom.com/schedule/20261103_numazu/",
   "sources": [
@@ -20,141 +20,16 @@
       "url": "https://wwr-stardom.com/news/261026news/",
       "title": "第16回ゴッデス・オブ・スターダム 公式戦の組み合わせ | スターダム",
       "retrievedAt": "2026-10-27"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20261103_numazu/",
+      "title": "null | stardom",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
     {
       "order": 1,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "yuna-mizumori",
-            "anne-kanaya"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "saori-anou",
-            "fuwa-chan"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "レッドゴッデス公式戦。試合順未発表。公式発表の掲載順。出場選手は変更になる可能性あり。"
-    },
-    {
-      "order": 2,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "starlight-kid",
-            "maki-itoh"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "kian-furusawa",
-            "kiyoka-kotatsu"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "レッドゴッデス公式戦"
-    },
-    {
-      "order": 3,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "hina",
-            "lady-c"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "natsupoi",
-            "rian"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
-    },
-    {
-      "order": 4,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "ranna-yagami",
-            "akira-kurogane"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "natsuko-tora",
-            "ruaka"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
-    },
-    {
-      "order": 5,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "maika",
-            "hanako"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "sakura-aya",
-            "sayaka-kurara"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "レッドゴッデス公式戦"
-    },
-    {
-      "order": 6,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -174,13 +49,242 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 666
+      },
       "confirmed": true,
-      "notes": "レッドゴッデス公式戦"
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuna-mizumori",
+            "anne-kanaya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "saori-anou",
+            "fuwa-chan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 596
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hanan",
+            "yuria-hime"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "dark-silueta",
+            "valkyria"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "german-suplex-hold",
+        "durationSeconds": 488
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hina",
+            "lady-c"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "natsupoi",
+            "rian"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 581
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "waka-tsukiyama",
+            "matoi-hamabe"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ranna-yagami",
+            "akira-kurogane"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "konami",
+            "rina"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 2,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 570
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "starlight-kid",
+            "maki-itoh"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kian-furusawa",
+            "kiyoka-kotatsu"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 788
+      },
+      "confirmed": true,
+      "notes": null
     },
     {
       "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "maika",
+            "hanako"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "sakura-aya",
+            "sayaka-kurara"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 627
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 8,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hazuki",
+            "koguma"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "natsuko-tora",
+            "ruaka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "time-limit-draw",
+        "finishMoveSlug": null,
+        "durationSeconds": 900
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 9,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -200,10 +304,15 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 590
+      },
       "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
+      "notes": null
     }
   ]
 }

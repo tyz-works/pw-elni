@@ -1,0 +1,183 @@
+{
+  "eventId": "ajpw-20260321-0",
+  "promotionSlug": "ajpw",
+  "name": "「ドリームパワーシリーズ2026〜安中市合併20周年記念事業 安齊勇馬凱旋大会〜」",
+  "series": null,
+  "date": "2026-03-21",
+  "doorsOpen": "14:00",
+  "bellTime": "15:00",
+  "venueSlug": null,
+  "venueName": "安中しんくみスポーツセンター",
+  "attendance": 1365,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "青栁優馬"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shota-kofuji"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "dan-tamura",
+            "ryo-inoue"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "seiki-yoshioka",
+            "seigo-tachibana"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ren-ayabe",
+            "talos"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kengo-mashimo",
+            "fuminori-abe"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hokuto-omori"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kumaarashi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "jun-saito",
+            "rei-saito",
+            "senor-saito",
+            "masato-oishi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "go-shiozaki",
+            "shotaro-ashino",
+            "xyon",
+            "oddyssey"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuma-anzai",
+            "ryuki-honda",
+            "atsuki-aoyagi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kento-miyahara",
+            "hideki-suzuki",
+            "rising-hayato"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/9221/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/9221/",
+      "title": "「ドリームパワーシリーズ2026〜安中市合併20周年記念事業 安齊勇馬凱旋大会〜」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

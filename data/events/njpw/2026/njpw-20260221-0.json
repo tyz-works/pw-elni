@@ -1,0 +1,118 @@
+{
+  "eventId": "njpw-20260221-0",
+  "promotionSlug": "njpw",
+  "name": "NJPW PRESENTS CMLL FANTASTICA MANIA 2026",
+  "series": null,
+  "date": "2026-02-21",
+  "doorsOpen": "16:00",
+  "bellTime": "17:00",
+  "venueSlug": null,
+  "venueName": "高知・CHRESセリーズ",
+  "attendance": 800,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "バリエンテ・ジュニア"
+            },
+            {
+              "name": "フトゥーロ"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daiki-nagai",
+            {
+              "name": "BONE SOLDIER Jr."
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "master-wato",
+            "ryusuke-taguchi",
+            {
+              "name": "アトランティス"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shingo-takagi",
+            "yota-tsuji",
+            "titan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "el-desperado",
+            "mascara-dorada",
+            "mistico"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "sho",
+            "soberano-jr",
+            "hechicero"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 1277
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.njpw.co.jp/tournament/result/611085",
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/611085",
+      "title": "NJPW PRESENTS CMLL FANTASTICA MANIA 2026 | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

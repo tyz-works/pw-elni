@@ -84,7 +84,7 @@
 - 選手: ローマ字リングネーム — `kazuchika-okada`
 - 会場: `{都市}-{施設}` — `tokyo-korakuen-hall`
 - 技: 英語表記のローマ字 — `rainmaker`
-- 興行: `{promotion}-{YYYYMMDD}-{seq}` — `njpw-20260104-0`（seq は同日複数興行の連番、0 始まり）
+- 興行: `{promotion}-{YYYYMMDD}-{seq}` — `njpw-20260104-0`（seq は同日複数興行の連番、0 始まり）。収集では `tools/collect/core/event-seq.mjs` が決める（下記「同日の複数興行」）
 
 `eventId` の団体部分と日付部分は、中身の `promotionSlug` / `date` と一致していなければならない。
 
@@ -104,6 +104,24 @@ DDT は「オープニングマッチ＝第 1 試合」で、ダークマッチ�
 **番号は「解析できた試合の連番」ではなく「番組表に載った試合の位置」で振る。**
 連番にすると、解析に失敗した試合の後ろが 1 つずつ繰り上がって別の試合の番号になる。
 取りこぼした試合の番号は欠番のまま残す。
+
+## 手で「記録しない」と決めた null（`manualNulls`）
+
+`null` には 2 つある。**まだ分からない**（収集が後で埋めてよい）と、**分かったうえで記録しない**
+（公式が 2 名に WIN を付けた試合の勝者、時間の記載が無い試合の時間など。収集が埋めてはいけない）。
+後者は notes の文言ではなく、**試合に `manualNulls` を持たせて明示する**（文言からの推測はしない）。
+
+```json
+{ "result": null, "notes": "5分37秒。…公式は2名の勝利表示で、単一の勝者は記録しない。", "manualNulls": ["result"] }
+```
+
+- 値は欄のパス: `result` / `result.winnerSideIndex` / `result.finishMoveSlug` / `result.durationSeconds` / `titleName` / `timeLimitMinutes`
+- 挙げた欄は **null でなければならず、理由を `notes` に書く**（`tools/validate.mjs` が検査する）
+- 収集は、挙げた欄を抽出値で埋めない。抽出側が値を持ってきたら **conflict としてレポートに出す**
+  （「null（手で固定: manualNulls）」と表示）。パーサの誤りなら無視してよく、公式が直った・記録することにしたなら
+  `manualNulls` から外して値を入れる
+- 挙げていない null は今までどおり抽出で埋まる。暫定カード（開催前）の `result: null` に印は付けない
+- 印のある試合を持つ興行は、暫定カードの丸ごと差し替えの対象にならない
 
 ## 同じリングネームの複数名
 

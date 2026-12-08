@@ -99,6 +99,8 @@ export interface Match {
   result: MatchResult | null;
   confirmed: boolean;
   notes: string | null;
+  /** 人が「記録しない」と決めた null の欄（収集が埋めない）。サイトでは使わない */
+  manualNulls?: string[];
 }
 
 export interface PWEvent {

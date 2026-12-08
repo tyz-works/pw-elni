@@ -1,0 +1,22 @@
+{
+  "eventId": "noah-20270308-0",
+  "promotionSlug": "noah",
+  "name": "NOAH Jr. TAG LEAGUE 2027",
+  "series": null,
+  "date": "2027-03-08",
+  "doorsOpen": "17:30",
+  "bellTime": "18:30",
+  "venueSlug": null,
+  "venueName": "鹿児島・西原商会アリーナ サブアリーナ（鹿児島アリーナ）",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/937/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/937/",
+      "title": "NOAH Jr. TAG LEAGUE 2027 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

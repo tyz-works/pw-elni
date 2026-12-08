@@ -7,7 +7,7 @@
   "doorsOpen": "15:00",
   "bellTime": "16:00",
   "venueSlug": "nagaokakyo-nishiyama-park-gymnasium",
-  "attendance": null,
+  "attendance": 1121,
   "confirmed": true,
   "officialUrl": "https://www.njpw.co.jp/tournament/card/662783",
   "sources": [
@@ -25,6 +25,11 @@
       "url": "https://www.njpw.co.jp/tournament/card/662783",
       "title": "SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ 10.31 | 新日本プロレス",
       "retrievedAt": "2026-10-24"
+    },
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/662783",
+      "title": "SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ | njpw",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
@@ -35,26 +40,31 @@
       "sides": [
         {
           "wrestlerIds": [
-            "tatsuya-matsumoto",
-            "hyo",
-            "yoh"
+            "yushin-hatazawa",
+            "lee-johnson",
+            "blake-christian"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "hartley-jackson",
-            "kosei-fujita",
-            "robbie-eagles"
+            "zane-jay",
+            "jacob-austin-young",
+            "francesco-akira"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 564
+      },
       "confirmed": true,
-      "notes": "試合順は後日発表（公式カードの掲載順）。"
+      "notes": null
     },
     {
       "order": 2,
@@ -80,7 +90,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 474
+      },
       "confirmed": true,
       "notes": null
     },
@@ -91,24 +106,29 @@
       "sides": [
         {
           "wrestlerIds": [
-            "yushin-hatazawa",
-            "lee-johnson",
-            "blake-christian"
+            "tatsuya-matsumoto",
+            "hyo",
+            "yoh"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "zane-jay",
-            "jacob-austin-young",
-            "francesco-akira"
+            "hartley-jackson",
+            "kosei-fujita",
+            "robbie-eagles"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 659
+      },
       "confirmed": true,
       "notes": null
     },
@@ -138,9 +158,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 613
+      },
       "confirmed": true,
-      "notes": "デスペラード欠場に伴うカード変更（10/23 公式発表）。"
+      "notes": null
     },
     {
       "order": 5,
@@ -164,9 +189,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": "oh-my-and-garankle",
+        "durationSeconds": 660
+      },
       "confirmed": true,
-      "notes": "SUPER Jr. TAG LEAGUE 2026 Aブロック公式戦。デスペラード欠場に伴うカード変更（10/23 公式発表）。"
+      "notes": null
     },
     {
       "order": 6,
@@ -190,9 +220,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "suplex-de-la-luna",
+        "durationSeconds": 858
+      },
       "confirmed": true,
-      "notes": "SUPER Jr. TAG LEAGUE 2026 Aブロック公式戦"
+      "notes": null
     },
     {
       "order": 7,
@@ -216,9 +251,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 820
+      },
       "confirmed": true,
-      "notes": "SUPER Jr. TAG LEAGUE 2026 Aブロック公式戦"
+      "notes": null
     }
   ]
 }

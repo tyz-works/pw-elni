@@ -3,6 +3,7 @@
 // 開場/開始時刻だけは結果ページに無く、スケジュールページ側にある。
 
 import { decisionFrom } from '../core/decision.mjs';
+import { sinceFromEnv, monthsFrom } from '../core/since.mjs';
 
 export const PROMOTION = 'ddt';
 
@@ -35,7 +36,23 @@ const HEAD_RE = /^(.{0,24}?)[\s　]*(?:(\d+)分)?(?:時間無制限)?(?:一本|\
 
 // ダークマッチは公式の試合番号の外にある（「オープニングマッチ」が第 1 試合）。
 // 本戦とは別の連番にするので、見出しで見分ける。
-const DARK_RE = /^ダークマッチ/;
+// 「スーパーダークマッチ」のように前置きが付く呼び方もある。
+const DARK_RE = /ダークマッチ/;
+
+// 見出しの「第二試合」。公式が付けた試合番号で、位置から数えた番号より信用できる
+// （見出しが 1 つ欠けても、番号は残りの見出しから決まる）。
+// 「セミファイナル」「メインイベント」には番号が無いので直前の次にする。
+const KANJI_DIGIT = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+const NUMBERED_RE = /^第([一二三四五六七八九十]{1,3}|\d+)試合/;
+
+function headingNumber(heading) {
+  const m = NUMBERED_RE.exec(heading);
+  if (!m) return null;
+  const s = m[1];
+  if (/^\d+$/.test(s)) return Number(s);
+  const [tens, ones] = s.includes('十') ? s.split('十') : [null, s];
+  return (s.includes('十') ? (tens ? KANJI_DIGIT[tens] : 1) * 10 : 0) + (ones ? KANJI_DIGIT[ones] : 0);
+}
 
 // 番組表には試合以外も並ぶ（前説・公開調印式・ライブ・オープニング）。
 // 試合の見出しだけが試合形式の表記で終わる。「オープニングマッチ」のような
@@ -67,8 +84,19 @@ const NARRATIVE_MIN_LENGTH = 30;
 export async function listTargets(fetcher) {
   const idsFrom = (links, re) => [...new Set(links.flatMap((href) => re.exec(href)?.[1] ?? []))];
 
-  const results = idsFrom(await fetcher.fetchLinks(`${BASE}/results`), RESULT_ID_RE)
-    .map((id) => ({ id, url: `${BASE}/results/${id}`, kind: 'result' }));
+  // 既定は /results（直近）。COLLECT_SINCE があるときは、公開月ごとの
+  // /results?period=YYYYMM でその月まで遡る（月の一覧は「もっと見る」なしで全件出る）。
+  const since = sinceFromEnv();
+  const resultUrls = [`${BASE}/results`];
+  if (since) {
+    resultUrls.push(...monthsFrom(since, new Date().toISOString().slice(0, 10))
+      .map((ym) => `${BASE}/results?period=${ym}`));
+  }
+  const resultIds = new Set();
+  for (const url of resultUrls) {
+    for (const id of idsFrom(await fetcher.fetchLinks(url), RESULT_ID_RE)) resultIds.add(id);
+  }
+  const results = [...resultIds].map((id) => ({ id, url: `${BASE}/results/${id}`, kind: 'result' }));
   const schedules = idsFrom(await fetcher.fetchLinks(`${BASE}/`), SCHEDULE_ID_RE)
     .map((id) => ({ id, url: `${BASE}/schedules/${id}`, kind: 'schedule' }));
 
@@ -142,6 +170,7 @@ function parseResult(raw, target) {
 
   const matches = [];
   const nextOrder = { card: 0, dark: 0 };
+  let lastStated = 0;
   for (const { heading, block } of splitBlocks(lines)) {
     // 試合の中身が無いブロックは失われた試合ではない（見出しだけの目次、
     // 前説・ライブ・公開調印式）。unparsed に入れない。
@@ -156,8 +185,24 @@ function parseResult(raw, target) {
     // 番号は「解析できた試合の連番」ではなく「番組表に載った試合の位置」で
     // 振る。解析に失敗した試合のぶんも番号を消費させないと、以降の試合が
     // 1 つずつ繰り上がって別の試合の番号になる。
+    //
+    // 見出しに「第N試合」があれば、位置から数えた番号が小さすぎるときだけ
+    // その番号まで進める（欠けた見出しの番号は空く）。番号の付かない試合
+    // （再試合など）が挟まると位置のほうが大きくなるので、位置を優先する。
+    // 番号付きの見出し同士が増えていかないときは、見出しと試合の対応を
+    // 決められない。ずれたまま書くより書かないほうがよいので、興行ごと
+    // 失敗にする（run.mjs が失敗として上げる）。
     const segment = DARK_RE.test(heading) ? 'dark' : 'card';
-    nextOrder[segment] += 1;
+    const stated = segment === 'card' ? headingNumber(heading) : null;
+    if (stated !== null) {
+      if (stated <= lastStated) {
+        throw new Error(
+          `試合番号が決められない: 「${heading}」の番号 ${stated} が直前の見出しの番号 ${lastStated} 以下`,
+        );
+      }
+      lastStated = stated;
+    }
+    nextOrder[segment] = Math.max(nextOrder[segment] + 1, stated ?? 0);
     const order = nextOrder[segment];
 
     const parsed = parseMatch(block, order, segment);

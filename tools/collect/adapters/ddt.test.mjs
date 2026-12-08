@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { parse, PROMOTION } from './ddt.mjs';
+import { parse, listTargets, PROMOTION } from './ddt.mjs';
 
 const RAW = readFileSync(new URL('../__fixtures__/ddt/result-sample.txt', import.meta.url), 'utf8');
 const TARGET = { id: 'sample', url: 'https://example.test/results/sample', kind: 'result' };
@@ -336,4 +336,91 @@ LOSE
   assert.deepEqual(event.matches[0].result, {
     winnerSideIndex: 0, decision: 'submission', finishText: null, durationSeconds: 680,
   });
+});
+
+// 環境変数を一時的に差し替えて fn を実行する（他のテストに漏らさない）。
+async function withEnv(vars, fn) {
+  const saved = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
+  Object.assign(process.env, vars);
+  try { return await fn(); } finally {
+    for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+}
+
+const ddtId = (n) => n.toString(16).padStart(24, '0');
+const ddtLinks = (...ids) => ids.map((id) => `https://www.ddtpro.jp/results/${id}`);
+
+test('listTargets: 既定は /results だけ（日次の挙動を変えない）', async () => {
+  const seen = [];
+  const f = { fetchLinks: async (url) => { seen.push(url); return url.endsWith('/results') ? ddtLinks(ddtId(1)) : []; } };
+  const targets = await withEnv({ COLLECT_SINCE: '' }, () => listTargets(f));
+  assert.deepEqual(seen, ['https://www.ddtpro.jp/results', 'https://www.ddtpro.jp/']);
+  assert.deepEqual(targets.map((t) => t.id), [ddtId(1)]);
+});
+
+test('listTargets: COLLECT_SINCE で公開月ごとの /results?period= を引き、重複は 1 件', async () => {
+  const month = new Date().toISOString().slice(0, 7).replace('-', '');
+  const seen = [];
+  const f = {
+    fetchLinks: async (url) => {
+      seen.push(url);
+      if (url.endsWith('/results')) return ddtLinks(ddtId(1));
+      if (url.endsWith('period=202601')) return ddtLinks(ddtId(2), ddtId(1));
+      return [];
+    },
+  };
+  const targets = await withEnv({ COLLECT_SINCE: '2026-01-01' }, () => listTargets(f));
+  assert.ok(seen.includes('https://www.ddtpro.jp/results?period=202601'));
+  assert.ok(seen.includes(`https://www.ddtpro.jp/results?period=${month}`));
+  assert.deepEqual(targets.map((t) => t.id), [ddtId(1), ddtId(2)]);
+  assert.ok(targets.every((t) => t.kind === 'result'));
+});
+
+// --- 試合番号は見出しの「第N試合」を優先する（ddt-20260913-0 の実ページ由来）---
+const NUMBERED = readFileSync(new URL('../__fixtures__/ddt/result-numbered.txt', import.meta.url), 'utf8');
+const MISSING_SECOND = readFileSync(new URL('../__fixtures__/ddt/result-missing-second.txt', import.meta.url), 'utf8');
+const orderOf = (event, segment = 'card') =>
+  event.matches.filter((m) => m.segment === segment).map((m) => m.order);
+
+test('「スーパーダークマッチ」は本戦の番号を消費しない', () => {
+  const { event } = parse(NUMBERED, TARGET);
+  assert.deepEqual(orderOf(event, 'dark'), [1]);
+  assert.deepEqual(orderOf(event), [1, 2, 3, 4, 5, 6, 7]);
+});
+
+test('見出しの第N試合の番号をそのまま使い、番号の無い見出しは直前の次にする', () => {
+  const { event } = parse(NUMBERED, TARGET);
+  const byOrder = new Map(event.matches.filter((m) => m.segment === 'card').map((m) => [m.order, m]));
+  assert.equal(byOrder.get(2).sides[0].names[0], '秋山準');
+  assert.equal(byOrder.get(5).sides[0].names[0], 'MAO');
+  assert.equal(byOrder.get(6).sides[0].names[0], 'KONOSUKE TAKESHITA', '第五試合の次はセミファイナル=6');
+  assert.equal(byOrder.get(7).sides[0].names[0], '上野勇希', 'メインイベント=7');
+});
+
+test('第二試合の見出しが欠けても番号がずれない（欠けた番号は空ける）', () => {
+  const { event, unparsed } = parse(MISSING_SECOND, TARGET);
+  const orders = orderOf(event);
+  assert.ok(!orders.includes(2), '第二試合の番号に別の試合が入っている');
+  assert.deepEqual(orders, [1, 3, 4, 5, 6, 7]);
+  const byOrder = new Map(event.matches.filter((m) => m.segment === 'card').map((m) => [m.order, m]));
+  assert.equal(byOrder.get(3).sides[0].names[0], '佐々木大輔', '第三試合は第三の番号のまま');
+  assert.ok(unparsed.some((u) => u.includes('秋山準')), '見出しの無い試合が取りこぼしに出ていない');
+});
+
+test('番号付きの見出しの番号が増えていかないときは対応を決められないので落とす', () => {
+  const swapped = NUMBERED.replace(/第三試合/g, '第一試合');
+  assert.throws(() => parse(swapped, TARGET), /試合番号/);
+});
+
+// 再試合のような番号の付かない試合が挟まると、位置は見出しの番号より進む。
+// 位置を優先する（番号に巻き戻すと再試合と同じ order になる）。
+test('番号の付かない試合（再試合）が挟まったら位置を優先する', () => {
+  const raw = readFileSync(new URL('../__fixtures__/ddt/result-rematch.txt', import.meta.url), 'utf8');
+  const { event } = parse(raw, TARGET);
+  const orders = orderOf(event);
+  assert.equal(new Set(orders).size, orders.length, 'order が重複している');
+  assert.deepEqual(orders, [...orders].sort((a, b) => a - b));
+  assert.equal(orders[1], 2);
+  assert.equal(orders[2], 3, '再試合は第二試合の次');
+  assert.equal(orders[3], 4, '第三試合は再試合の後ろ');
 });

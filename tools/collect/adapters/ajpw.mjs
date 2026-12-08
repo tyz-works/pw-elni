@@ -17,6 +17,7 @@
 // 行にする。詳報の記事本文（コメント等）はスナップショットに入れない。
 // 試合行だけを抜き出して入れる（記事の転載にしない）。
 import { decisionFrom } from '../core/decision.mjs';
+import { pagesFromEnv } from '../core/since.mjs';
 
 export const PROMOTION = 'ajpw';
 
@@ -28,10 +29,10 @@ export const ARTICLE_MARK = '=== pw-elni: 詳報（記事から） ===';
 // 結果一覧を何ページ見るか。1 ページに 15 件前後。日次の運用では直近しか要らない。
 // 過去の一括収集は別 task（この mission の範囲外）。
 // 環境変数 AJPW_RESULT_PAGES で増やせる（過去分をまとめて取るとき・調査用）。
-const RESULT_PAGES = Number(process.env.AJPW_RESULT_PAGES) || 1;
 // 詳報を探すためのニュース一覧を何ページ見るか。1 ページ 16 件で、1 興行あたり
 // 記事が 3〜5 本出るので、直近の結果ページ（15 件）の詳報を覆うには 3 ページ要る。
-const NEWS_PAGES = 3;
+// 過去の一括収集では AJPW_NEWS_PAGES で増やす（結果ページを遡ると詳報も古くなるため）。
+const DEFAULT_NEWS_PAGES = 3;
 
 // /news/events/{id}/（メディア出演などの告知記事）も末尾が /events/{id}/ なので、
 // ホストの直下に限定する。緩くすると興行ではないページを興行として取りに行く。
@@ -49,6 +50,10 @@ const reportCache = new WeakMap();
 // 一覧の各行の末尾に公開日「2026.12.06」が出る。詳報は興行の翌日以降に公開されるので、
 // 興行日の年は公開日の年（公開月が興行月より前なら年またぎで前年）。
 // 年を含めないと、一括収集で過去の同じ月日の興行に別の年の詳報が当たる。
+export function newsPages(env = process.env) {
+  return pagesFromEnv('AJPW_NEWS_PAGES', env, DEFAULT_NEWS_PAGES);
+}
+
 export function reportKeyOf(listText, month, day) {
   const p = /(\d{4})\.(\d{1,2})\.(\d{1,2})/.exec(listText);
   if (!p) return null;
@@ -57,10 +62,11 @@ export function reportKeyOf(listText, month, day) {
 }
 
 /** @returns {Promise<Map<string,string>>} 'YYYY-M-D'（興行日）→ 記事 URL */
-async function loadReports(fetcher) {
+export async function loadReports(fetcher) {
   if (reportCache.has(fetcher)) return reportCache.get(fetcher);
   const map = new Map();
-  for (let page = 1; page <= NEWS_PAGES; page++) {
+  const pages = newsPages();
+  for (let page = 1; page <= pages; page++) {
     const url = page === 1 ? `${BASE}/news/news/` : `${BASE}/news/news/page/${page}/`;
     const { data } = await fetcher.fetchWithDom(url, () =>
       [...document.querySelectorAll('a[href]')]
@@ -86,7 +92,8 @@ export async function listTargets(fetcher) {
   const targets = [];
   const seen = new Set();
 
-  for (let page = 1; page <= RESULT_PAGES; page++) {
+  const resultPages = pagesFromEnv('AJPW_RESULT_PAGES');
+  for (let page = 1; page <= resultPages; page++) {
     const url = page === 1 ? `${BASE}/match/` : `${BASE}/match/page/${page}/`;
     const ids = uniq((await fetcher.fetchLinks(url)).flatMap((h) => RESULT_ID_RE.exec(h)?.[1] ?? []));
     for (const id of ids) {

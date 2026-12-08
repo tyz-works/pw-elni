@@ -4,7 +4,7 @@
   "name": "ニューイヤーウォーズ2027",
   "series": "ニューイヤーウォーズ2027",
   "date": "2027-01-02",
-  "doorsOpen": null,
+  "doorsOpen": "10:30",
   "bellTime": "11:30",
   "venueSlug": "tokyo-korakuen-hall",
   "attendance": null,

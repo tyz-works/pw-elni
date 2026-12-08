@@ -186,6 +186,35 @@ test('スケジュールに残っている過去の興行は取りに行かな�
   assert.deepEqual(targets.map((t) => t.id), ['20260906_korakuen']);
 });
 
+// 一括収集。結果一覧は直近しか返さないので、月で引いた過去の興行は result にする。
+test('since 指定: 過去の月まで引き、since 以降の過去の興行は result、since より前は落とす', async () => {
+  const seen = [];
+  const f = {
+    fetchLinks: async (url) => {
+      seen.push(url);
+      if (url.endsWith('/results/')) return ['https://wwr-stardom.com/event/20260310_x/'];
+      if (url.endsWith('ym=202512')) return ['https://wwr-stardom.com/event/20251230_oz/'];
+      if (url.endsWith('ym=202601')) return [
+        'https://wwr-stardom.com/event/20251229_ryogoku/',  // since より前
+        'https://wwr-stardom.com/event/20260101_wave/',
+        'https://wwr-stardom.com/event/20260310_x/',        // 結果一覧にもある
+      ];
+      if (url.endsWith('ym=202603')) return ['https://wwr-stardom.com/event/20260310_x/', 'https://wwr-stardom.com/event/20260320_y/'];
+      return [];
+    },
+  };
+  const targets = await listTargets(f, '2026-03-15', '2026-01-01');
+  assert.deepEqual(targets.map((t) => `${t.kind}:${t.id}`), [
+    'result:20260310_x',
+    'result:20260101_wave',
+    'schedule:20260320_y',
+  ]);
+  // since の月 (202601) から今日の月 + 2 か月先 (202605) まで
+  assert.ok(seen.includes('https://wwr-stardom.com/schedule/?ym=202601'));
+  assert.ok(seen.includes('https://wwr-stardom.com/schedule/?ym=202605'));
+  assert.ok(!seen.includes('https://wwr-stardom.com/schedule/?ym=202512'));
+});
+
 // 日付で始まらない slug は判断できない。黙って落とさない。
 test('日付で始まらない slug は落とさない', async () => {
   const f = stubFetcher({

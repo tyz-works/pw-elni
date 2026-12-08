@@ -1,0 +1,55 @@
+{
+  "eventId": "ajpw-20260110-0",
+  "promotionSlug": "ajpw",
+  "name": "MUSASHI参戦｜みちのくプロレス「闘い始め2026」",
+  "series": null,
+  "date": "2026-01-10",
+  "doorsOpen": "17:15",
+  "bellTime": "18:00",
+  "venueSlug": null,
+  "venueName": "滝沢市ビッグルーフ滝沢",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "musashi",
+            {
+              "name": "佐藤維"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "大瀬良泰貴"
+            },
+            {
+              "name": "ARASHI"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/9974/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/9974/",
+      "title": "MUSASHI参戦｜みちのくプロレス「闘い始め2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
