@@ -42,7 +42,10 @@ const EVENT_ID_RE = /^https:\/\/www\.all-japan\.co\.jp\/events\/(\d+)\/?$/;
 // 詳報の記事タイトルは「…12月6日（日）後楽園大会詳報&試合後コメント」。
 // 記事の公開日は翌日になることがある（11/28 大会の詳報が 11/29 公開）ので、
 // 公開日ではなくタイトル中の「M月D日」で興行と突き合わせる。
+// 「7.22新木場大会詳報」のように「M.D」と書く記事もある（公開日「2026.07.22」と混ざらないよう前後を見る）。
 const REPORT_TITLE_RE = /(\d{1,2})月(\d{1,2})日[^\n]*詳報/;
+const REPORT_TITLE_DOT_RE = /(?<![\d.])(\d{1,2})\.(\d{1,2})(?![\d.])[^\n]*詳報/;
+const reportTitleDate = (text) => REPORT_TITLE_RE.exec(text) ?? REPORT_TITLE_DOT_RE.exec(text);
 
 // fetcher ごとの詳報一覧。fetchRaw が結果ページのたびに一覧を取り直さないように。
 const reportCache = new WeakMap();
@@ -73,7 +76,7 @@ export async function loadReports(fetcher) {
         .map((a) => ({ href: a.href, text: a.innerText.replace(/\s+/g, ' ').trim() }))
         .filter((x) => /\/news\/news\/\d+\/?$/.test(x.href)));
     for (const { href, text } of data) {
-      const m = REPORT_TITLE_RE.exec(text);
+      const m = reportTitleDate(text);
       if (!m) continue;
       const key = reportKeyOf(text, Number(m[1]), Number(m[2]));
       if (!key) continue; // 公開日が読めなければ年が決められない。対応付けない
@@ -116,10 +119,21 @@ export async function listTargets(fetcher) {
   return targets;
 }
 
-/** DOM から読み出す。ページの中で実行されるので外側の変数は参照できない。 */
-function readCards() {
+/**
+ * DOM から読み出す。ページの中で実行されるので外側の変数は参照できない。
+ * cards: 対戦カード。related: 見出し「関連ニュース」より後ろの /news/news/{id}/ へのリンク
+ * （当日の詳報への直リンクがここに出る。href と、公開日つきのリンクテキスト）。
+ */
+function readPage() {
   const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
-  return [...document.querySelectorAll('.match__contentCard')].map((card) => {
+  const heading = [...document.querySelectorAll('h4')].find((h) => text(h).startsWith('関連ニュース'));
+  const related = heading
+    ? [...document.querySelectorAll('a[href]')]
+      .filter((a) => heading.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)
+      .filter((a) => /\/news\/news\/\d+\/?$/.test(a.href))
+      .map((a) => ({ href: a.href, text: a.innerText.replace(/\s+/g, ' ').trim() }))
+    : [];
+  const cards = [...document.querySelectorAll('.match__contentCard')].map((card) => {
     const names = (side) => [...(card.querySelector(`.match__contentCard__${side}`)
       ?.querySelectorAll('.match__contentCard__tagName--ja') ?? [])].map(text);
     const num = [...card.querySelectorAll('.match__contentCard__finishTime--num')].map(text);
@@ -133,17 +147,58 @@ function readCards() {
       hasSides: Boolean(card.querySelector('.match__contentCard__left') && card.querySelector('.match__contentCard__right')),
     };
   });
+  return { cards, related };
 }
 
 const TAB = '\t';
+
+/**
+ * 結果ページの「関連ニュース」から、その興行の日の詳報への直リンクを選ぶ。
+ * 詳報の取り違え（別の日・別の興行の記事）をしないため、リンクのタイトル中の
+ * 「M月D日」と公開日の年（reportKeyOf）の両方が興行日と合うものだけを採る。
+ * @param {{href: string, text: string}[]} related
+ * @param {string} date 'YYYY-MM-DD'
+ * @returns {{ url: string | null, ambiguous: boolean }}
+ *   ambiguous: 候補が複数ある。一覧での突き合わせに回しても決められないので、取らない
+ */
+export function reportFromRelated(related, date) {
+  const [y, m, d] = date.split('-').map(Number);
+  const hits = new Set();
+  for (const { href, text } of related ?? []) {
+    const t = reportTitleDate(text);
+    if (!t || Number(t[1]) !== m || Number(t[2]) !== d) continue;
+    if (reportKeyOf(text, m, d) !== `${y}-${m}-${d}`) continue;
+    hits.add(href);
+  }
+  return hits.size === 1
+    ? { url: [...hits][0], ambiguous: false }
+    : { url: null, ambiguous: hits.size > 1 };
+}
+
+/** 直リンクを第一の取得元にし、無いときだけニュース一覧の突き合わせに回す。 */
+async function findReportUrl(fetcher, related, date) {
+  const direct = reportFromRelated(related, date);
+  if (direct.url || direct.ambiguous) return direct.url;
+  const [y, m, d] = date.split('-').map(Number);
+  return (await loadReports(fetcher)).get(`${y}-${m}-${d}`) ?? null;
+}
+
+// 同じ詳報を何度も取らない（同じ日の複数の結果ページが同じ記事にリンクする）。
+const articleCache = new WeakMap();
+async function fetchArticle(fetcher, url) {
+  if (!articleCache.has(fetcher)) articleCache.set(fetcher, new Map());
+  const cache = articleCache.get(fetcher);
+  if (!cache.has(url)) cache.set(url, await fetcher.fetchText(url));
+  return cache.get(url);
+}
 
 /** @returns {Promise<string>} */
 export async function fetchRaw(fetcher, target) {
   if (target.kind === 'schedule') return fetcher.fetchText(target.url);
 
-  const { text, data } = await fetcher.fetchWithDom(target.url, readCards);
+  const { text, data: page } = await fetcher.fetchWithDom(target.url, readPage);
   const out = [text, '', DOM_MARK];
-  for (const c of data) {
+  for (const c of page.cards) {
     out.push(`#${TAB}${c.title}`);
     out.push(['L', ...c.left].join(TAB));
     out.push(['R', ...c.right].join(TAB));
@@ -156,12 +211,10 @@ export async function fetchRaw(fetcher, target) {
   const date = parseDate(text.split('\n').map((s) => s.trim()));
   out.push('', ARTICLE_MARK);
   if (date) {
-    const [y, m, d] = date.split('-').map(Number);
-    const reportUrl = (await loadReports(fetcher)).get(`${y}-${m}-${d}`);
+    const reportUrl = await findReportUrl(fetcher, page.related, date);
     if (reportUrl) {
       out.push(`URL${TAB}${reportUrl}`);
-      const article = await fetcher.fetchText(reportUrl);
-      out.push(...extractReportLines(article));
+      out.push(...extractReportLines(await fetchArticle(fetcher, reportUrl)));
     }
   }
   return out.join('\n');
@@ -170,7 +223,7 @@ export async function fetchRaw(fetcher, target) {
 const zen2han = (s) => s.normalize('NFKC');
 
 /**
- * 詳報本文から `＜第N試合＞` の直後にある対戦行（`vs` を含む行）だけを抜く。
+ * 詳報本文から `＜第N試合＞`（括弧は ＜＞〈〉《》 のどれでも）の直後にある対戦行（`vs` を含む行）だけを抜く。
  * コメントや戦評は取らない。
  * @returns {string[]} `W<TAB>N<TAB>行` の配列
  */
@@ -178,7 +231,8 @@ export function extractReportLines(article) {
   const lines = article.split('\n').map((s) => s.trim());
   const out = [];
   for (let i = 0; i < lines.length; i++) {
-    const h = /^＜(ダークマッチ|第[０-９0-9]+試合)＞/.exec(lines[i]);
+    // 括弧は記事によって ＜＞ 〈〉 《》 が混ざる。「第4試合・セミファイナル」のように後ろに語が付くこともある。
+    const h = /^[＜〈《](ダークマッチ|第[０-９0-9]+試合)[^＞〉》]*[＞〉》]/.exec(lines[i]);
     if (!h) continue;
     // 見出しの下に「試合形式 時間」の行があり、その次が対戦行。余裕をみて 4 行まで探す。
     const row = lines.slice(i + 1, i + 5).find((l) => /\bvs\b|vs/i.test(l) && /[〇○×]|vs/.test(l));
@@ -433,7 +487,8 @@ function parseTitleName(head) {
  */
 export function winnerFromReport(row, sides) {
   if (!row) return null;
-  const parts = zen2han(row).split(/\s+vs\s+|\s*vs\s*/i);
+  // 「【第73代王者】×立花誠吾」の【…】は王者の注記。〇×の直前に付くと印が語頭に来ないので落とす。
+  const parts = zen2han(row).replace(/【[^】]*】/g, ' ').split(/\s+vs\s+|\s*vs\s*/i);
   if (parts.length !== 2) return null;
 
   const sideOf = (name) => {

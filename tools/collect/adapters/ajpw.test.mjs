@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   parse, listTargets, PROMOTION, DOM_MARK, ARTICLE_MARK,
   eventName, extractReportLines, winnerFromReport, cleanName, reportKeyOf, newsPages, loadReports,
+  reportFromRelated, fetchRaw,
 } from './ajpw.mjs';
 
 const fixture = (name) => readFileSync(new URL(`../__fixtures__/ajpw/${name}`, import.meta.url), 'utf8');
@@ -250,4 +251,115 @@ test('AJPW_NEWS_PAGES: 既定は 3 ページ、指定すると /news/news/page/N
   const wide = await run({ AJPW_NEWS_PAGES: '5' });
   assert.equal(wide.length, 5);
   assert.equal(wide[4], 'https://www.all-japan.co.jp/news/news/page/5/');
+});
+
+// --- 詳報への直リンク（結果ページの「関連ニュース」） ---
+
+const NEWS = 'https://www.all-japan.co.jp/news/news';
+const link = (id, title, published) => ({ href: `${NEWS}/${id}/`, text: `${title} ${published} ニュース` });
+const REPORT_1206 = link(9001, '「世界最強タッグ決定リーグ戦2026」12月6日（日）後楽園大会詳報&試合後コメント', '2026.12.06');
+const PREVIEW_1206 = link(9000, '「世界最強タッグ決定リーグ戦2026」12月6日（日）後楽園大会当日券＆直前情報!!', '2026.12.04');
+
+test('reportFromRelated: その日の詳報の直リンクだけを採る（前日券・別の日・別の年は採らない）', () => {
+  const other = link(9002, '「…」12月7日（月）大阪大会詳報&試合後コメント', '2026.12.07');
+  const lastYear = link(9003, '「…」12月6日（土）後楽園大会詳報&試合後コメント', '2025.12.06');
+  assert.deepEqual(reportFromRelated([PREVIEW_1206, other, lastYear, REPORT_1206], '2026-12-06'),
+    { url: `${NEWS}/9001/`, ambiguous: false });
+  assert.deepEqual(reportFromRelated([PREVIEW_1206, other, lastYear], '2026-12-06'),
+    { url: null, ambiguous: false });
+});
+
+test('reportFromRelated: 同じ日の詳報が 2 本あれば決めない', () => {
+  const dup = link(9005, '「…」12月6日（日）後楽園大会詳報&試合後コメント', '2026.12.06');
+  assert.deepEqual(reportFromRelated([REPORT_1206, dup], '2026-12-06'), { url: null, ambiguous: true });
+  // 同じ記事への重複リンクは 1 本として数える
+  assert.deepEqual(reportFromRelated([REPORT_1206, REPORT_1206], '2026-12-06'),
+    { url: `${NEWS}/9001/`, ambiguous: false });
+});
+
+// fetchRaw の fake。結果ページ・詳報・ニュース一覧の取得を記録する。
+function fakeFetcher({ related, listing = [] }) {
+  const calls = [];
+  const head = RESULT.split(DOM_MARK)[0];
+  const cards = [{
+    title: '第1試合　タッグマッチ　20分1本勝負', left: ['関本大介', '真霜拳號'], right: ['羆嵐', '青木優也'],
+    minutes: '10', seconds: '00', finish: 'ラリアット→片エビ固め', hasSides: true,
+  }];
+  return {
+    calls,
+    async fetchWithDom(url) {
+      calls.push(url);
+      if (url.includes('/match/')) return { text: head, data: { cards, related } };
+      return { text: '', data: url === `${NEWS}/` ? listing : [] };
+    },
+    async fetchText(url) {
+      calls.push(url);
+      return '＜第１試合＞\nタッグマッチ　20分1本勝負\n〇関本大介　真霜拳號　vs　羆嵐　×青木優也\n';
+    },
+  };
+}
+
+test('fetchRaw: 直リンクの詳報から勝者を取る。ニュース一覧は取りに行かない', async () => {
+  const f = fakeFetcher({ related: [PREVIEW_1206, REPORT_1206] });
+  const raw = await fetchRaw(f, RESULT_TARGET);
+  assert.ok(raw.includes(`URL\t${NEWS}/9001/`));
+  assert.equal(parse(raw, RESULT_TARGET).event.matches[0].result.winnerSideIndex, 0);
+  assert.deepEqual(f.calls.filter((u) => u.includes('/news/news/page') || u === `${NEWS}/`), []);
+});
+
+test('fetchRaw: 直リンクが無いときだけニュース一覧の突き合わせに回す', async () => {
+  const f = fakeFetcher({ related: [PREVIEW_1206], listing: [REPORT_1206] });
+  const raw = await fetchRaw(f, RESULT_TARGET);
+  assert.ok(f.calls.includes(`${NEWS}/`));
+  assert.ok(raw.includes(`URL\t${NEWS}/9001/`));
+});
+
+test('fetchRaw: 直リンクも一覧の突き合わせも無ければ詳報なし（勝者は null）', async () => {
+  const f = fakeFetcher({ related: [PREVIEW_1206], listing: [] });
+  const raw = await fetchRaw(f, RESULT_TARGET);
+  assert.ok(!raw.includes('URL\t'));
+  assert.equal(parse(raw, RESULT_TARGET).event.matches[0].result, null);
+});
+
+test('fetchRaw: 直リンクが曖昧なら一覧でも決めない（取り違えるより欠けるほうがよい）', async () => {
+  const dup = link(9005, '「…」12月6日（日）後楽園大会詳報&試合後コメント', '2026.12.06');
+  const f = fakeFetcher({ related: [REPORT_1206, dup], listing: [REPORT_1206] });
+  const raw = await fetchRaw(f, RESULT_TARGET);
+  assert.ok(!raw.includes('URL\t'));
+  assert.deepEqual(f.calls.filter((u) => u.startsWith(NEWS)), []);
+});
+
+test('fetchRaw: 同じ詳報は 1 回しか取らない', async () => {
+  const f = fakeFetcher({ related: [REPORT_1206] });
+  await fetchRaw(f, RESULT_TARGET);
+  await fetchRaw(f, RESULT_TARGET);
+  assert.equal(f.calls.filter((u) => u === `${NEWS}/9001/`).length, 1);
+});
+
+test('詳報の見出しの括弧は ＜＞ 〈〉 《》 のどれでも拾い、「第4試合・セミファイナル」も番号で拾う', () => {
+  const article = [
+    '〈第１試合〉', '〇A　B　vs　C　×D',
+    '《第2試合》', '世界ジュニアヘビー級選手権試合　60分1本勝負', '【第73代王者】×E　vs　〇F【挑戦者】',
+    '〈第４試合・セミファイナル〉', 'G　vs　〇H',
+  ].join('\n');
+  assert.deepEqual(extractReportLines(article), [
+    'W\t第1試合\t〇A　B　vs　C　×D',
+    'W\t第2試合\t【第73代王者】×E　vs　〇F【挑戦者】',
+    'W\t第4試合\tG　vs　〇H',
+  ]);
+});
+
+test('winnerFromReport: 王者の注記【…】が×の直前に付いても印を読む', () => {
+  const sides = [{ names: ['立花誠吾'] }, { names: ['田村男児'] }];
+  assert.equal(winnerFromReport('【第73代王者】×立花誠吾　vs　〇田村男児【挑戦者】', sides), 1);
+  assert.equal(winnerFromReport('【第73代王者】×立花誠吾　vs　田村男児【挑戦者】', sides), 1);
+});
+
+test('reportFromRelated: 「7.22新木場大会詳報」の書き方も読む（公開日の 2026.07.22 と取り違えない）', () => {
+  const dot = link(9100, '「サマーアクションシリーズ2026」7.22新木場大会詳報&試合後コメント', '2026.07.22');
+  assert.equal(reportFromRelated([dot], '2026-07-22').url, `${NEWS}/9100/`);
+  assert.equal(reportFromRelated([dot], '2026-07-23').url, null);
+  // 詳報でない記事は、日付が合っていても採らない
+  const notReport = link(9101, '「…」7.22新木場大会当日券＆直前情報!!', '2026.07.21');
+  assert.equal(reportFromRelated([notReport], '2026-07-22').url, null);
 });
