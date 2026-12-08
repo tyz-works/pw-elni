@@ -3,6 +3,7 @@
 // 開場/開始時刻だけは結果ページに無く、スケジュールページ側にある。
 
 import { decisionFrom } from '../core/decision.mjs';
+import { sinceFromEnv, monthsFrom } from '../core/since.mjs';
 
 export const PROMOTION = 'ddt';
 
@@ -83,8 +84,19 @@ const NARRATIVE_MIN_LENGTH = 30;
 export async function listTargets(fetcher) {
   const idsFrom = (links, re) => [...new Set(links.flatMap((href) => re.exec(href)?.[1] ?? []))];
 
-  const results = idsFrom(await fetcher.fetchLinks(`${BASE}/results`), RESULT_ID_RE)
-    .map((id) => ({ id, url: `${BASE}/results/${id}`, kind: 'result' }));
+  // 既定は /results（直近）。COLLECT_SINCE があるときは、公開月ごとの
+  // /results?period=YYYYMM でその月まで遡る（月の一覧は「もっと見る」なしで全件出る）。
+  const since = sinceFromEnv();
+  const resultUrls = [`${BASE}/results`];
+  if (since) {
+    resultUrls.push(...monthsFrom(since, new Date().toISOString().slice(0, 10))
+      .map((ym) => `${BASE}/results?period=${ym}`));
+  }
+  const resultIds = new Set();
+  for (const url of resultUrls) {
+    for (const id of idsFrom(await fetcher.fetchLinks(url), RESULT_ID_RE)) resultIds.add(id);
+  }
+  const results = [...resultIds].map((id) => ({ id, url: `${BASE}/results/${id}`, kind: 'result' }));
   const schedules = idsFrom(await fetcher.fetchLinks(`${BASE}/`), SCHEDULE_ID_RE)
     .map((id) => ({ id, url: `${BASE}/schedules/${id}`, kind: 'schedule' }));
 

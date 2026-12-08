@@ -1,0 +1,247 @@
+{
+  "eventId": "noah-20261120-0",
+  "promotionSlug": "noah",
+  "name": "マルハン presents NOAH Jr. GRAND PRIX 2 〜LETHAL ODYSSEY TOUR 2026〜",
+  "series": null,
+  "date": "2026-11-20",
+  "doorsOpen": "18:00",
+  "bellTime": "19:00",
+  "venueSlug": "sendai-pit",
+  "attendance": 292,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "alejandro",
+            "daiki-odashima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "black-mensore",
+            "hiroya-namiki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 518
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "naomichi-marufuji",
+            "kenoh",
+            "shuji-kondo"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "tetsuya-endo",
+            "atsushi-kotoge",
+            "yuto-koyanagi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 456
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "manabu-soya",
+            "yuki-iino",
+            "kazuyuki-fujita"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ozawa",
+            "takashi-sugiura",
+            "alpha-wolf"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 578
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yoshiki-inamura",
+            {
+              "name": "キッド・ライコス1号"
+            },
+            {
+              "name": "キッド・ライコス2号"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "masa-kitamiya",
+            "kai-fujimura",
+            "jun-masaoka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 523
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tetsuya-naito",
+            "ryusei"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kaito-kiyomiya",
+            "hiroto-tsuruya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 555
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yo-hey"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "tadasuke"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 746
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "シドニー・アキーム"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "dragon-bane"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 872
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.noah.co.jp/schedule/905/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/905/",
+      "title": "マルハン presents NOAH Jr. GRAND PRIX 2 〜LETHAL ODYSSEY TOUR 2026〜 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

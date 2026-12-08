@@ -7,7 +7,7 @@
   "doorsOpen": "12:15",
   "bellTime": "13:00",
   "venueSlug": "akita-tersa",
-  "attendance": null,
+  "attendance": 664,
   "confirmed": true,
   "officialUrl": "https://wwr-stardom.com/schedule/20261121_akita/",
   "sources": [
@@ -20,34 +20,42 @@
       "url": "https://wwr-stardom.com/news/261026news/",
       "title": "第16回ゴッデス・オブ・スターダム 公式戦の組み合わせ | スターダム",
       "retrievedAt": "2026-10-27"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20261121_akita/",
+      "title": "null | stardom",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
     {
       "order": 1,
       "segment": "card",
-      "matchType": "tag",
+      "matchType": "singles",
       "sides": [
         {
           "wrestlerIds": [
-            "sakura-aya",
-            "sayaka-kurara"
+            "rina-yamashita"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "kian-furusawa",
-            "kiyoka-kotatsu"
+            "matoi-hamabe"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 554
+      },
       "confirmed": true,
-      "notes": "レッドゴッデス公式戦。試合順未発表。公式発表の掲載順。出場選手は変更になる可能性あり。"
+      "notes": null
     },
     {
       "order": 2,
@@ -70,65 +78,18 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 337
+      },
       "confirmed": true,
-      "notes": "レッドゴッデス公式戦"
+      "notes": null
     },
     {
       "order": 3,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "hazuki",
-            "koguma"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "ranna-yagami",
-            "akira-kurogane"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
-    },
-    {
-      "order": 4,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "hanan",
-            "waka-tsukiyama"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "saori-anou",
-            "fuwa-chan"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "レッドゴッデス公式戦"
-    },
-    {
-      "order": 5,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -148,13 +109,150 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 506
+      },
       "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "utami-hayashishita"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "suzu-suzuki"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kian-furusawa"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 344
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hanan",
+            "waka-tsukiyama"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "saori-anou",
+            "fuwa-chan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 535
+      },
+      "confirmed": true,
+      "notes": null
     },
     {
       "order": 6,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "saya-iida",
+            "maika",
+            "hanako",
+            "yuria-hime"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "natsuko-tora",
+            "momo-watanabe",
+            "saya-kamitani",
+            "ruaka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 487
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hazuki",
+            "koguma"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ranna-yagami",
+            "akira-kurogane"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 657
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 8,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -174,10 +272,46 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 614
+      },
       "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
+      "notes": null
+    },
+    {
+      "order": 9,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "sakura-aya",
+            "sayaka-kurara"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "starlight-kid",
+            "maki-itoh"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 738
+      },
+      "confirmed": true,
+      "notes": null
     }
   ]
 }

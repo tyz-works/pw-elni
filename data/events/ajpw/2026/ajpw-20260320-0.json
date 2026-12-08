@@ -1,0 +1,242 @@
+{
+  "eventId": "ajpw-20260320-0",
+  "promotionSlug": "ajpw",
+  "name": "「ドリームパワーシリーズ2026」",
+  "series": null,
+  "date": "2026-03-20",
+  "doorsOpen": "14:00",
+  "bellTime": "15:00",
+  "venueSlug": "hachioji-esforta-arena",
+  "attendance": 1750,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ryuki-honda",
+            "yuma-anzai"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "青栁優馬"
+            },
+            "hokuto-omori"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "naruki-doi",
+            "senor-saito"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "関札皓太"
+            },
+            {
+              "name": "さくだとしゆき"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "talos"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "jun-saito"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "seigo-tachibana",
+            "shota-kofuji",
+            "hikaru-sato",
+            "seiki-yoshioka"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "musashi",
+            "dan-tamura",
+            {
+              "name": "進祐哉"
+            },
+            "fuminori-abe"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "suwama",
+            "hideki-suzuki",
+            "daisuke-sekimoto",
+            "kengo-mashimo"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "go-shiozaki",
+            "shotaro-ashino",
+            "xyon",
+            "oddyssey"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ren-ayabe"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "rei-saito"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "atsuki-aoyagi",
+            "rising-hayato"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ryo-inoue",
+            {
+              "name": "望月ジュニア"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 8,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kento-miyahara"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kumaarashi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "三冠ヘビー級王座",
+      "timeLimitMinutes": 60,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/9736/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/9736/",
+      "title": "「ドリームパワーシリーズ2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

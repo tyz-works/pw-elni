@@ -195,6 +195,23 @@ DDT の場合はさらに:
 参戦選手をどう扱うか（`data/README.md` の「公式の選手一覧に載っていない参戦選手」の規約で足すか）は
 一括収集の前に決めること（足さなくても、名前のまま試合に載る）。
 
+## 過去へ遡る一括収集
+
+日次の既定は直近だけ。**環境変数を付けたときだけ**遡る（何も付けなければ挙動は変わらない）。
+
+| 団体 | 指定 | 取り方 |
+|---|---|---|
+| 全て | `COLLECT_SINCE=YYYY-MM-DD` | `run.mjs` がその日より前の興行を取り込まない |
+| `ddt` | `COLLECT_SINCE` | `/results?period=YYYYMM`（公開月）を since の月から今月まで。月の一覧は「もっと見る」なしで全件出る |
+| `stardom` | `COLLECT_SINCE` | `/results/` は 2 件ほどしか返さないので、`/schedule/?ym=` を since の月から先 2 か月まで。過去の月の興行は result として取る |
+| `njpw` | `NJPW_RESULT_PAGES=N` | `/result?page=N`。2026-12 時点で 11 で 2025-12 まで届く |
+| `ajpw` | `AJPW_RESULT_PAGES=N` | `/match/page/N/`（1 ページ 16 件）。2026-12 時点で 6 で 2025-11 まで届く。勝者は詳報記事（`/news/news/`）からしか取れないので、遡るときは `AJPW_NEWS_PAGES=N`（既定 3）も増やす |
+| `noah` | 不要 | `/result/` が今年の全興行を 1 ページに並べる（年を跨ぐ分は別ページで未対応） |
+
+```bash
+COLLECT_SINCE=2026-01-01 NJPW_RESULT_PAGES=11 AJPW_RESULT_PAGES=6 LLM_MAX_CALLS=100 npm run collect
+```
+
 ## 日次の運用
 
 **すべて手元で回す。GitHub Actions は使わない。**

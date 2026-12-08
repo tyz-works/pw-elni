@@ -1,0 +1,21 @@
+{
+  "eventId": "ddt-20270116-0",
+  "promotionSlug": "ddt",
+  "name": "サタディ・チャイナタウン 2027",
+  "series": null,
+  "date": "2027-01-16",
+  "doorsOpen": "11:00",
+  "bellTime": "12:00",
+  "venueSlug": "yokohama-radiant-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.ddtpro.jp/schedules/6acdc9485be87b0002e171c8",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/schedules/6acdc9485be87b0002e171c8",
+      "title": "サタディ・チャイナタウン 2027 | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

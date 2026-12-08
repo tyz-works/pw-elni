@@ -2,6 +2,7 @@
 // 見出しが「第N試合」形式とは限らず、試合の終わりに必ず
 // 「試合レポートを見る」が入る。ブロックの切り方はこちらを使う。
 import { decisionFrom } from '../core/decision.mjs';
+import { sinceFromEnv, monthsFrom } from '../core/since.mjs';
 
 export const PROMOTION = 'stardom';
 
@@ -50,13 +51,19 @@ function scheduleMonths(n, today) {
 // 日付で始まらない slug は判断できないので残す（黙って落とさない）。
 const SLUG_DATE_RE = /^(\d{4})(\d{2})(\d{2})_/;
 
+// slug の日付が since より前か（月で引くので since の月の初めの興行が混じる）
+function isBefore(id, since) {
+  const m = SLUG_DATE_RE.exec(id);
+  return m ? `${m[1]}-${m[2]}-${m[3]}` < since : false;
+}
+
 function isPast(id, today) {
   const m = SLUG_DATE_RE.exec(id);
   return m ? `${m[1]}-${m[2]}-${m[3]}` < today : false;
 }
 
 /** @returns {Promise<Target[]>} */
-export async function listTargets(fetcher, today = new Date().toISOString().slice(0, 10)) {
+export async function listTargets(fetcher, today = new Date().toISOString().slice(0, 10), since = sinceFromEnv()) {
   const idsFrom = (links) => [...new Set(links.flatMap((href) => EVENT_ID_RE.exec(href)?.[1] ?? []))];
 
   const resultIds = idsFrom(await fetcher.fetchLinks(`${BASE}/results/`));
@@ -65,17 +72,28 @@ export async function listTargets(fetcher, today = new Date().toISOString().slic
   // 開催前と開催後で URL が同じなので、結果一覧に出ているものは result、
   // 出ていないものが今後の興行になる。
   // /schedule/ は既定だと当月しか返さないが、?ym=YYYYMM で月を送れる。
+  //
+  // 結果一覧（/results/）は直近の 2 件ほどしか返さない（ページ送りも無い）。
+  // 一括収集（COLLECT_SINCE）では、/schedule/?ym= が過去の月も返すことを使い、
+  // since の月から今後 3 か月までを引く。since 以降の過去の興行は、結果一覧に
+  // 無くても結果ページとして取る（開催前と開催後で URL が同じ）。
   const seen = new Set(resultIds);
-  const schedules = [];
-  for (const ym of scheduleMonths(SCHEDULE_MONTHS, today)) {
+  const extra = [];
+  const months = since
+    ? monthsFrom(since, today, SCHEDULE_MONTHS - 1)
+    : scheduleMonths(SCHEDULE_MONTHS, today);
+  for (const ym of months) {
     for (const id of idsFrom(await fetcher.fetchLinks(`${BASE}/schedule/?ym=${ym}`))) {
-      if (seen.has(id) || isPast(id, today)) continue;
+      if (seen.has(id)) continue;
+      const past = isPast(id, today);
+      if (past && !since) continue;
+      if (since && SLUG_DATE_RE.test(id) && isBefore(id, since)) continue;
       seen.add(id);
-      schedules.push({ id, url: `${BASE}/event/${id}/`, kind: 'schedule' });
+      extra.push({ id, url: `${BASE}/event/${id}/`, kind: past ? 'result' : 'schedule' });
     }
   }
 
-  return [...results, ...schedules];
+  return [...results, ...extra];
 }
 
 /** @returns {Promise<string>} */

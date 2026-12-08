@@ -1,0 +1,21 @@
+{
+  "eventId": "ddt-20270124-0",
+  "promotionSlug": "ddt",
+  "name": "DAY DREAM BELIEVER 2027",
+  "series": null,
+  "date": "2027-01-24",
+  "doorsOpen": "10:30",
+  "bellTime": "11:30",
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.ddtpro.jp/schedules/6acdcaad4ff6870002dfa192",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/schedules/6acdcaad4ff6870002dfa192",
+      "title": "DAY DREAM BELIEVER 2027 | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

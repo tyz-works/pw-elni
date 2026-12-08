@@ -9,7 +9,7 @@
   "venueSlug": "tokyo-korakuen-hall",
   "attendance": null,
   "confirmed": true,
-  "officialUrl": null,
+  "officialUrl": "https://www.ddtpro.jp/schedules/6acdc44f5be87b0002e171c6",
   "sources": [
     {
       "url": "https://x.com/ddtpro/status/2112000278862123476",
@@ -20,6 +20,11 @@
       "url": "https://www.ddtpro.jp/",
       "title": "DDTプロレスリング公式サイト",
       "retrievedAt": "2026-10-22"
+    },
+    {
+      "url": "https://www.ddtpro.jp/schedules/6acdc44f5be87b0002e171c6",
+      "title": "新春☆ドラマチックパレード2027 | ddt",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": []

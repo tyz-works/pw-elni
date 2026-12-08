@@ -16,6 +16,7 @@ import { resolveEvent } from './core/resolve-event.mjs';
 import { merge } from './core/merge.mjs';
 import { renderReport } from './core/report.mjs';
 import { buildVenueIndex } from './core/venues.mjs';
+import { sinceFromEnv } from './core/since.mjs';
 import { conflictKey, filterAcknowledged } from './core/acknowledged.mjs';
 import { matchKey, matchLabel } from './core/match-label.mjs';
 import { createExtractor, PROMPT_VERSION } from './core/llm.mjs';
@@ -126,6 +127,7 @@ async function runPromotion(promotion, opts, result) {
   // 同じ日に 2 興行あると eventId の連番を決められない。黙って 1 件目に
   // マージすると別興行の試合が混ざるので、2 件目以降は失敗として上げる。
   const seenEventIds = new Set();
+  const since = sinceFromEnv();
 
   // 結果を先に処理する。開催当日に結果が先に載ると、同じ興行のスケジュールと
   // 結果が同じ eventId になる。結果のほうが情報として上なので、先に取り込んで
@@ -159,6 +161,10 @@ async function runPromotion(promotion, opts, result) {
 
       // 興行ではないもの（イベント・誕生日）。取りこぼしではないので報告しない。
       if (!rawEvent) continue;
+
+      // 一括収集（COLLECT_SINCE）の範囲外。一覧のページ境界で since より前の
+      // 興行が混じるので、ここで落とす（取り込まない・報告もしない）。
+      if (since && rawEvent.date < since) continue;
 
       // スケジュールから取るのは開催前の分だけ。過去の興行は結果ページ側で
       // 取れているし、そちらのほうが情報が多い。

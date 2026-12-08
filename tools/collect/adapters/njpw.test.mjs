@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { parse, PROMOTION } from './njpw.mjs';
+import { parse, listTargets, PROMOTION } from './njpw.mjs';
 
 const RAW = readFileSync(new URL('../__fixtures__/njpw/result-sample.txt', import.meta.url), 'utf8');
 const TARGET = { id: '642541', url: 'https://example.test/tournament/result/642541', kind: 'result' };
@@ -205,4 +205,39 @@ test('構造の節が無ければ試合を書かない', () => {
 test('観衆は開催前には無いので null', () => {
   const { event } = parse(SCHED, SCHED_TARGET);
   assert.equal(event.attendance, null);
+});
+
+// 環境変数を一時的に差し替えて fn を実行する（他のテストに漏らさない）。
+async function withEnv(vars, fn) {
+  const saved = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
+  Object.assign(process.env, vars);
+  try { return await fn(); } finally {
+    for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+}
+
+function njpwFetcher(seen) {
+  const links = {
+    'https://www.njpw.co.jp/result': ['https://www.njpw.co.jp/tournament/result/100'],
+    'https://www.njpw.co.jp/result?page=2': ['https://www.njpw.co.jp/tournament/result/99', 'https://www.njpw.co.jp/tournament/result/100'],
+    'https://www.njpw.co.jp/result?page=3': ['https://www.njpw.co.jp/tournament/result/98'],
+    'https://www.njpw.co.jp/schedule': ['https://www.njpw.co.jp/tournament/card/200'],
+  };
+  return { fetchLinks: async (url) => { seen.push(url); return links[url] ?? []; } };
+}
+
+test('listTargets: 既定は結果一覧の 1 ページ目だけ', async () => {
+  const seen = [];
+  const targets = await withEnv({ NJPW_RESULT_PAGES: '' }, () => listTargets(njpwFetcher(seen)));
+  assert.deepEqual(seen, ['https://www.njpw.co.jp/result', 'https://www.njpw.co.jp/schedule']);
+  assert.deepEqual(targets.map((t) => t.id), ['100', 'card-200']);
+});
+
+test('listTargets: NJPW_RESULT_PAGES で ?page=N へ遡る（重複は 1 件）', async () => {
+  const seen = [];
+  const targets = await withEnv({ NJPW_RESULT_PAGES: '3' }, () => listTargets(njpwFetcher(seen)));
+  assert.deepEqual(seen.slice(0, 3), [
+    'https://www.njpw.co.jp/result', 'https://www.njpw.co.jp/result?page=2', 'https://www.njpw.co.jp/result?page=3',
+  ]);
+  assert.deepEqual(targets.map((t) => t.id), ['100', '99', '98', 'card-200']);
 });

@@ -1,0 +1,21 @@
+{
+  "eventId": "ajpw-20270327-0",
+  "promotionSlug": "ajpw",
+  "name": "ドリームパワーシリーズ2027",
+  "series": null,
+  "date": "2027-03-27",
+  "doorsOpen": null,
+  "bellTime": "14:00",
+  "venueSlug": "tokyo-ota-city-general-gymnasium",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.all-japan.co.jp/events/15487/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/events/15487/",
+      "title": "ドリームパワーシリーズ2027 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

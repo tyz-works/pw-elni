@@ -7,7 +7,7 @@
   "doorsOpen": "14:30",
   "bellTime": "16:00",
   "venueSlug": "hiroshima-sunplaza-hall",
-  "attendance": null,
+  "attendance": 3683,
   "confirmed": true,
   "officialUrl": "https://www.njpw.co.jp/tournament/card/662785",
   "sources": [
@@ -20,11 +20,181 @@
       "url": "https://www.njpw.co.jp/tournament/card/662785",
       "title": "POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ | 新日本プロレス",
       "retrievedAt": "2026-10-24"
+    },
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/662785",
+      "title": "POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ | njpw",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
     {
       "order": 1,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kuukai",
+            "master-wato",
+            "wolf-aron"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "zane-jay",
+            "jacob-austin-young",
+            "francesco-akira"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 357
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "masatora-yasuda",
+            "kushida",
+            "mistico"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daiki-nagai",
+            "gedo",
+            "titan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 408
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hartley-jackson",
+            "ryohei-oiwa"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "lee-johnson",
+            "blake-christian"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "big-rock",
+        "durationSeconds": 445
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kazuma-sumi",
+            "ryusuke-taguchi",
+            "toru-yano",
+            "yuya-uemura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yoshinobu-kanemaru",
+            "douki",
+            "shun-skywalker",
+            "ren-narita"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 485
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shota-umino",
+            "hyo",
+            "yoh"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yujiro-takahashi",
+            "dick-togo",
+            "sho"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 413
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -45,12 +215,48 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 843
+      },
       "confirmed": true,
-      "notes": "試合順は後日発表（公式カードの掲載順）。SUPER Jr. TAG LEAGUE 2026優勝決定戦（Aブロック1位対Bブロック1位）は選手が未確定のため未収録で、その位置は第4試合の欠番のまま。"
+      "notes": null
     },
     {
-      "order": 2,
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "oskar",
+            "yuto-ice"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "callum-newman",
+            "will-ospreay"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 60,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "disqualification",
+        "finishMoveSlug": null,
+        "durationSeconds": 1098
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 8,
       "segment": "card",
       "matchType": "multi-man",
       "sides": [
@@ -75,38 +281,48 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 2,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 770
+      },
       "confirmed": true,
-      "notes": "スペシャル3WAY。3人が同時に戦い、誰か1人が勝った時点で終わる。"
+      "notes": null
     },
     {
-      "order": 3,
+      "order": 9,
       "segment": "card",
       "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
-            "oskar",
-            "yuto-ice"
+            "robbie-x",
+            "taiji-ishimori"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "callum-newman",
-            "will-ospreay"
+            "kosei-fujita",
+            "robbie-eagles"
           ],
           "teamName": null
         }
       ],
-      "titleName": "IWGPタッグ選手権試合",
-      "timeLimitMinutes": 60,
-      "result": null,
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "kubi-gatame",
+        "durationSeconds": 668
+      },
       "confirmed": true,
-      "notes": "第113代王者組OSKAR＆Yuto-Iceの初防衛戦。挑戦者組はカラム・ニューマン＆ウィル・オスプレイ。"
+      "notes": null
     },
     {
-      "order": 5,
+      "order": 10,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -123,11 +339,16 @@
           "teamName": null
         }
       ],
-      "titleName": "IWGP GLOBALヘビー級選手権試合",
+      "titleName": null,
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1801
+      },
       "confirmed": true,
-      "notes": "第9代王者ゲイブ・キッドの3度目の防衛戦。挑戦者はタイチ。"
+      "notes": null
     }
   ]
 }

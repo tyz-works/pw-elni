@@ -1,0 +1,61 @@
+{
+  "eventId": "ajpw-20260214-0",
+  "promotionSlug": "ajpw",
+  "name": "井上凌参戦｜株式会社溝田設計事務所PRESENTS「久留米元気祭2026」",
+  "series": null,
+  "date": "2026-02-14",
+  "doorsOpen": "13:00",
+  "bellTime": "14:00",
+  "venueSlug": null,
+  "venueName": "久留米総合スポーツセンター メインアリーナ",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ryo-inoue",
+            {
+              "name": "阿蘇山"
+            },
+            {
+              "name": "梅紅葉"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "玄海"
+            },
+            {
+              "name": "ロブ・ドレイク"
+            },
+            {
+              "name": "ヤン・スコリック"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/10127/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/10127/",
+      "title": "井上凌参戦｜株式会社溝田設計事務所PRESENTS「久留米元気祭2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   parse, listTargets, PROMOTION, DOM_MARK, ARTICLE_MARK,
-  eventName, extractReportLines, winnerFromReport, cleanName, reportKeyOf,
+  eventName, extractReportLines, winnerFromReport, cleanName, reportKeyOf, newsPages, loadReports,
 } from './ajpw.mjs';
 
 const fixture = (name) => readFileSync(new URL(`../__fixtures__/ajpw/${name}`, import.meta.url), 'utf8');
@@ -208,4 +208,46 @@ test('listTargets: /match/ と /events/ 直下だけ。/news/events/ は興行�
     { id: 'm13703', url: 'https://www.all-japan.co.jp/match/13703/', kind: 'result' },
     { id: 'e14517', url: 'https://www.all-japan.co.jp/events/14517/', kind: 'schedule' },
   ]);
+});
+
+// 環境変数を一時的に差し替えて fn を実行する（他のテストに漏らさない）。
+async function withEnv(vars, fn) {
+  const saved = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
+  Object.assign(process.env, vars);
+  try { return await fn(); } finally {
+    for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+}
+
+test('listTargets: AJPW_RESULT_PAGES で /match/page/N/ へ遡る。既定は 1 ページ', async () => {
+  const links = {
+    'https://www.all-japan.co.jp/match/': ['https://www.all-japan.co.jp/match/3/'],
+    'https://www.all-japan.co.jp/match/page/2/': ['https://www.all-japan.co.jp/match/2/', 'https://www.all-japan.co.jp/match/3/'],
+  };
+  const seen = [];
+  const fetcher = { fetchLinks: async (url) => { seen.push(url); return links[url] ?? []; } };
+  const ids = async (env) => (await withEnv(env, () => listTargets(fetcher))).map((t) => t.id);
+  assert.deepEqual(await ids({ AJPW_RESULT_PAGES: '' }), ['m3']);
+  assert.deepEqual(await ids({ AJPW_RESULT_PAGES: '2' }), ['m3', 'm2']);
+  assert.ok(seen.includes('https://www.all-japan.co.jp/match/page/2/'));
+});
+
+test('AJPW_NEWS_PAGES: 既定は 3 ページ、指定すると /news/news/page/N/ まで遡る', async () => {
+  assert.equal(newsPages({}), 3);
+  assert.equal(newsPages({ AJPW_NEWS_PAGES: 'x' }), 3);
+  assert.equal(newsPages({ AJPW_NEWS_PAGES: '7' }), 7);
+  const run = async (env) => {
+    const seen = [];
+    const fetcher = { fetchWithDom: async (url) => { seen.push(url); return { data: [] }; } };
+    await withEnv(env, () => loadReports(fetcher));
+    return seen;
+  };
+  assert.deepEqual(await run({ AJPW_NEWS_PAGES: '' }), [
+    'https://www.all-japan.co.jp/news/news/',
+    'https://www.all-japan.co.jp/news/news/page/2/',
+    'https://www.all-japan.co.jp/news/news/page/3/',
+  ]);
+  const wide = await run({ AJPW_NEWS_PAGES: '5' });
+  assert.equal(wide.length, 5);
+  assert.equal(wide[4], 'https://www.all-japan.co.jp/news/news/page/5/');
 });

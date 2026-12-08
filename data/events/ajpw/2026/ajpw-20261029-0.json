@@ -7,7 +7,7 @@
   "doorsOpen": "17:45",
   "bellTime": "18:30",
   "venueSlug": "hokkaido-obihiro-gymnasium",
-  "attendance": null,
+  "attendance": 519,
   "confirmed": true,
   "matches": [
     {
@@ -32,7 +32,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 332
+      },
       "confirmed": true,
       "notes": null
     },
@@ -58,7 +63,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 497
+      },
       "confirmed": true,
       "notes": null
     },
@@ -84,7 +94,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 700
+      },
       "confirmed": true,
       "notes": null
     },
@@ -110,7 +125,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 825
+      },
       "confirmed": true,
       "notes": null
     },
@@ -136,9 +156,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 905
+      },
       "confirmed": true,
-      "notes": "世界ジュニアヘビー級選手権の前哨戦。"
+      "notes": null
     },
     {
       "order": 6,
@@ -183,6 +208,11 @@
       "url": "https://www.all-japan.co.jp/news/news/14522/",
       "title": "北海道ダイナマイトシリーズ2026 特別参戦選手 | 全日本プロレス",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/12792/",
+      "title": "「オカモトグループ presents 北海道ダイナマイトシリーズ2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

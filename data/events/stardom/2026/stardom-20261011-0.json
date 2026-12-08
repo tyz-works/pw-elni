@@ -143,7 +143,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 562
+      },
       "confirmed": true,
       "notes": "9分22秒。安納サオリ、伊藤麻希、刀羅ナツコの抑え込み。勝者が複数のため単一の勝者は記録しない。"
     },
