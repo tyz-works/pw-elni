@@ -7,7 +7,7 @@
   "doorsOpen": "17:30",
   "bellTime": "18:30",
   "venueSlug": "tokyo-korakuen-hall",
-  "attendance": null,
+  "attendance": 1262,
   "confirmed": true,
   "officialUrl": "https://www.njpw.co.jp/tournament/card/654881",
   "sources": [
@@ -40,93 +40,47 @@
       "url": "https://x.com/ddtpro/status/2112751251624759520",
       "title": "DDT公式X TANAHASHI JAM 2 参戦",
       "retrievedAt": "2026-10-22"
+    },
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/654881",
+      "title": "TANAHASHI JAM 2 by CSテレ朝チャンネル | njpw",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
     {
       "order": 1,
       "segment": "card",
-      "matchType": "six-man-tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "zack-sabre-jr",
-            "kosei-fujita",
-            "takeshi-masada"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "ryohei-oiwa",
-            "hartley-jackson",
-            "kaito-kiyomiya"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": "試合順未発表・掲載順。棚橋弘至プロデュースのスペシャル6人タッグ。モンスターランボーは出場者未定のため未収録。"
-    },
-    {
-      "order": 2,
-      "segment": "card",
       "matchType": "singles",
       "sides": [
         {
           "wrestlerIds": [
-            "shun-skywalker"
+            "boltin-oleg"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "toru-yano"
+            {
+              "name": "小畑 詩音"
+            }
           ],
           "teamName": null
-        }
-      ],
-      "titleName": "NJPW WORLD認定TV選手権試合",
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": "王者シュン・スカイウォーカーの初防衛戦。挑戦者は矢野通。"
-    },
-    {
-      "order": 3,
-      "segment": "card",
-      "matchType": "eight-man-tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "tatsumi-fujinami",
-            "yuya-uemura",
-            "wolf-aron",
-            "kaisei-takechi"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "ren-narita",
-            "sanada",
-            "yujiro-takahashi",
-            "yoshinobu-kanemaru"
-          ],
-          "teamName": "HOUSE OF TORTURE"
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 474
+      },
       "confirmed": true,
-      "notes": "棚橋弘至プロデュースのスペシャル8人タッグ。"
+      "notes": null
     },
     {
-      "order": 4,
+      "order": 2,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -144,10 +98,112 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 646
+      },
       "confirmed": true,
-      "notes": "棚橋弘至プロデュースの新日本プロレスデビュー戦。"
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kaisei-takechi",
+            "wolf-aron",
+            "yuya-uemura",
+            "tatsumi-fujinami"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yoshinobu-kanemaru",
+            "yujiro-takahashi",
+            "sanada",
+            "ren-narita"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 564
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "toru-yano"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shun-skywalker"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 548
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "takeshi-masada",
+            "kosei-fujita",
+            "zack-sabre-jr"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kaito-kiyomiya",
+            "hartley-jackson",
+            "ryohei-oiwa"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1312
+      },
+      "confirmed": true,
+      "notes": null
     }
   ]
 }
