@@ -4,7 +4,7 @@
 const cell = (v) => String(v ?? '').replaceAll('|', '\\|').replaceAll('\n', ' ');
 
 export function renderReport(result) {
-  const { changed, conflicts, unresolved, unparsed = [], failures, llmFilled, droppedOrders, duplicateNames = [], silencedConflicts = 0 } = result;
+  const { changed, conflicts, unresolved, unparsed = [], failures, llmFilled, droppedOrders, duplicateNames = [], silencedConflicts = 0, skippedPages = [] } = result;
   const out = ['# 収集結果', ''];
 
   if (failures.length) {
@@ -41,6 +41,14 @@ export function renderReport(result) {
       out.push(`- ${cell(u.promotion)} / ${cell(u.eventId)} — ${cell(head)}`);
     }
     out.push('');
+  }
+
+  if (skippedPages.length) {
+    const byPromotion = new Map();
+    for (const p of skippedPages) byPromotion.set(p.promotion, (byPromotion.get(p.promotion) ?? 0) + 1);
+    out.push('## 試合の無いページ（入れていない）', '',
+      '記者会見・ファンミーティング・撮影会など、試合が載っていない結果ページ。取りこぼしではない。', '',
+      [...byPromotion].map(([k, n]) => `${cell(k)} ${n} 件`).join(' / '), '');
   }
 
   if (duplicateNames.length) {

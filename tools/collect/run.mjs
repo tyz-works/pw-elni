@@ -173,7 +173,14 @@ async function parsePromotion(promotion, opts, result, excluded) {
     }
     try {
       const raw = readSnapshot(promotion, id);
-      const { event: rawEvent, unparsed, unknownCategory } = adapter.parse(raw, { id, url, kind });
+      const { event: rawEvent, unparsed, unknownCategory, skipped } = adapter.parse(raw, { id, url, kind });
+
+      // 試合の無いページ（記者会見・ファンミーティングなど）。入れない。
+      // 取りこぼしではないので失敗にはせず、数だけ報告する。
+      if (!rawEvent && skipped === 'no-matches') {
+        result.skippedPages.push({ promotion, id });
+        continue;
+      }
 
       // 公式がカテゴリの語彙を変えると、興行かどうかを判別できないまま
       // 黙って 1 件も取れなくなる。失敗として上げる。
@@ -411,6 +418,7 @@ function summaryLine(result) {
     `unresolved ${result.unresolved.length}`,
     `取りこぼし ${result.unparsed.length}`,
     `失敗 ${result.failures.length}`,
+    ...(result.skippedPages?.length ? [`試合の無いページ ${result.skippedPages.length}（入れない）`] : []),
   ].join(' / ');
 }
 
@@ -462,7 +470,7 @@ async function main() {
   const excluded = new Map();
   let result;
   for (let round = 0; ; round++) {
-    result = { changed: [], conflicts: [], unresolved: [], unparsed: [], failures: [...fetchFailures], llmFilled: [], droppedOrders: [], duplicateNames: [] };
+    result = { changed: [], conflicts: [], unresolved: [], unparsed: [], failures: [...fetchFailures], llmFilled: [], droppedOrders: [], duplicateNames: [], skippedPages: [] };
 
     // staging は毎回 data/ のコピーから作り直す
     rmSync(STAGING, { recursive: true, force: true });

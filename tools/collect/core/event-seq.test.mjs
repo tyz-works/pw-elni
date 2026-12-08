@@ -120,8 +120,15 @@ test('昼夜（noah・時刻と大会名が違う）は別興行。早い方が 
 });
 
 test('決める材料が無い（同会場・大会名も時刻も取れない）2 ページは、両方とも書かずに理由を返す（stardom）', () => {
-  const E = { file: 'stardom-event.txt', id: '20260124_takadanobaba_event', url: 'https://wwr-stardom.com/event/20260124_takadanobaba_event/' };
-  const M = { file: 'stardom-match.txt', id: '20260124_takadanobaba_match', url: 'https://wwr-stardom.com/event/20260124_takadanobaba_match/' };
+  // 大会名が取れない（『日程』ラベルのページ）2 ページの再現。今は大会名を取れるので、
+  // 名前を落とした形を直接渡す。サイン会のページは試合が無く、結果ページとしては
+  // parse が興行にしない（入れない）ことも合わせて確かめる。
+  const eventUrl = 'https://wwr-stardom.com/event/20260124_takadanobaba_event/';
+  assert.equal(stardom.parse(fx('stardom-event.txt'), { id: 'x', url: eventUrl, kind: 'result' }).event, null);
+  const noName = (file, url, kind) => ({ ...stardom.parse(fx(file), { id: 'x', url, kind }).event, name: null });
+  const matchUrl = 'https://wwr-stardom.com/event/20260124_takadanobaba_match/';
+  const E = { file: 'stardom-event.txt', id: '20260124_takadanobaba_event', url: eventUrl, event: noName('stardom-event.txt', eventUrl, 'schedule') };
+  const M = { file: 'stardom-match.txt', id: '20260124_takadanobaba_match', url: matchUrl, event: noName('stardom-match.txt', matchUrl, 'result') };
   // 片側だけが seq を取り、もう片側だけが報告される、にならない（どちらの順でも両方 ambiguous）
   const r = bothOrders(stardom, [E, M]);
   assert.equal(r[E.id].action, 'ambiguous');
@@ -205,4 +212,31 @@ test('既存の松山（-0）と別会場の cmll: どちらを先に処理し�
   const r = bothOrders(stardom, [MATSUYAMA, CMLL], [existingMatsuyama]);
   assert.deepEqual(r[MATSUYAMA.id], { action: 'assign', eventId: 'stardom-20261114-0' });
   assert.deepEqual(r[CMLL.id], { action: 'assign', eventId: 'stardom-20261114-1' });
+});
+
+// 同日に本興行と他団体参戦（試合の無いページ）があるとき、本興行が -0 を失わない。
+// 他団体参戦のほうが開始時刻が早くても、本興行が先に番号を取る（どちらの処理順でも）。
+test('同日の本興行と他団体参戦: 他団体参戦が早い時刻でも本興行が -0（処理順に依存しない）', () => {
+  const mk = (id, name, bellTime, externalEvent) => ({
+    key: id, event: { promotionSlug: 'stardom', date: '2026-03-06', name, bellTime, venueName: id === 'main' ? '後楽園ホール' : '新宿FACE',
+      ...(externalEvent ? { externalEvent: true } : {}) },
+  });
+  const items = [mk('guest', '【他団体参戦】サンプル', '12:00', true), mk('main', 'STARDOM サンプル', '18:30', false)];
+  for (const order of [items, [...items].reverse()]) {
+    const parsed = order.map((i) => ({ key: i.key, identity: identityOf(i.event, { url: `https://x.test/${i.key}/`, kind: 'result', venueIndex }) }));
+    const plan = planDay({ promotionSlug: 'stardom', date: '2026-03-06', items: parsed, existing: [] });
+    const ids = allocateNew({ promotionSlug: 'stardom', date: '2026-03-06', items: parsed.filter((p) => plan.get(p.key).action === 'new'), existing: [] });
+    assert.equal(ids.get('main'), 'stardom-20260306-0');
+    assert.equal(ids.get('guest'), 'stardom-20260306-1');
+  }
+});
+
+// 会場も時刻も読めない他団体参戦ページが、同日の既存の本興行と「決められない」にならない。
+test('他団体参戦の印のあるページは、印の無い同日の興行と別（既存の本興行も -0 のまま）', () => {
+  const guest = { promotionSlug: 'stardom', date: '2026-10-17', name: '【他団体参戦】ゴキゲンプロレス', bellTime: null, venueName: null, externalEvent: true };
+  const existing = [{ eventId: 'stardom-20261017-0', name: 'STARDOM in SAGAE 2026 Oct.', bellTime: null, venueSlug: null, sources: [], matches: [] }];
+  const items = [{ key: 'g', identity: identityOf(guest, { url: 'https://x.test/g/', kind: 'result', venueIndex }) }];
+  const plan = planDay({ promotionSlug: 'stardom', date: '2026-10-17', items, existing });
+  assert.equal(plan.get('g').action, 'new');
+  assert.equal(allocateNew({ promotionSlug: 'stardom', date: '2026-10-17', items, existing }).get('g'), 'stardom-20261017-1');
 });

@@ -3,6 +3,7 @@
 // 「試合レポートを見る」が入る。ブロックの切り方はこちらを使う。
 import { decisionFrom } from '../core/decision.mjs';
 import { sinceFromEnv, monthsFrom } from '../core/since.mjs';
+import { isExternalName } from '../core/external.mjs';
 
 export const PROMOTION = 'stardom';
 
@@ -30,7 +31,8 @@ const STANDINGS_RE = /[（(]\d+勝\d+敗.*＝\d+点[）)]/;
 
 // 時間切れ引き分けは「15分」と秒なしで書かれる。秒は 0 とみなす（推測ではなく
 // 制限時間ちょうどという意味）。
-const DURATION_RE = /^(\d+)分(?:(\d+)秒)?$/;
+// 秒だけの短い試合（「11秒」）もある。分なし秒ありも時間として受ける。
+const DURATION_RE = /^(?:(\d+)分(?:(\d+)秒)?|(\d+)秒)$/;
 const EVENT_ID_RE = /\/event\/([^/]+)\/?$/;
 
 // 今後の興行を何か月ぶん見るか。スターダムは直前まで発表しないので、
@@ -108,7 +110,15 @@ export function fetchRaw(fetcher, target) {
  */
 export function parse(raw, target) {
   const parsed = parseResult(raw, target);
-  if (target.kind !== 'schedule') return parsed;
+  if (target.kind !== 'schedule') {
+    // 試合の載っていない結果ページ（記者会見・ファンミーティング・撮影会など）は
+    // 興行として入れない。他団体参戦の印があるものは試合が載らないのが普通なので入れる。
+    // 取りこぼし（unparsed）が残るものは試合があるはずなので、ここでは落とさない。
+    if (!parsed.event.matches.length && !parsed.event.externalEvent && !parsed.unparsed.length) {
+      return { event: null, unparsed: [], skipped: 'no-matches' };
+    }
+    return parsed;
+  }
 
   // 開催前。日時・会場・大会名は同じ書式で載る。カードは第N試合の番号を
   // 持たないので、ページに載っている順に番号を振る。番号が結果ページと
@@ -206,10 +216,14 @@ function parseResult(raw, target) {
   const date = parseDate(lines);
 
   const matches = [];
-  for (const block of splitMatches(lines)) {
-    const parsed = parseMatch(block, matches.length + 1);
-    if (parsed) matches.push(parsed);
-    else unparsed.push(block.join('\n'));
+  for (const raw of splitMatches(lines)) {
+    const { blocks, orphan } = splitRematch(raw);
+    for (const block of blocks) {
+      const parsed = parseMatch(block, matches.length + 1);
+      if (parsed) matches.push(parsed);
+      else unparsed.push(block.join('\n'));
+    }
+    if (orphan) unparsed.push(orphan.join('\n'));
   }
 
   const event = {
@@ -228,6 +242,7 @@ function parseResult(raw, target) {
     sources: [],       // run.mjs が retrievedAt 付きで足す
     matches,
   };
+  if (isExternalName(event.name)) event.externalEvent = true;
   return { event, unparsed };
 }
 
@@ -247,10 +262,17 @@ const afterLabel = (lines, label) => {
 
 const parseVenue = (lines) => afterLabel(lines, '会場');
 
+// 開催前のページは「日時」ではなく「日程」と書くものがある。どちらも大会名の
+// 直後に来るので、先に見つかったほうを錨にする。
 function parseName(lines) {
-  const i = lines.findIndex((l) => l === '日時');
-  for (let j = i - 1; j >= 0 && j > i - 5; j--) if (lines[j]) return lines[j];
-  return null;
+  const i = lines.findIndex((l) => l === '日時' || l === '日程');
+  if (i !== -1) {
+    for (let j = i - 1; j >= 0 && j > i - 5; j--) if (lines[j]) return lines[j];
+  }
+  // 錨のラベルが無いページは、公式のパンくず「TOP 大会名」から取る（推測ではなく
+  // 公式の別の表記）。取れなければ null のまま、検証が落とす。
+  const crumb = lines.find((l) => /^TOP\s+\S/.test(l));
+  return crumb ? crumb.replace(/^TOP\s+/, '') : null;
 }
 
 // 「1610人　超満員札止め」のように注記が付く。数字だけを採る。
@@ -280,31 +302,83 @@ function splitMatches(lines) {
   return blocks;
 }
 
+// 1 ブロック（「試合レポートを見る」から次まで）に、短い決着の後ろへ再試合が
+// 続くことがある（時間 → 決まり手 → 注記 → 次の見出し・陣営・時間）。最初の
+// 時間だけ読むと再試合が黙って消えるので、最初の時間より後ろの最初の VS から
+// 見出しまで遡って、そこから次の試合として切り出す（再帰で 3 試合以上も扱う）。
+// 見出しの手前は決まり手（：）・※ 注記・本文のどれかで区切られている。
+// 2 つ目の時間があるのに切り出せないときは orphan として返し、取りこぼしに回す。
+function splitRematch(block) {
+  const d = block.findIndex((l) => DURATION_RE.test(l));
+  if (d === -1) return { blocks: [block], orphan: null };
+  const v = block.findIndex((l, k) => k > d && l === 'VS');
+  if (v === -1) {
+    const rest = block.slice(d + 1);
+    return rest.some((l) => DURATION_RE.test(l))
+      ? { blocks: [block.slice(0, d + 1)], orphan: rest }
+      : { blocks: [block], orphan: null };
+  }
+  let k = v - 1;
+  while (k > d && !(block[k] && (block[k].includes('：') || block[k].startsWith('※') || isProse(block[k])))) k--;
+  const start = block.findIndex((l, i) => i > k && l);
+  if (start === -1 || start >= v) return { blocks: [block], orphan: null };
+  const tail = splitRematch(block.slice(start));
+  return { blocks: [block.slice(0, k + 1), ...tail.blocks], orphan: tail.orphan };
+}
+
 function parseMatch(block, order) {
+  const headingIdx = block.findIndex(Boolean);
+  // 時間はこの試合のブロックの中だけで読む。ブロックは「試合レポートを見る」で
+  // 切ってあるので、時間の記載が無い試合が次の試合の時間を拾うことはない。
   const durIdx = block.findIndex((l) => DURATION_RE.test(l));
-  if (durIdx === -1) return null;
-  const dm = DURATION_RE.exec(block[durIdx]);
-  const durationSeconds = Number(dm[1]) * 60 + Number(dm[2] ?? 0);
+  const dm = durIdx === -1 ? null : DURATION_RE.exec(block[durIdx]);
+  const durationSeconds = dm ? Number(dm[1] ?? 0) * 60 + Number(dm[2] ?? dm[3] ?? 0) : null;
+
+  // 時間が無いときは、決まり手の行（「選手名：技名」）か ※ 注記の手前までが陣営。
+  // 時間も無く陣営も 2 つ取れないブロックは試合ではないので取りこぼしに回す。
+  const sidesEnd = durIdx !== -1 ? durIdx : endOfSides(block, headingIdx);
 
   // ブロックの先頭は試合名。選手名ではない。
-  const heading = block.find(Boolean) ?? '';
+  const heading = block[headingIdx] ?? '';
   // 開催前のカードと同じく「…選手権試合」をそのまま持つ。data/ の既存値は
   // すべてこの形で、「選手権試合」を落とすと毎回 titleName が conflict になる。
   const titleName = /選手権試合/.test(heading)
     ? heading.replace(/(選手権試合).*$/, '$1').trim() || null
     : null;
 
+  const { sides, winnerSideIndex, winners, hasDraw } = parseSides(block.slice(headingIdx + 1, sidesEnd));
+  if (sides.length < 1) return null;
+  if (durIdx === -1 && sides.length < 2) return null;
+
   // 決まり手は「選手名：技名」の形。技名だけを採る。
   // 時間切れ引き分けは決まり手の行が無く、次の行は星取（リーグ戦）や次の試合。
-  const afterTime = block.slice(durIdx + 1).find(Boolean) ?? '';
+  const afterTime = durIdx !== -1
+    ? (block.slice(durIdx + 1).find(Boolean) ?? '')
+    : (block.slice(sidesEnd).find((l) => l.includes('：')) ?? '');
   const finishLine = STANDINGS_RE.test(afterTime) ? '' : afterTime;
   const finishText = finishLine.includes('：')
     ? finishLine.slice(finishLine.indexOf('：') + 1).trim()
     : (finishLine || null);
 
-  const headingIdx = block.findIndex(Boolean);
-  const { sides, winnerSideIndex, hasDraw } = parseSides(block.slice(headingIdx + 1, durIdx));
-  if (sides.length < 1) return null;
+  // 公式が複数の陣営に WIN を付ける試合（ダブル首固めなど）は、陣営の勝敗の
+  // モデルで表せない。単一の勝者にせず、公式の表示を notes に残す。
+  if (winners.length > 1) {
+    return {
+      order,
+      matchType: null,
+      sides,
+      titleName,
+      timeLimitMinutes: null,
+      result: null,
+      notes: doubleWinNotes(winners, durationSeconds, finishText),
+    };
+  }
+
+  // 勝敗・引き分け・時間・決まり手のどれも載っていない試合は、結果を作らない
+  // （decision unknown の結果は勝者なしで validate に落ちる）。対戦カードだけ置く。
+  if (durIdx === -1 && winnerSideIndex === null && !hasDraw && !finishText) {
+    return { order, matchType: null, sides, titleName, timeLimitMinutes: null, result: null, notes: null };
+  }
 
   return {
     order,
@@ -315,6 +389,28 @@ function parseMatch(block, order) {
     result: { winnerSideIndex, decision: resultDecision(winnerSideIndex, hasDraw, finishText, dm), finishText: finishText || null, durationSeconds },
     notes: null,
   };
+}
+
+// 時間が無いブロックで、陣営の部分の終わり（決まり手の行か ※ 注記）。
+function endOfSides(block, headingIdx) {
+  const i = block.findIndex((l, k) => k > headingIdx && (l.includes('：') || l.startsWith('※')));
+  return i === -1 ? block.length : i;
+}
+
+function formatDuration(sec) {
+  if (sec === null) return '試合時間の記載なし';
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return s ? `${m}分${s}秒` : `${m}分`;
+}
+
+// 既存の手入力の notes と同じ書式にする（食い違いを conflict にしないため）。
+function doubleWinNotes(winners, durationSeconds, finishText) {
+  return [
+    formatDuration(durationSeconds),
+    `${winners.join('と')}${finishText ? `の${finishText}` : ''}`,
+    `公式は${winners.length}名の勝利表示で、単一の勝者は記録しない`,
+  ].join('。') + '。';
 }
 
 // WIN/LOSE は名前の後ろに出る。VS で陣営を切り替える。
@@ -340,7 +436,9 @@ function parseSides(lines) {
   }
 
   const winnerSideIndex = outcome.indexOf('WIN');
+  const winners = sides.filter((_, i) => outcome[i] === 'WIN').map((s) => s.names.join('＆'));
   return {
+    winners,
     sides: sides.filter((s) => s.names.length > 0),
     winnerSideIndex: winnerSideIndex === -1 ? null : winnerSideIndex,
     hasDraw: outcome.includes('DRAW'),

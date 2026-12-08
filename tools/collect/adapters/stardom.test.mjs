@@ -354,3 +354,142 @@ LOSE
 架空はな：TKO→片エビ固め`), T);
   assert.deepEqual(event.matches.map((m) => m.result.decision), ['submission', 'pinfall']);
 });
+
+const fixture = (name) => readFileSync(new URL(`../__fixtures__/stardom/${name}`, import.meta.url), 'utf8');
+
+// 開催前のページには「日時」ではなく「日程」と書かれるものがある（一括収集で
+// 145 件が大会名を取れず落ちた）。大会名はそのラベルの手前の見出し。
+test('「日程」ラベルのページでも大会名を取る', () => {
+  const { event } = parse(fixture('nichitei-sample.txt'), { id: '270228_osaka', url: 'https://example.test/event/270228_osaka/', kind: 'schedule' });
+  assert.equal(event.name, 'STARDOM in OSAKA 2027 Feb.');
+  assert.equal(event.date, '2027-02-28');
+  assert.equal(event.venueName, '大阪・ATCホール');
+});
+
+// 公式が 2 名（2 陣営）に WIN を付ける試合は単一の勝者にしない。
+test('複数の陣営に WIN が付く試合は result null にして notes に公式の表示を残す', () => {
+  const { event } = parse(fixture('double-win-sample.txt'), TARGET);
+  const m = event.matches[1];
+  assert.equal(m.sides.length, 3);
+  assert.equal(m.result, null);
+  assert.match(m.notes, /5分37秒/);
+  assert.match(m.notes, /月山和香/);
+  assert.match(m.notes, /儛島エマ/);
+  assert.match(m.notes, /ダブル首固め/);
+  assert.match(m.notes, /2名/);
+  // 隣の試合は影響を受けない
+  assert.equal(event.matches[0].result.winnerSideIndex, 0);
+});
+
+// 時間の記載が無い試合は次の試合の時間を拾わず、時間 null で 1 試合として取る。
+test('時間の記載が無い試合は durationSeconds null で、次の試合の時間を拾わない', () => {
+  const { event, unparsed } = parse(fixture('no-time-sample.txt'), TARGET);
+  assert.equal(unparsed.length, 0);
+  assert.deepEqual(event.matches.map((m) => m.order), [1, 2]);
+  const [goddess, wonder] = event.matches;
+  assert.equal(goddess.titleName, 'ゴッデス・オブ・スターダム選手権試合');
+  assert.deepEqual(goddess.sides.map((s) => s.names), [['ＡＺＭ', '天咲光由'], ['渡辺桃', '上谷沙弥']]);
+  assert.equal(goddess.result.winnerSideIndex, 0);
+  assert.equal(goddess.result.durationSeconds, null);
+  assert.equal(goddess.result.finishText, 'ヌメロ・ウノ');
+  assert.equal(wonder.titleName, 'ワンダー・オブ・スターダム選手権試合');
+  assert.equal(wonder.result.durationSeconds, 1012);
+});
+
+// 秒だけの試合（「11秒」「7秒」）。時間として読み、選手名に混ぜない。
+test('秒だけの試合時間を durationSeconds にし、選手名に入れない', () => {
+  for (const [text, sec] of [['11秒', 11], ['7秒', 7], ['1分', 60], ['16分52秒', 1012]]) {
+    const raw = fixture('no-time-sample.txt').replace('16分52秒', text);
+    const { event, unparsed } = parse(raw, TARGET);
+    assert.equal(unparsed.length, 0, text);
+    const wonder = event.matches[1];
+    assert.equal(wonder.result.durationSeconds, sec, text);
+    const names = event.matches.flatMap((m) => m.sides.flatMap((s) => s.names));
+    assert.ok(!names.some((n) => /[0-9０-９]+(秒|分)/.test(n)), `時間が選手名に混ざっている: ${names}`);
+    assert.deepEqual(wonder.sides.map((s) => s.names), [['羽南'], ['壮麗亜美']], text);
+  }
+});
+
+// 公式に勝敗・時間・決まり手のどれも載っていない試合（stardom-20260221 第6試合）。
+test('結果が何も載っていない試合は result null（decision unknown の結果を作らない）', () => {
+  const raw = fixture('no-time-sample.txt').replace('16分52秒\n\n羽南：リストクラッチ式バックドロップホールド', '').replace('WIN\n\nVS\n\n≪挑戦者≫', 'VS\n\n≪挑戦者≫').replace('LOSE\n\n', '');
+  const { event, unparsed } = parse(raw, TARGET);
+  assert.equal(unparsed.length, 0);
+  const wonder = event.matches[1];
+  assert.equal(wonder.result, null);
+  assert.deepEqual(wonder.sides.map((s) => s.names), [['羽南'], ['壮麗亜美']]);
+});
+
+test('日時・日程のラベルが無いページは、公式のパンくずから大会名を取る', () => {
+  const raw = fixture('nichitei-sample.txt').replace('日程\n', '');
+  const { event } = parse(raw, { id: 'x', url: 'https://example.test/event/x/', kind: 'schedule' });
+  assert.equal(event.name, 'STARDOM in OSAKA 2027 Feb.');
+});
+
+// 【他団体参戦】【他団体】【他団体出場】【海外遠征】【JTO】の見出しは、スターダムの興行
+// としてではなく「他団体参戦」の印を付けて置く（試合は載らない）。
+test('【他団体参戦】のページは externalEvent: true の興行として返す（試合は無い）', () => {
+  const { event, unparsed } = parse(fixture('other-promotion-sample.txt'), TARGET);
+  assert.equal(event.name, '【他団体参戦】WRESTLE KINGDOM 20 in 東京ドーム');
+  assert.equal(event.externalEvent, true);
+  assert.equal(event.date, '2026-01-04');
+  assert.equal(event.venueName, '東京ドーム');
+  assert.deepEqual(event.matches, []);
+  assert.equal(unparsed.length, 0);
+});
+
+test('【JTO】【他団体】【他団体出場】【海外遠征】も他団体参戦の印を付ける', () => {
+  for (const tag of ['JTO', '他団体', '他団体出場', '海外遠征', '他団体参戦']) {
+    const raw = fixture('other-promotion-sample.txt').replaceAll('【他団体参戦】', `【${tag}】`);
+    assert.equal(parse(raw, TARGET).event.externalEvent, true, tag);
+  }
+});
+
+test('印の無い興行には externalEvent を付けない', () => {
+  assert.equal(parse(RAW, TARGET).event.externalEvent, undefined);
+});
+
+// 記者会見・ファンミーティング・撮影会など、試合の無い結果ページは興行として入れない。
+test('試合の無い結果ページ（印も無い）は興行として返さず、理由を返す', () => {
+  const r = parse(fixture('no-match-sample.txt'), TARGET);
+  assert.equal(r.event, null);
+  assert.equal(r.skipped, 'no-matches');
+});
+
+// 開催前の興行は日時・会場だけで公開してよい（CLAUDE.md）。
+test('試合の無い開催前ページは今までどおり興行として返す', () => {
+  const r = parse(fixture('no-match-sample.txt'), { ...TARGET, kind: 'schedule' });
+  assert.equal(r.event.name, 'STARDOM Fan Meeting 2026 in HAMAMATSU');
+  assert.equal(r.skipped, undefined);
+});
+
+// 1 ブロックに「短い決着 + 再試合」が続く形（stardom-20260220 第2試合）。
+// 最初の時間だけ読んで再試合を捨てると、勝敗が逆の試合が黙って消える。
+test('1 ブロックの再試合を捨てず、後ろを次の order の試合にする（見出しの前に本文がある形）', () => {
+  const { event, unparsed } = parse(fixture('rematch-sample.txt'), TARGET);
+  assert.equal(unparsed.length, 0);
+  assert.deepEqual(event.matches.map((m) => m.order), [1, 2, 3]);
+  const [first, again, tag] = event.matches;
+  assert.equal(first.result.durationSeconds, 7);
+  assert.equal(again.result.durationSeconds, 231);
+  assert.equal(again.result.winnerSideIndex, 1);
+  assert.deepEqual(again.sides.map((s) => s.names), [['安納サオリ'], ['鹿島沙希']]);
+  assert.equal(tag.sides[0].names[0], '山下りな');
+});
+
+test('再試合の見出しが ※ 注記の直後にある形（stardom-20260221 第5試合）も 2 試合にする', () => {
+  const { event, unparsed } = parse(fixture('rematch-note-sample.txt'), TARGET);
+  assert.equal(unparsed.length, 0);
+  assert.equal(event.matches.length, 2);
+  assert.equal(event.matches[0].result.durationSeconds, 7);
+  assert.equal(event.matches[1].result.durationSeconds, 756);
+  assert.equal(event.matches[1].result.winnerSideIndex, 1);
+});
+
+test('2 つ目の時間があるのに再試合を組めないブロックは unparsed に回す（黙って捨てない）', () => {
+  const raw = fixture('rematch-sample.txt').replace('スペシャルシングルマッチ\n安納サオリ\nLOSE\n\nVS\n\n鹿島沙希\nWIN\n\n3分51秒', '再試合\n\n3分51秒');
+  const { event, unparsed } = parse(raw, TARGET);
+  assert.ok(unparsed.length >= 1);
+  assert.ok(unparsed.some((u) => u.includes('3分51秒')));
+  assert.equal(event.matches.filter((m) => m.result?.durationSeconds === 7).length, 1);
+});

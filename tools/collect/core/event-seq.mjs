@@ -16,6 +16,7 @@
 // 突き合わせに使うのは公式の識別子だけ: 取得元 URL・会場・開始時刻・大会名。
 // ファイル I/O もネットワークも呼ばない純関数。
 import { normalize, resolve as resolveName } from './aliases.mjs';
+import { isExternalName } from './external.mjs';
 
 const norm = (s) => (s?.trim() ? normalize(s) : null);
 
@@ -34,6 +35,8 @@ export function identityOf(rawEvent, { url, kind, venueIndex }) {
     urls: url ? [url] : [],
     // 結果ページ由来か。結果の大会名は確定した公式の表記なので、名前の違いを別興行の根拠にできる。
     final: kind === 'result',
+    // 他団体参戦の印。同日の本興行より後ろに番号を振る（本興行が -0 を失わないため）。
+    external: rawEvent.externalEvent === true || isExternalName(rawEvent.name),
   };
 }
 
@@ -46,11 +49,18 @@ function identityOfExisting(e) {
     venueKeys: [e.venueSlug, e.venueName ? `name:${norm(e.venueName)}` : null].filter(Boolean),
     urls: (e.sources ?? []).map((s) => s.url),
     final: (e.matches ?? []).some((m) => m.result),
+    // 印を付ける前に収集した既存（大会名が【他団体参戦】で始まるもの）も他団体参戦として扱う
+    external: e.externalEvent === true || isExternalName(e.name),
   };
 }
 
 /** 対称な比較（compare(a, b) === compare(b, a)）。 @returns {'same' | 'different' | 'unknown'} */
 function compare(a, b) {
+  // 公式の見出しの印（他団体参戦）が違う 2 ページは別の興行。本興行と他団体への参戦が
+  // 同じ日にあっても、会場・時刻・大会名が読めないからといって合体も保留もしない。
+  // 取得元 URL より先に見る: 印を付ける前の収集で、他団体参戦のページが同日の本興行の
+  // sources に混ざっている既存がある（その URL で本興行と「同じ」にしない）。
+  if (a.external !== b.external) return 'different';
   if (a.urls.some((u) => b.urls.includes(u))) return 'same';
   const venueKnown = a.venueKeys.length > 0 && b.venueKeys.length > 0;
   const venueSame = venueKnown && a.venueKeys.some((k) => b.venueKeys.includes(k));
@@ -69,13 +79,14 @@ function compare(a, b) {
 const seqOf = (eventId) => Number(/-(\d+)$/.exec(eventId)?.[1] ?? -1);
 const dayPrefix = (promotionSlug, date) => `${promotionSlug}-${date.replaceAll('-', '')}-`;
 
-// 決定的な並び: 結果 → スケジュール、開始時刻の早い順（不明は後ろ）、取得元 URL、key。
+// 決定的な並び: 結果 → スケジュール、本興行 → 他団体参戦、開始時刻の早い順（不明は後ろ）、取得元 URL、key。
 // 入力の順は使わない。
 function byStableOrder(a, b) {
   const t = (x) => x.identity.bellTime ?? '￿';
   const u = (x) => x.identity.urls[0] ?? '￿';
   const cmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
   return Number(b.identity.final) - Number(a.identity.final)
+    || Number(a.identity.external) - Number(b.identity.external)
     || cmp(t(a), t(b))
     || cmp(u(a), u(b))
     || cmp(String(a.key), String(b.key));

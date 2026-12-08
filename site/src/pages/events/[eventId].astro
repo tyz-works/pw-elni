@@ -24,6 +24,7 @@ const venue = event.venueSlug ? venueBySlug.get(event.venueSlug) : undefined;
   <h1>
     {event.name}
     {!event.confirmed && <> <span class="badge unconfirmed">未発表</span></>}
+    {event.externalEvent && <> <span class="badge external">他団体参戦</span></>}
   </h1>
   <p class="lede">
     {promotion ? <a href={`/promotions/${promotion.slug}`}>{promotion.name}</a> : event.promotionSlug}
@@ -73,7 +74,7 @@ const venue = event.venueSlug ? venueBySlug.get(event.venueSlug) : undefined;
   }
 
   <h2>対戦カード</h2>
-  <MatchList matches={event.matches} wrestlerBySlug={wrestlerBySlug} moveBySlug={moveBySlug} />
+  <MatchList matches={event.matches} wrestlerBySlug={wrestlerBySlug} moveBySlug={moveBySlug} external={event.externalEvent === true} />
 
   <SourceList sources={event.sources} />
 </Base>
