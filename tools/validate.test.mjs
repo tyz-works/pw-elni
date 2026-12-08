@@ -389,7 +389,7 @@ const CASES = [
     name: 'venueSlug が null なのに venueName が無い',
     expect: 'venueName が無い',
     mutate: (d) => {
-      const p = pickJson(join(d, 'events'), (e) => e.externalEvent !== true);
+      const p = pickJson(join(d, 'events'), (e) => e.externalEvent !== true && e.venueSlug !== null);
       const e = readJson(p);
       e.venueSlug = null;
       writeJson(p, e);
@@ -468,7 +468,7 @@ test('通るべき: 他団体参戦の印（externalEvent: true）がある興�
 // そのときだけ venueSlug: null かつ venueName なしを許す（サイトは「不明」と出す）。
 test('通るべき: 他団体参戦の興行は会場が不明（venueSlug: null で venueName なし）でもよい', () => {
   const { code, out } = runWithMutation((d) => {
-    const p = pickJson(join(d, 'events'));
+    const p = pickJson(join(d, 'events'), (e) => e.venueSlug !== null);
     const e = readJson(p);
     e.externalEvent = true;
     e.venueSlug = null;
@@ -480,7 +480,7 @@ test('通るべき: 他団体参戦の興行は会場が不明（venueSlug: null
 
 test('落ちるべき: 他団体参戦でない興行は会場が不明のままでは通らない', () => {
   const { code, out } = runWithMutation((d) => {
-    const p = pickJson(join(d, 'events'), (e) => e.externalEvent !== true);
+    const p = pickJson(join(d, 'events'), (e) => e.externalEvent !== true && e.venueSlug !== null);
     const e = readJson(p);
     e.venueSlug = null;
     delete e.venueName;
@@ -492,7 +492,7 @@ test('落ちるべき: 他団体参戦でない興行は会場が不明のまま
 
 test('落ちるべき: 会場不明の他団体参戦でも venueName が空白だけなら落とす', () => {
   const { code, out } = runWithMutation((d) => {
-    const p = pickJson(join(d, 'events'));
+    const p = pickJson(join(d, 'events'), (e) => e.venueSlug !== null);
     const e = readJson(p);
     e.externalEvent = true;
     e.venueSlug = null;

@@ -435,3 +435,20 @@ test('parse: 詳報の〇×と注記が食い違うときは勝者を決めな�
   const { event } = parse(raw, { id: 'm1', url: 'https://www.all-japan.co.jp/match/1/', kind: 'result' });
   assert.equal(event.matches[0].result, null);
 });
+
+// 反則・リングアウト・決着不明では、王者の防衛が成功でも勝者は挑戦者になりうる
+// （王者が反則負けしても王座は動かない）。注記の「防衛に成功/失敗」を勝者に読み替えない。
+for (const [finish, label] of [['反則', '反則'], ['場外カウント→リングアウト', 'リングアウト'], ['', '決着不明']]) {
+  test(`parse: ${label}決着の王座戦は、防衛に成功の注記があっても詳報なしでは勝者を決めない`, () => {
+    const raw = [
+      '開催日', '2026年6月12日（金）', '会場', '後楽園ホール', '大会情報', 'Information',
+      '第6試合 王座戦', '【第32代王者】MUSASHI', '挑戦者X【挑戦者】',
+      '※第32代王者・MUSASHIが防衛に成功。',
+      DOM_MARK,
+      '#\t第6試合 王座戦', 'L\t【第32代王者】MUSASHI', 'R\t挑戦者X【挑戦者】', 'T\t10\t00', `F\t${finish}`,
+      ARTICLE_MARK,
+    ].join('\n');
+    const { event } = parse(raw, { id: 'm1', url: 'https://www.all-japan.co.jp/match/1/', kind: 'result' });
+    assert.equal(event.matches[0].result, null);
+  });
+}

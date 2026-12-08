@@ -436,7 +436,10 @@ function buildMatch(c, reportRows, notes, nextDark) {
   // 詳報の〇×が無い興行（2026-01 分など）でも、王座戦は結果ページ自身が防衛の成否を書いている。
   // 二つの読みが食い違うときはどちらも信用しない（行の読み違いかもしれない）。
   const fromReport = hm ? winnerFromReport(reportRows.get(reportKey), sides) : null;
-  const fromNote = hm ? titleNoteWinner(notes.get(order), sides) : null;
+  // 反則・リングアウト・決着不明では「防衛に成功/失敗」が勝敗を表さない（王者が反則負けしても
+  // 王座は動かず、勝者は挑戦者）。そのときは注記から勝者を決めない。
+  const noteUsable = decision !== 'disqualification' && decision !== 'countout' && decision !== 'unknown';
+  const fromNote = hm && noteUsable ? titleNoteWinner(notes.get(order), sides) : null;
   const winnerSideIndex = fromReport !== null && fromNote !== null && fromReport !== fromNote
     ? null
     : (fromReport ?? fromNote);
