@@ -266,7 +266,10 @@
         "durationSeconds": null
       },
       "confirmed": true,
-      "notes": "試合時間の記載なし。王者組が3度目の防衛。 ヌメロ・ウノ"
+      "notes": "試合時間の記載なし。王者組が3度目の防衛。 ヌメロ・ウノ",
+      "manualNulls": [
+        "result.durationSeconds"
+      ]
     },
     {
       "order": 9,

@@ -287,6 +287,19 @@ for (const { data, file } of store.event.values()) {
       }
     }
 
+    // 手で「記録しない」と決めた null（manualNulls）: 挙げた欄は本当に null で、理由が notes にあること。
+    // 値が入っているのに印が残ると、収集が「固定した欄」として conflict を出し続ける。
+    for (const field of match.manualNulls ?? []) {
+      const [top, sub] = field.split('.');
+      const value = sub === undefined ? match[top] : match[top]?.[sub];
+      if (sub !== undefined && !match[top]) {
+        fail(file, `${label}: manualNulls の "${field}" は result が null のため指せない（"result" を指す）`);
+      } else if (value !== null) {
+        fail(file, `${label}: manualNulls に "${field}" があるが、値が null でない`);
+      }
+      if (!match.notes) fail(file, `${label}: manualNulls があるのに notes（理由）が無い`);
+    }
+
     if (match.result) {
       const { winnerSideIndex, finishMoveSlug, decision } = match.result;
       if (winnerSideIndex !== null && (winnerSideIndex < 0 || winnerSideIndex >= match.sides.length)) {
