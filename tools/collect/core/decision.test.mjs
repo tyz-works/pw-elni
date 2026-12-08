@@ -63,3 +63,9 @@ test('→ で連なるときは最後の決着を採る', () => {
 test('→ があっても決着なしの語が優先', () => {
   assert.equal(decisionFrom('両者リングアウト→試合続行'), 'draw');
 });
+
+// 関節技で止められた TKO は knockout。関節技の語を先に見ると submission に悪化する。
+test('胴締めスリーパーホールドによりTKO → knockout', () => {
+  assert.equal(decisionFrom('胴締めスリーパーホールドによりTKO'), 'knockout');
+  assert.equal(decisionFrom('アームロックによりレフェリーストップ'), 'knockout');
+});
