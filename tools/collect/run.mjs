@@ -13,6 +13,7 @@ import {
 } from './core/snapshot.mjs';
 import { buildIndex, resolve as resolveName } from './core/aliases.mjs';
 import { resolveEvent } from './core/resolve-event.mjs';
+import { assignEventId, identityOf } from './core/event-seq.mjs';
 import { merge } from './core/merge.mjs';
 import { renderReport } from './core/report.mjs';
 import { buildVenueIndex } from './core/venues.mjs';
@@ -82,6 +83,16 @@ function eventPath(base, promotion, eventId) {
   return join(base, 'events', promotion, year, `${eventId}.json`);
 }
 
+// 同じ団体・同じ日の既存の興行ファイル（連番の突き合わせ用）。
+function loadEventsOfDay(promotion, date) {
+  const dir = join(DATA, 'events', promotion, date.slice(0, 4));
+  if (!existsSync(dir)) return [];
+  const prefix = `${promotion}-${date.replaceAll('-', '')}-`;
+  return readdirSync(dir)
+    .filter((f) => f.startsWith(prefix) && f.endsWith('.json'))
+    .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
+}
+
 async function runPromotion(promotion, opts, result) {
   const adapter = ADAPTERS[promotion];
   const wrestlerIndex = buildIndex(loadEntities('wrestlers')).index;
@@ -123,9 +134,9 @@ async function runPromotion(promotion, opts, result) {
   if (opts.step === 'fetch') return;
 
   // --- parse -> resolve -> merge ---
-  // 同じ日に 2 興行あると eventId の連番を決められない。黙って 1 件目に
-  // マージすると別興行の試合が混ざるので、2 件目以降は失敗として上げる。
-  const seenEventIds = new Set();
+  // 連番（eventId の末尾）は core/event-seq.mjs が決める。アダプタが返す seq は暫定。
+  // 今回の実行で ID を決めた興行を積んでおき、同じ日の次の興行の突き合わせに使う。
+  const claimed = [];
 
   // 結果を先に処理する。開催当日に結果が先に載ると、同じ興行のスケジュールと
   // 結果が同じ eventId になる。結果のほうが情報として上なので、先に取り込んで
@@ -163,6 +174,30 @@ async function runPromotion(promotion, opts, result) {
       // スケジュールから取るのは開催前の分だけ。過去の興行は結果ページ側で
       // 取れているし、そちらのほうが情報が多い。
       if (kind === 'schedule' && rawEvent.date < today()) continue;
+
+      // eventId の連番を決める。以降のレポート（取りこぼし・LLM）も確定した ID で出す。
+      if (!rawEvent.eventId) {
+        result.failures.push({ promotion, step: 'parse', message: `${id}: 日付が取れず eventId を決められない` });
+        continue;
+      }
+      const identity = identityOf(rawEvent, { url, kind, venueIndex });
+      const assigned = assignEventId({
+        rawEvent, identity, existing: loadEventsOfDay(promotion, rawEvent.date), claimed,
+      });
+      if (assigned.action === 'skip') continue; // 取り込み済みの興行の開催前スケジュール
+      if (assigned.action === 'duplicate') {
+        result.failures.push({
+          promotion, step: 'parse',
+          message: `${id}: ${assigned.eventId} と同じ興行の結果ページが既にある（会場・開始時刻・大会名が同じ）`,
+        });
+        continue;
+      }
+      if (assigned.action === 'ambiguous') {
+        result.failures.push({ promotion, step: 'parse', message: `${id}: ${assigned.message}` });
+        continue;
+      }
+      rawEvent.eventId = assigned.eventId;
+      claimed.push({ ...identity, eventId: assigned.eventId });
 
       // 抽出結果を先に見る。記事は公開後に変わらないので、呼び直しても
       // 同じ結果に金を払うだけになる。取り込めたかどうかとは無関係に残す
@@ -222,23 +257,6 @@ async function runPromotion(promotion, opts, result) {
           result.unparsed.push({ promotion, eventId: rawEvent.eventId, text: fragment });
         }
       }
-
-      if (!rawEvent.eventId) {
-        result.failures.push({ promotion, step: 'parse', message: `${id}: 日付が取れず eventId を決められない` });
-        continue;
-      }
-
-      if (seenEventIds.has(rawEvent.eventId)) {
-        // 同じ興行のスケジュールと結果が両方載っているだけ。結果を先に
-        // 処理しているので、ここに来たスケジュールは捨ててよい。
-        if (kind === 'schedule') continue;
-        result.failures.push({
-          promotion, step: 'parse',
-          message: `${id}: eventId ${rawEvent.eventId} が同じ興行が既にある（同日複数興行の連番は未対応）`,
-        });
-        continue;
-      }
-      seenEventIds.add(rawEvent.eventId);
 
       const { event, unresolved, duplicateNames } = resolveEvent(rawEvent, wrestlerIndex, moveIndex, venueIndex, promotion, url);
       result.unresolved.push(...unresolved);

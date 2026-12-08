@@ -84,7 +84,7 @@
 - 選手: ローマ字リングネーム — `kazuchika-okada`
 - 会場: `{都市}-{施設}` — `tokyo-korakuen-hall`
 - 技: 英語表記のローマ字 — `rainmaker`
-- 興行: `{promotion}-{YYYYMMDD}-{seq}` — `njpw-20260104-0`（seq は同日複数興行の連番、0 始まり）
+- 興行: `{promotion}-{YYYYMMDD}-{seq}` — `njpw-20260104-0`（seq は同日複数興行の連番、0 始まり）。収集では `tools/collect/core/event-seq.mjs` が決める（下記「同日の複数興行」）
 
 `eventId` の団体部分と日付部分は、中身の `promotionSlug` / `date` と一致していなければならない。
 
