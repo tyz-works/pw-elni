@@ -241,3 +241,65 @@ test('listTargets: NJPW_RESULT_PAGES で ?page=N へ遡る（重複は 1 件）'
   ]);
   assert.deepEqual(targets.map((t) => t.id), ['100', '99', '98', 'card-200']);
 });
+
+// --- カードの names に選手名以外を混ぜない ---
+// 公式カードは選手名の前に試合名・ルール名の段落を置くことがあり、
+// 後ろには決まり手や ※ の注記が付く。これが names に混ざると、LLM の（正しい）
+// 選手名の集合と一致せず、検算で試合ごと落ちていた。
+const withBlocks = (blocks) => RAW.replace('会社概要', `${blocks.join('\n\n')}\n\n会社概要`);
+const cardOf = (blocks, order) => parse(withBlocks(blocks), TARGET).event.cardMatches.find((m) => m.order === order);
+
+test('選手名の前の試合名の段落を names に入れない', () => {
+  const m = cardOf([
+    '第3試合 20分1本勝負\n\nRelevos Increibles\n\n架空一郎\n架空二郎\n架空三郎\n架空四郎\n6分02秒 脇固め\n\n試合詳細を見る',
+  ], 3);
+  assert.deepEqual(m.names, ['架空一郎', '架空二郎', '架空三郎', '架空四郎']);
+});
+
+test('王座戦の名前・＜王者＞ラベル・※の注記を names に入れない', () => {
+  const m = cardOf([
+    '第3試合\n\nIWGP女子選手権\n\n＜第6代チャンピオン＞\n架空一郎\n※6度目の防衛戦\n＜チャレンジャー＞\n架空二郎\n朱世界→片エビ固め\n※架空一郎が防衛に成功。\n試合詳細を見る',
+  ], 3);
+  assert.deepEqual(m.names, ['架空一郎', '架空二郎']);
+  assert.equal(m.finishText, '朱世界→片エビ固め');
+});
+
+test('時間の無い試合の決まり手（→ を含む行）を names に入れない', () => {
+  const m = cardOf([
+    '第3試合\n\n6人タッグマッチ\n\n架空一郎\n架空二郎\n架空三郎\n架空四郎\n架空五郎\n架空六郎\n旋回式トペ→エビ固め\n試合詳細を見る',
+  ], 3);
+  assert.equal(m.names.length, 6);
+  assert.equal(m.finishText, '旋回式トペ→エビ固め');
+  assert.equal(m.durationSeconds, null);
+});
+
+test('時間の無いシングルの末尾の決まり手を names に入れない（人数が試合名から決まるとき）', () => {
+  const m = cardOf([
+    '第3試合\n\nシングルマッチ CMLL vs NJPW\n\n架空一郎\n架空二郎\nドラゴンスリーパー\n試合詳細を見る',
+  ], 3);
+  assert.deepEqual(m.names, ['架空一郎', '架空二郎']);
+  assert.equal(m.finishText, 'ドラゴンスリーパー');
+});
+
+test('王座戦の末尾の決まり手（陣営の人数を超える行）を names に入れない', () => {
+  const m = cardOf([
+    '第3試合\n\nCMLL世界へビー級選手権\n\n＜チャンピオン＞\n架空一郎\n＜チャレンジャー＞\n架空二郎\nヨーロピアンクラッチ\n※架空二郎が新チャンピオンとなる。\n試合詳細を見る',
+  ], 3);
+  assert.deepEqual(m.names, ['架空一郎', '架空二郎']);
+});
+
+test('分が丸数字（⒑）の時間を読む', () => {
+  const m = cardOf([
+    '第3試合 20分1本勝負\n\n架空一郎\n架空二郎\n⒑分59秒 龍魂ブラスター→片エビ固め\n試合詳細を見る',
+  ], 3);
+  assert.deepEqual(m.names, ['架空一郎', '架空二郎']);
+  assert.equal(m.durationSeconds, 659);
+  assert.equal(m.finishText, '龍魂ブラスター→片エビ固め');
+});
+
+test('名前が 1 行ずつ空行で区切られたカードでは先頭の名前を落とさない', () => {
+  const m = cardOf([
+    '第3試合 20分1本勝負\n\n架空一郎\n\n架空二郎\n\n5分00秒 サンプル→体固め\n\n試合詳細を見る',
+  ], 3);
+  assert.deepEqual(m.names, ['架空一郎', '架空二郎']);
+});
