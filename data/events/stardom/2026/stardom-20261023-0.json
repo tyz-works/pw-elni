@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261023-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】DROP KICK",
+  "series": null,
+  "date": "2026-10-23",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "DROKEE'S YANAI-RING",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261023_dropkick/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261023_dropkick/",
+      "title": "【他団体参戦】DROP KICK | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

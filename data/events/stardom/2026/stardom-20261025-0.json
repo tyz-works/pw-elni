@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261025-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】ディアナ15周年記念",
+  "series": null,
+  "date": "2026-10-25",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261025_diana/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261025_diana/",
+      "title": "【他団体参戦】ディアナ15周年記念 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

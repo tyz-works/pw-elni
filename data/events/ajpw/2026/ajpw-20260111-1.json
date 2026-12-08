@@ -1,0 +1,55 @@
+{
+  "eventId": "ajpw-20260111-1",
+  "promotionSlug": "ajpw",
+  "name": "MUSASHI参戦｜みちのくプロレス「闘い始め2026」",
+  "series": null,
+  "date": "2026-01-11",
+  "doorsOpen": "12:15",
+  "bellTime": "13:00",
+  "venueSlug": null,
+  "venueName": "仙台市泉区ヒルズホテルみちのくホール",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "musashi",
+            {
+              "name": "郡司歩"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "大瀬良泰貴"
+            },
+            {
+              "name": "ARASHI"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/9975/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/9975/",
+      "title": "MUSASHI参戦｜みちのくプロレス「闘い始め2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

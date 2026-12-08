@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20270228-0",
+  "promotionSlug": "stardom",
+  "name": "STARDOM in OSAKA 2027 Feb.",
+  "series": null,
+  "date": "2027-02-28",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "大阪・ATCホール",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/270228_osaka/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/270228_osaka/",
+      "title": "STARDOM in OSAKA 2027 Feb. | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260814-2",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】プロレスリング柔道",
+  "series": null,
+  "date": "2026-08-14",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "TOKYO SQUARE in Itabashi",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260814_judo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260814_judo/",
+      "title": "【他団体参戦】プロレスリング柔道 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

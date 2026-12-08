@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261102-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】神取忍40周年記念大会",
+  "series": null,
+  "date": "2026-11-02",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "Kanadevia Hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261102_kandori/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261102_kandori/",
+      "title": "【他団体参戦】神取忍40周年記念大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

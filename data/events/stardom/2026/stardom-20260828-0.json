@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260828-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】仙女",
+  "series": null,
+  "date": "2026-08-28",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-yoyogi-national-gymnasium-2",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260828_senjo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260828_senjo/",
+      "title": "【他団体参戦】仙女 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

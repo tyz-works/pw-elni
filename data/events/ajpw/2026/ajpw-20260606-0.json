@@ -212,7 +212,12 @@
       ],
       "titleName": "世界タッグ王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1619
+      },
       "confirmed": true,
       "notes": null
     }

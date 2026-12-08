@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261122-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】仙女",
+  "series": null,
+  "date": "2026-11-22",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261122_senjo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261122_senjo/",
+      "title": "【他団体参戦】仙女 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

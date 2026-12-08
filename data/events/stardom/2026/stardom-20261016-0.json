@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261016-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】VENY自主興行",
+  "series": null,
+  "date": "2026-10-16",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261016_veny/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261016_veny/",
+      "title": "【他団体参戦】VENY自主興行 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

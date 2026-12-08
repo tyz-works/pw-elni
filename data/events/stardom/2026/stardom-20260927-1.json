@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260927-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】真琴デビュー20周年記念興行",
+  "series": null,
+  "date": "2026-09-27",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "秋葉原UDX内 アキバ・スクエア",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260927_makoto/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260927_makoto/",
+      "title": "【他団体参戦】真琴デビュー20周年記念興行 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

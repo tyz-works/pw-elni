@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261206-1",
+  "promotionSlug": "stardom",
+  "name": "【海外遠征】AEW Collision",
+  "series": null,
+  "date": "2026-12-06",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "Boeing Center at Tech Port",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261206_aew/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261206_aew/",
+      "title": "【海外遠征】AEW Collision | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

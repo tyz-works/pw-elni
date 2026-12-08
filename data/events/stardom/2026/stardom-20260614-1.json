@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260614-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】米国MLW",
+  "series": null,
+  "date": "2026-06-14",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "2300 Arena",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260614_mlw/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260614_mlw/",
+      "title": "【他団体参戦】米国MLW | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260329-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体】乱丸フェスタ",
+  "series": null,
+  "date": "2026-03-29",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "大阪176BOX",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260329_ranmaru/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260329_ranmaru/",
+      "title": "【他団体】乱丸フェスタ | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

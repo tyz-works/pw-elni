@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260419-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】SPARK JOSHI ラスベガス",
+  "series": null,
+  "date": "2026-04-19",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "HyperX Arena Las Vegas",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260419_spark/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260419_spark/",
+      "title": "【他団体参戦】SPARK JOSHI ラスベガス | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

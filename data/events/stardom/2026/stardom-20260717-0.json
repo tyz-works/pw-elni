@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260717-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】松本浩代20周年記念大会",
+  "series": null,
+  "date": "2026-07-17",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinjuku-face",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260717_matsumoto/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260717_matsumoto/",
+      "title": "【他団体参戦】松本浩代20周年記念大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260701-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】wave アミスタ",
+  "series": null,
+  "date": "2026-07-01",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "ポスト・ディ・アミスタッド（アミスタ）",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260701_wave/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260701_wave/",
+      "title": "【他団体参戦】wave アミスタ | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261019-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】プロレスリング柔道",
+  "series": null,
+  "date": "2026-10-19",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinkiba-1st-ring",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261019_pw_judo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261019_pw_judo/",
+      "title": "【他団体参戦】プロレスリング柔道 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -224,7 +224,12 @@
       ],
       "titleName": "三冠ヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1894
+      },
       "confirmed": true,
       "notes": null
     }

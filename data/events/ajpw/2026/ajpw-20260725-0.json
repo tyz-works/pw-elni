@@ -30,7 +30,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 431
+      },
       "confirmed": true,
       "notes": null
     },
@@ -56,7 +61,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": "argentine-backbreaker",
+        "durationSeconds": 567
+      },
       "confirmed": true,
       "notes": null
     },
@@ -86,7 +96,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 779
+      },
       "confirmed": true,
       "notes": null
     },
@@ -114,7 +129,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 869
+      },
       "confirmed": true,
       "notes": null
     },
@@ -138,7 +158,12 @@
       ],
       "titleName": "世界ジュニアヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1045
+      },
       "confirmed": true,
       "notes": null
     },
@@ -162,7 +187,12 @@
       ],
       "titleName": "三冠ヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1379
+      },
       "confirmed": true,
       "notes": null
     }

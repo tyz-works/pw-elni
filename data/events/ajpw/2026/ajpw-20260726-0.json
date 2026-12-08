@@ -31,7 +31,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 489
+      },
       "confirmed": true,
       "notes": null
     },
@@ -59,7 +64,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "death-valley-bomb",
+        "durationSeconds": 546
+      },
       "confirmed": true,
       "notes": null
     },
@@ -89,7 +99,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 769
+      },
       "confirmed": true,
       "notes": null
     },
@@ -115,7 +130,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 923
+      },
       "confirmed": true,
       "notes": null
     },
@@ -139,7 +159,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 822
+      },
       "confirmed": true,
       "notes": null
     },
@@ -167,7 +192,12 @@
       ],
       "titleName": "全日本プロレスTV認定6人タッグ王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1478
+      },
       "confirmed": true,
       "notes": null
     }

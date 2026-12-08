@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261010-2",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】仙女",
+  "series": null,
+  "date": "2026-10-10",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "sendai-sunplaza-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261010_senjo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261010_senjo/",
+      "title": "【他団体参戦】仙女 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

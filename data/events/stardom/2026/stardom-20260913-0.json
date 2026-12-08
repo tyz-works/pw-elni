@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260913-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】OZアカデミー",
+  "series": null,
+  "date": "2026-09-13",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinjuku-face",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260913_oz/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260913_oz/",
+      "title": "【他団体参戦】OZアカデミー | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

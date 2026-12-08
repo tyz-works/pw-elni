@@ -34,7 +34,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 418
+      },
       "confirmed": true,
       "notes": null
     },
@@ -62,7 +67,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 714
+      },
       "confirmed": true,
       "notes": null
     },
@@ -86,7 +96,12 @@
       ],
       "titleName": "GAORA TVチャンピオンシップ",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 589
+      },
       "confirmed": true,
       "notes": null
     },
@@ -114,7 +129,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 676
+      },
       "confirmed": true,
       "notes": null
     },
@@ -138,7 +158,12 @@
       ],
       "titleName": "世界ジュニアヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1320
+      },
       "confirmed": true,
       "notes": null
     },
@@ -164,7 +189,12 @@
       ],
       "titleName": "世界タッグ王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1003
+      },
       "confirmed": true,
       "notes": null
     }

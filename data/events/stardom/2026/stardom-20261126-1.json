@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261126-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】PPP TOKYO",
+  "series": null,
+  "date": "2026-11-26",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261126_ppp/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261126_ppp/",
+      "title": "【他団体参戦】PPP TOKYO | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

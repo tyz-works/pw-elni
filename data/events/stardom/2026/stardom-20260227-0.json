@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260227-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体出場】新日本プロレス ニュージャージー大会",
+  "series": null,
+  "date": "2026-02-27",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "CURE Insurance Aren",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260227_njpw/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260227_njpw/",
+      "title": "【他団体出場】新日本プロレス ニュージャージー大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

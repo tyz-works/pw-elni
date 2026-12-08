@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260924-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】wave",
+  "series": null,
+  "date": "2026-09-24",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinjuku-face",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260924_wave/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260924_wave/",
+      "title": "【他団体参戦】wave | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

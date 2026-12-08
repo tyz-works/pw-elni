@@ -7,7 +7,7 @@
   "doorsOpen": "15:15",
   "bellTime": "16:00",
   "venueSlug": "kochi-chres-series-gymnasium",
-  "attendance": null,
+  "attendance": 473,
   "confirmed": true,
   "officialUrl": "https://wwr-stardom.com/schedule/20261115_kochi/",
   "sources": [
@@ -25,6 +25,11 @@
       "url": "https://wwr-stardom.com/event/20261115_cmll/",
       "title": "null | stardom",
       "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20261115_kochi/",
+      "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in KOCHI | stardom",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
@@ -35,105 +40,32 @@
       "sides": [
         {
           "wrestlerIds": [
-            "maika",
-            "hanako"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "kian-furusawa",
-            "kiyoka-kotatsu"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "レッドゴッデス公式戦。試合順未発表。公式発表の掲載順。出場選手は変更になる可能性あり。"
-    },
-    {
-      "order": 2,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "mei-seira",
-            "ema-maishima"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
             "saori-anou",
             "fuwa-chan"
           ],
           "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "レッドゴッデス公式戦"
-    },
-    {
-      "order": 3,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "hina",
-            "lady-c"
-          ],
-          "teamName": null
         },
         {
           "wrestlerIds": [
-            "konami",
-            "rina"
+            "starlight-kid",
+            "maki-itoh"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "draw",
+        "finishMoveSlug": null,
+        "durationSeconds": 682
+      },
       "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
+      "notes": null
     },
     {
-      "order": 4,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "suzu-suzuki",
-            "rina-yamashita"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "ranna-yagami",
-            "akira-kurogane"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
-      "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
-    },
-    {
-      "order": 5,
+      "order": 2,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -153,13 +85,148 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 528
+      },
       "confirmed": true,
-      "notes": "レッドゴッデス公式戦"
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "matoi-hamabe",
+            "yuria-hime"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "dark-silueta",
+            "valkyria"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 420
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "waka-tsukiyama"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "lady-c"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "mei-seira"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 312
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "maika",
+            "hanako"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kian-furusawa",
+            "kiyoka-kotatsu"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 542
+      },
+      "confirmed": true,
+      "notes": null
     },
     {
       "order": 6,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hanan",
+            "saya-iida",
+            "utami-hayashishita"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "sakura-aya",
+            "sayaka-kurara",
+            "ema-maishima"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 437
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -179,10 +246,77 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 15,
-      "result": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 429
+      },
       "confirmed": true,
-      "notes": "ブルーゴッデス公式戦"
+      "notes": null
+    },
+    {
+      "order": 8,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "natsuko-tora",
+            "ruaka"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "konami",
+            "rina"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 620
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 9,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "suzu-suzuki",
+            "rina-yamashita"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ranna-yagami",
+            "akira-kurogane"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "time-limit-draw",
+        "finishMoveSlug": null,
+        "durationSeconds": 900
+      },
+      "confirmed": true,
+      "notes": null
     }
   ]
 }

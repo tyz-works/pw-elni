@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261130-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】SPARK Joshi",
+  "series": null,
+  "date": "2026-11-30",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinkiba-1st-ring",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261130_spark/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261130_spark/",
+      "title": "【他団体参戦】SPARK Joshi | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

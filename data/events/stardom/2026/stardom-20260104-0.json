@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260104-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】WRESTLE KINGDOM 20 in 東京ドーム",
+  "series": null,
+  "date": "2026-01-04",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-tokyo-dome",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260104_wk/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260104_wk/",
+      "title": "【他団体参戦】WRESTLE KINGDOM 20 in 東京ドーム | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

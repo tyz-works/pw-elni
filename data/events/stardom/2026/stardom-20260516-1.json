@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260516-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】アジャコング自主興行",
+  "series": null,
+  "date": "2026-05-16",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "豊崎美らSUNビーチ多目的大広場",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260516_aja/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260516_aja/",
+      "title": "【他団体参戦】アジャコング自主興行 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

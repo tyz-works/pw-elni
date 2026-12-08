@@ -30,7 +30,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 15,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 358
+      },
       "confirmed": true,
       "notes": null
     },
@@ -98,7 +103,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 459
+      },
       "confirmed": true,
       "notes": null
     },
@@ -126,7 +136,12 @@
       ],
       "titleName": "世界タッグ王座",
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "knockout",
+        "finishMoveSlug": null,
+        "durationSeconds": 463
+      },
       "confirmed": true,
       "notes": null
     },
@@ -152,7 +167,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 569
+      },
       "confirmed": true,
       "notes": null
     },
@@ -180,7 +200,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "kubi-gatame",
+        "durationSeconds": 1038
+      },
       "confirmed": true,
       "notes": null
     },
@@ -206,7 +231,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "firebird-splash",
+        "durationSeconds": 1432
+      },
       "confirmed": true,
       "notes": null
     }

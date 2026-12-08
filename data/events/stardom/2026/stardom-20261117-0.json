@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261117-0",
+  "promotionSlug": "stardom",
+  "name": "【海外遠征】CMLL＆新日本プロレス「Lucha Kingdom」",
+  "series": null,
+  "date": "2026-11-17",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "mexico-city-arena-mexico",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261117_cmll/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261117_cmll/",
+      "title": "【海外遠征】CMLL＆新日本プロレス「Lucha Kingdom」 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

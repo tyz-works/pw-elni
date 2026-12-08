@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260321-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】ショーンキャプチャー",
+  "series": null,
+  "date": "2026-03-21",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "島根・益田市民体育館",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260321_shimane/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260321_shimane/",
+      "title": "【他団体参戦】ショーンキャプチャー | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

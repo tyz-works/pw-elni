@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260712-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体】仙女ゼビオアリーナ",
+  "series": null,
+  "date": "2026-07-12",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "ゼビオアリーナ仙台",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260712_senjo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260712_senjo/",
+      "title": "【他団体】仙女ゼビオアリーナ | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

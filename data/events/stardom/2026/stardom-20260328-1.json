@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260328-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】hotシュシュ",
+  "series": null,
+  "date": "2026-03-28",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260328_hot/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260328_hot/",
+      "title": "【他団体参戦】hotシュシュ | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
