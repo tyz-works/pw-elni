@@ -6,8 +6,7 @@
   "date": "2026-06-07",
   "doorsOpen": "16:15",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "山形国際交流プラザ 山形ビッグウイング",
+  "venueSlug": "yamagata-big-wing",
   "attendance": 550,
   "confirmed": true,
   "matches": [

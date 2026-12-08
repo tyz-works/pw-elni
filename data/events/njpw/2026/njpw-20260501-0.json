@@ -6,8 +6,7 @@
   "date": "2026-05-01",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "鹿児島・ビーラインスポーツパーク姶良（姶良市総合運動公園体育館）",
+  "venueSlug": "aira-beeline-sports-park",
   "attendance": 1311,
   "confirmed": true,
   "matches": [
@@ -42,9 +41,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "toru-yano"
           ],
           "teamName": null
@@ -80,9 +77,7 @@
           "wrestlerIds": [
             "yoshinobu-kanemaru",
             "yujiro-takahashi",
-            {
-              "name": "チェーズ・オーエンズ"
-            }
+            "chase-owens"
           ],
           "teamName": null
         }
@@ -184,9 +179,7 @@
           "wrestlerIds": [
             "dick-togo",
             "sho",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null

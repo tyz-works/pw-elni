@@ -6,8 +6,7 @@
   "date": "2026-04-24",
   "doorsOpen": "18:00",
   "bellTime": "19:00",
-  "venueSlug": null,
-  "venueName": "愛媛・テクスポート今治",
+  "venueSlug": "imabari-texport",
   "attendance": 738,
   "confirmed": true,
   "matches": [
@@ -19,9 +18,7 @@
         {
           "wrestlerIds": [
             "taisei-nakahara",
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "togi-makabe"
           ],
           "teamName": null
@@ -100,9 +97,7 @@
             "yoshinobu-kanemaru",
             "sho",
             "douki",
-            {
-              "name": "チェーズ・オーエンズ"
-            }
+            "chase-owens"
           ],
           "teamName": null
         }
@@ -204,9 +199,7 @@
         {
           "wrestlerIds": [
             "yujiro-takahashi",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null

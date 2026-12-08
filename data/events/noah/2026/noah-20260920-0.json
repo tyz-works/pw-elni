@@ -26,12 +26,8 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "hayata",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -55,9 +51,7 @@
         {
           "wrestlerIds": [
             "kouga",
-            {
-              "name": "タイタス・アレクサンダー"
-            },
+            "titus-alexander",
             "hiroya-namiki"
           ],
           "teamName": null
@@ -157,9 +151,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェン"
-            }
+            "chen"
           ],
           "teamName": null
         }

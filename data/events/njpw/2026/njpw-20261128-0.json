@@ -71,12 +71,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "小畑 詩音"
-            },
-            {
-              "name": "アレックス・ゼイン"
-            },
+            "shion-obata",
+            "alex-zayne",
             {
               "name": "ランス・アーチャー"
             }
@@ -206,12 +202,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェーズ・オーエンズ"
-            },
-            {
-              "name": "ドン・ファレ"
-            }
+            "chase-owens",
+            "don-fale"
           ],
           "teamName": null
         }

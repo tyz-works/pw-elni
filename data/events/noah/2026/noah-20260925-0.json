@@ -20,9 +20,7 @@
             "naomichi-marufuji",
             "kenoh",
             "kouga",
-            {
-              "name": "タイタス・アレクサンダー"
-            },
+            "titus-alexander",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -31,9 +29,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
+            "hayata",
             "black-mensore",
             "hiroya-namiki"
           ],
@@ -91,9 +87,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "チェン"
-            }
+            "chen"
           ],
           "teamName": null
         },

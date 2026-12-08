@@ -17,21 +17,15 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "eita",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -56,9 +50,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -68,9 +60,7 @@
               "name": "ダガ"
             },
             "daiki-odashima",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -138,9 +128,7 @@
             "atsushi-kotoge",
             "muhammad-yone",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         }
@@ -177,9 +165,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         }
@@ -234,12 +220,8 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "マーク・トゥリュー"
-            },
-            {
-              "name": "キーロン・レイシー"
-            }
+            "mark-trew",
+            "kieron-lacey"
           ],
           "teamName": null
         },

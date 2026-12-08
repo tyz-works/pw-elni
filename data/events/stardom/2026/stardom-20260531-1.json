@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260531-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】AEW Collision",
+  "series": null,
+  "date": "2026-05-31",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260531_aew/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260531_aew/",
+      "title": "【他団体参戦】AEW Collision | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

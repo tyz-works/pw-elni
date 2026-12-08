@@ -6,8 +6,7 @@
   "date": "2026-07-11",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "静岡・島田市総合スポーツセンター サブアリーナ",
+  "venueSlug": "shimada-sports-center-sub-arena",
   "attendance": 412,
   "confirmed": true,
   "matches": [
@@ -56,12 +55,8 @@
         {
           "wrestlerIds": [
             "super-crazy",
-            {
-              "name": "稲畑勝巳"
-            },
-            {
-              "name": "髙橋碧"
-            }
+            "katsumi-inahata",
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -85,21 +80,15 @@
         {
           "wrestlerIds": [
             "naomichi-marufuji",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "kenoh",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -152,9 +141,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
+            "eita",
             "daiki-odashima"
           ],
           "teamName": null
@@ -220,9 +207,7 @@
           "wrestlerIds": [
             "shane-haste",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },

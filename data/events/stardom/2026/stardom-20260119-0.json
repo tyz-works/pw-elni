@@ -6,8 +6,7 @@
   "date": "2026-01-19",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "高松シンボルタワー 1F展示場",
+  "venueSlug": "takamatsu-symbol-tower",
   "attendance": 440,
   "confirmed": true,
   "matches": [
@@ -185,9 +184,7 @@
           "wrestlerIds": [
             "saya-iida",
             "bea-priestley",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "yuria-hime"
           ],
           "teamName": null

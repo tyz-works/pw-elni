@@ -6,8 +6,7 @@
   "date": "2026-09-26",
   "doorsOpen": "14:00",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "青森・八戸ユートリー1階多目的大ホール",
+  "venueSlug": "hachinohe-utori",
   "attendance": 519,
   "confirmed": true,
   "matches": [
@@ -28,12 +27,8 @@
         {
           "wrestlerIds": [
             "shane-haste",
-            {
-              "name": "HAYATA"
-            },
-            {
-              "name": "チェン"
-            },
+            "hayata",
+            "chen",
             "hiroya-namiki"
           ],
           "teamName": null
@@ -96,9 +91,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         }

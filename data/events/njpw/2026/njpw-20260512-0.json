@@ -58,9 +58,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "髙橋 碧"
-            },
+            "midori-takahashi",
             {
               "name": "梅 紅陽"
             },
@@ -94,9 +92,7 @@
             {
               "name": "川上 翔大"
             },
-            {
-              "name": "稲畑 勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         },

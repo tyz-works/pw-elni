@@ -6,8 +6,7 @@
   "date": "2026-01-25",
   "doorsOpen": "12:30",
   "bellTime": "14:00",
-  "venueSlug": null,
-  "venueName": "広島・BOAT RACE宮島 イベントホール",
+  "venueSlug": "hiroshima-boatrace-miyajima-event-hall",
   "attendance": 900,
   "confirmed": true,
   "matches": [
@@ -26,9 +25,7 @@
         {
           "wrestlerIds": [
             "tatsuya-matsumoto",
-            {
-              "name": "村島 克哉"
-            }
+            "katsuya-murashima"
           ],
           "teamName": null
         }

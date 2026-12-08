@@ -26,9 +26,7 @@
         {
           "wrestlerIds": [
             "yoshinobu-kanemaru",
-            {
-              "name": "チェーズ・オーエンズ"
-            },
+            "chase-owens",
             "yujiro-takahashi"
           ],
           "teamName": null
@@ -61,9 +59,7 @@
         {
           "wrestlerIds": [
             "dick-togo",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null
@@ -155,9 +151,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "yuya-uemura"
           ],
           "teamName": null

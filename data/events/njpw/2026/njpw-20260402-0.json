@@ -86,9 +86,7 @@
         {
           "wrestlerIds": [
             "master-wato",
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "togi-makabe"
           ],
           "teamName": null
@@ -123,12 +121,8 @@
         {
           "wrestlerIds": [
             "yoshinobu-kanemaru",
-            {
-              "name": "ドン・ファレ"
-            },
-            {
-              "name": "チェーズ・オーエンズ"
-            },
+            "don-fale",
+            "chase-owens",
             "yujiro-takahashi",
             "ren-narita"
           ],

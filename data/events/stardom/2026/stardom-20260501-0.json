@@ -6,8 +6,7 @@
   "date": "2026-05-01",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "香川・高松シンボルタワー 1F展示場",
+  "venueSlug": "takamatsu-symbol-tower",
   "attendance": 444,
   "confirmed": true,
   "matches": [
@@ -190,9 +189,7 @@
             "syuri",
             "hanan",
             "saya-iida",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "maika"
           ],
           "teamName": null

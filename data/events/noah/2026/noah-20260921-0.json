@@ -6,8 +6,7 @@
   "date": "2026-09-21",
   "doorsOpen": "15:00",
   "bellTime": "16:00",
-  "venueSlug": null,
-  "venueName": "徳島・とくぎんトモニアリーナ(徳島市立体育館)",
+  "venueSlug": "tokushima-tokugin-tomoni-arena",
   "attendance": 854,
   "confirmed": true,
   "matches": [
@@ -26,9 +25,7 @@
         {
           "wrestlerIds": [
             "shane-haste",
-            {
-              "name": "チェン"
-            }
+            "chen"
           ],
           "teamName": null
         }
@@ -52,9 +49,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -119,9 +114,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         },

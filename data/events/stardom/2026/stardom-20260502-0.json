@@ -6,8 +6,7 @@
   "date": "2026-05-02",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "高知・セリーズ（CHRES）体育館",
+  "venueSlug": "kochi-chres-series-gymnasium",
   "attendance": 424,
   "confirmed": true,
   "matches": [
@@ -218,9 +217,7 @@
           "wrestlerIds": [
             "hanan",
             "saya-iida",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "natsupoi",
             "saori-anou",
             "maika",

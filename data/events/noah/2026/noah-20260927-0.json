@@ -81,9 +81,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         }
@@ -271,9 +269,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェン"
-            }
+            "chen"
           ],
           "teamName": null
         }

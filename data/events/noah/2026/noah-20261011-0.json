@@ -6,8 +6,7 @@
   "date": "2026-10-11",
   "doorsOpen": "16:15",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "高知・CHRESセリーズ",
+  "venueSlug": "kochi-chres-series-gymnasium",
   "attendance": 473,
   "confirmed": true,
   "matches": [
@@ -152,9 +151,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }

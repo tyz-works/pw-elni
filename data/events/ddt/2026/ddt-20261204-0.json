@@ -6,8 +6,7 @@
   "date": "2026-12-04",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "東京・浅草・六区ブロードウェイ商店街",
+  "venueSlug": "tokyo-asakusa-rokku-broadway",
   "attendance": null,
   "confirmed": true,
   "matches": [

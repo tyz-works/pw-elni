@@ -101,9 +101,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             {
               "name": "ダニー・ドゥガン"
             }
@@ -129,9 +127,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "愚零闘咲夜"
-            },
+            "great-sakuya",
             {
               "name": "ZONES"
             },
@@ -143,9 +139,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "高瀬みゆき"
-            },
+            "takase-miyuki",
             {
               "name": "桃野美桜"
             },
@@ -175,9 +169,7 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         },
@@ -219,9 +211,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            },
+            "hayata",
             {
               "name": "MAZADA"
             },

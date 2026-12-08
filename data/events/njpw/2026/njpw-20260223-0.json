@@ -6,8 +6,7 @@
   "date": "2026-02-23",
   "doorsOpen": "15:30",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "愛知・愛知県武道館",
+  "venueSlug": "aichi-prefectural-budokan",
   "attendance": 1287,
   "confirmed": true,
   "matches": [
@@ -47,6 +46,111 @@
       "notes": null
     },
     {
+      "order": 2,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shoma-kato",
+            "master-wato",
+            "ryusuke-taguchi",
+            "okumura",
+            "satoshi-kojima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daiki-nagai",
+            {
+              "name": "BONE SOLDIER Jr."
+            },
+            "shingo-takagi",
+            {
+              "name": "フィリップ・マーロウ・ジュニア"
+            },
+            "titan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 736
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "スティグマ"
+            },
+            "templario"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "black-tiger-cmll",
+            "ultimo-guerrero"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 920
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "アトランティス"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "tiger-mask"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 10,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "time-limit-draw",
+        "finishMoveSlug": null,
+        "durationSeconds": 600
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
       "order": 5,
       "segment": "card",
       "matchType": "six-man-tag",
@@ -56,9 +160,7 @@
             {
               "name": "バリエンテ・ジュニア"
             },
-            {
-              "name": "アトランティス・ジュニア"
-            },
+            "atlantis-jr",
             "mascara-dorada"
           ],
           "teamName": null

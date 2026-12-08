@@ -6,8 +6,7 @@
   "date": "2026-01-24",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "静岡・清水マリンビル",
+  "venueSlug": "shizuoka-shimizu-marine-building",
   "attendance": 292,
   "confirmed": true,
   "matches": [
@@ -18,21 +17,15 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "大原はじめ"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "hajime-ohara",
+            "katsumi-inahata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "yuto-koyanagi",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -91,17 +84,13 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -134,9 +123,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro"
           ],
           "teamName": null

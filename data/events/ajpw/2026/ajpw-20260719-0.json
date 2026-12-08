@@ -160,7 +160,12 @@
       ],
       "titleName": "アジアタッグ王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1460
+      },
       "confirmed": true,
       "notes": null
     },
@@ -186,7 +191,12 @@
       ],
       "titleName": "世界タッグ王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1140
+      },
       "confirmed": true,
       "notes": null
     }

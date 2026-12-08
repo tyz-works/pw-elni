@@ -21,21 +21,15 @@
             {
               "name": "スタリオン・ロジャース"
             },
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "kenoh",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }
@@ -61,9 +55,7 @@
             "daiki-odashima",
             "yuto-koyanagi",
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -95,21 +87,15 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
+            "eita",
             "super-crazy"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "hayata",
+            "katsumi-inahata"
           ],
           "teamName": null
         }

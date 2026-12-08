@@ -6,8 +6,7 @@
   "date": "2026-04-26",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "神奈川・横浜アリーナ",
+  "venueSlug": "yokohama-arena",
   "attendance": 8015,
   "confirmed": true,
   "matches": [
@@ -84,9 +83,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "向後桃"
-            }
+            "momo-kohgo"
           ],
           "teamName": null
         },

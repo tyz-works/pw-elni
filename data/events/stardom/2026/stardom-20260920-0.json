@@ -6,8 +6,7 @@
   "date": "2026-09-20",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "広島県立ふくやま産業交流館ビッグ・ローズ Aホール",
+  "venueSlug": "fukuyama-big-rose",
   "attendance": 758,
   "confirmed": true,
   "matches": [

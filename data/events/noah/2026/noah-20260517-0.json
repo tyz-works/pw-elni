@@ -6,8 +6,7 @@
   "date": "2026-05-17",
   "doorsOpen": "14:00",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "愛知・Lives NAGOYA",
+  "venueSlug": "aichi-lives-nagoya",
   "attendance": 360,
   "confirmed": true,
   "matches": [
@@ -49,23 +48,15 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "hayata",
+            "katsumi-inahata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            },
+            "kid-lykos-1",
+            "kid-lykos-2",
             "hi69",
             "black-mensore"
           ],
@@ -91,12 +82,8 @@
         {
           "wrestlerIds": [
             "muhammad-yone",
-            {
-              "name": "AMAKUSA"
-            },
-            {
-              "name": "髙橋碧"
-            }
+            "amakusa",
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -134,9 +121,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "atsushi-kotoge"
           ],
           "teamName": null
@@ -197,9 +182,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         }

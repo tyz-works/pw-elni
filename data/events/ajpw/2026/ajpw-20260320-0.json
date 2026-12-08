@@ -93,7 +93,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 780
+      },
       "confirmed": true,
       "notes": null
     },
@@ -189,7 +194,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 819
+      },
       "confirmed": true,
       "notes": null
     },
@@ -246,7 +256,12 @@
       ],
       "titleName": "三冠ヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1395
+      },
       "confirmed": true,
       "notes": null
     }

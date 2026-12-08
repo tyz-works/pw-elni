@@ -6,8 +6,7 @@
   "date": "2026-06-14",
   "doorsOpen": "14:30",
   "bellTime": "16:00",
-  "venueSlug": null,
-  "venueName": "大阪・大阪城ホール",
+  "venueSlug": "osaka-osaka-jo-hall",
   "attendance": 6890,
   "confirmed": true,
   "matches": [

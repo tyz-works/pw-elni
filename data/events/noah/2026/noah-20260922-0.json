@@ -6,8 +6,7 @@
   "date": "2026-09-22",
   "doorsOpen": "17:00",
   "bellTime": "18:00",
-  "venueSlug": null,
-  "venueName": "静岡・アクトシティ浜松 展示イベントホール",
+  "venueSlug": "hamamatsu-act-city",
   "attendance": 496,
   "confirmed": true,
   "matches": [
@@ -20,9 +19,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -94,9 +91,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "muhammad-yone",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -154,9 +149,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェン"
-            }
+            "chen"
           ],
           "teamName": null
         }

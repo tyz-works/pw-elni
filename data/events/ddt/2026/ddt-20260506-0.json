@@ -6,8 +6,7 @@
   "date": "2026-05-06",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "東京・BOAT RACE 多摩川",
+  "venueSlug": "tokyo-boatrace-tamagawa",
   "attendance": null,
   "confirmed": true,
   "matches": [

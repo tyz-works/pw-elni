@@ -6,8 +6,7 @@
   "date": "2026-01-28",
   "doorsOpen": "18:00",
   "bellTime": "19:00",
-  "venueSlug": null,
-  "venueName": "青森・伊藤鉱業アリーナつがる（つがる市総合体育館）",
+  "venueSlug": "aomori-tsugaru-general-gymnasium",
   "attendance": 987,
   "confirmed": true,
   "matches": [
@@ -165,9 +164,7 @@
           "wrestlerIds": [
             "ryusuke-taguchi",
             "tiger-mask",
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "toru-yano",
             "wolf-aron"
           ],
@@ -175,9 +172,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "村島 克哉"
-            },
+            "katsuya-murashima",
             "shoma-kato",
             "master-wato",
             "yoh",

@@ -6,8 +6,7 @@
   "date": "2026-04-19",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "鹿児島・志布志市「うなぎの駅」特設会場",
+  "venueSlug": "shibushi-unagi-no-eki",
   "attendance": null,
   "confirmed": true,
   "matches": [

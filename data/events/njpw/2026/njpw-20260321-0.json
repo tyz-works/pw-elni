@@ -11,6 +11,35 @@
   "confirmed": true,
   "matches": [
     {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "konosuke-takeshita"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yujiro-takahashi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 490
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
       "order": 2,
       "segment": "card",
       "matchType": "six-man-tag",
@@ -83,9 +112,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "shota-umino"
           ],
           "teamName": null
@@ -158,9 +185,7 @@
         {
           "wrestlerIds": [
             "dick-togo",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null

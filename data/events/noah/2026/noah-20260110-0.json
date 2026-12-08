@@ -6,8 +6,7 @@
   "date": "2026-01-10",
   "doorsOpen": "13:00",
   "bellTime": "14:00",
-  "venueSlug": null,
-  "venueName": "宮城・白石市文化体育活動センター ホワイトキューブ",
+  "venueSlug": "shiroishi-culture-sports-center-white-cube",
   "attendance": 422,
   "confirmed": true,
   "matches": [
@@ -26,9 +25,7 @@
         {
           "wrestlerIds": [
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -51,9 +48,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -92,9 +87,7 @@
         {
           "wrestlerIds": [
             "atsushi-kotoge",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         }
@@ -118,9 +111,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro",
             "kai-fujimura"
           ],
@@ -170,9 +161,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "kenoh",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -198,9 +187,7 @@
             "kenta",
             "tetsuya-endo",
             "ulka-sasaki",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },

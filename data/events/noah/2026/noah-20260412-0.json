@@ -6,8 +6,7 @@
   "date": "2026-04-12",
   "doorsOpen": "14:30",
   "bellTime": "16:00",
-  "venueSlug": null,
-  "venueName": "愛知・名古屋金城ふ頭アリーナ",
+  "venueSlug": "nagoya-kinjo-wharf-arena",
   "attendance": 1280,
   "confirmed": true,
   "matches": [
@@ -18,13 +17,9 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "大原はじめ"
-            },
+            "hajime-ohara",
             "daiki-odashima",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -55,9 +50,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
+            "eita",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -125,21 +118,15 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "kenoh",
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "hayata",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -163,9 +150,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         },
@@ -202,12 +187,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }

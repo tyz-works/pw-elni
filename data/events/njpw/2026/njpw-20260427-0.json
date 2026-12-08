@@ -6,8 +6,7 @@
   "date": "2026-04-27",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "山口・バタフライアリーナ（柳井市体育館）",
+  "venueSlug": "yanai-butterfly-arena",
   "attendance": 680,
   "confirmed": true,
   "matches": [
@@ -47,9 +46,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "togi-makabe"
           ],
           "teamName": null
@@ -90,9 +87,7 @@
           "wrestlerIds": [
             "sho",
             "yujiro-takahashi",
-            {
-              "name": "チェーズ・オーエンズ"
-            }
+            "chase-owens"
           ],
           "teamName": null
         }
@@ -194,9 +189,7 @@
           "wrestlerIds": [
             "yoshinobu-kanemaru",
             "douki",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null

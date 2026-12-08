@@ -53,9 +53,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -90,9 +88,7 @@
           "wrestlerIds": [
             "yoshiki-inamura",
             "kazuyuki-fujita",
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -118,9 +114,7 @@
           "wrestlerIds": [
             "kenta",
             "shane-haste",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -160,12 +154,8 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }
@@ -223,9 +213,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }
@@ -279,9 +267,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         },

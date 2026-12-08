@@ -6,8 +6,7 @@
   "date": "2026-10-04",
   "doorsOpen": "13:30",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "東京・国立代々木競技場第2体育館",
+  "venueSlug": "tokyo-yoyogi-national-gymnasium-2",
   "attendance": 2077,
   "confirmed": true,
   "matches": [
@@ -50,18 +49,14 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "チェン"
-            }
+            "chen"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "kazuyuki-fujita",
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         }
@@ -184,9 +179,7 @@
         {
           "wrestlerIds": [
             "naomichi-marufuji",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },

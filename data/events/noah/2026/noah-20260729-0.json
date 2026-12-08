@@ -6,8 +6,7 @@
   "date": "2026-07-29",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "神奈川・保土ヶ谷公会堂",
+  "venueSlug": "yokohama-hodogaya-public-hall",
   "attendance": 387,
   "confirmed": true,
   "matches": [
@@ -47,15 +46,9 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            },
-            {
-              "name": "稲畑勝巳"
-            },
+            "kid-lykos-1",
+            "kid-lykos-2",
+            "katsumi-inahata",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -119,9 +112,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -186,9 +177,7 @@
         {
           "wrestlerIds": [
             "kenoh",
-            {
-              "name": "Eita"
-            },
+            "eita",
             "daiki-odashima"
           ],
           "teamName": null
@@ -221,9 +210,7 @@
         {
           "wrestlerIds": [
             "naomichi-marufuji",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -232,9 +219,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }

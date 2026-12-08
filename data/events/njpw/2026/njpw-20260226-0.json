@@ -77,6 +77,72 @@
       "notes": null
     },
     {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tiger-mask",
+            "okumura",
+            "satoshi-kojima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yoshinobu-kanemaru",
+            "yujiro-takahashi",
+            "black-tiger-cmll"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 435
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "zane-jay",
+            "templario"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "ハツラツ・ゲレーロ"
+            },
+            "ultimo-guerrero"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 693
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
       "order": 5,
       "segment": "card",
       "matchType": "six-man-tag",
@@ -122,9 +188,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "アトランティス・ジュニア"
-            }
+            "atlantis-jr"
           ],
           "teamName": null
         },

@@ -46,18 +46,14 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
+            "eita",
             "yuto-koyanagi"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -81,20 +77,14 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            }
+            "karl-anderson",
+            "doc-gallows"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            },
+            "hayata",
             "super-crazy"
           ],
           "teamName": null
@@ -128,9 +118,7 @@
           "wrestlerIds": [
             "atsushi-kotoge",
             "daiki-odashima",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -155,12 +143,8 @@
           "wrestlerIds": [
             "kaito-kiyomiya",
             "alejandro",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         },
@@ -200,9 +184,7 @@
         {
           "wrestlerIds": [
             "kenta",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }

@@ -6,8 +6,7 @@
   "date": "2026-07-18",
   "doorsOpen": "14:00",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "大阪・インテックス大阪 5号館",
+  "venueSlug": "osaka-intex-osaka-hall-5",
   "attendance": 2088,
   "confirmed": true,
   "matches": [
@@ -21,22 +20,16 @@
             "atsushi-kotoge",
             "muhammad-yone",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "yuto-koyanagi",
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -60,9 +53,7 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -180,25 +171,19 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            }
+            "kid-lykos-1"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-2"
           ],
           "teamName": null
         }
@@ -250,9 +235,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         },

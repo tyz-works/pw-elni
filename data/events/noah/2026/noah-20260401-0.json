@@ -18,12 +18,8 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "hayata",
+            "katsumi-inahata"
           ],
           "teamName": null
         },
@@ -31,9 +27,7 @@
           "wrestlerIds": [
             "atsushi-kotoge",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         }
@@ -93,9 +87,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "dragon-bane",
-            {
-              "name": "Eita"
-            },
+            "eita",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -103,13 +95,9 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -161,9 +149,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },

@@ -6,8 +6,7 @@
   "date": "2026-02-21",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "エディオンアリーナ大阪 第２競技場",
+  "venueSlug": "osaka-edion-arena-osaka",
   "attendance": 673,
   "confirmed": true,
   "matches": [
@@ -52,9 +51,7 @@
         {
           "wrestlerIds": [
             "hanan",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "yuria-hime"
           ],
           "teamName": null
@@ -171,9 +168,7 @@
             {
               "name": "ハイビスカスみぃ"
             },
-            {
-              "name": "高瀬みゆき"
-            },
+            "takase-miyuki",
             {
               "name": "シン・広田・葛飾さくら"
             }
@@ -214,9 +209,7 @@
             {
               "name": "ハイビスカスみぃ"
             },
-            {
-              "name": "高瀬みゆき"
-            },
+            "takase-miyuki",
             {
               "name": "シン・広田・葛飾さくら"
             }

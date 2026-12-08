@@ -6,8 +6,7 @@
   "date": "2026-12-12",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "鳥取・米子コンベンションセンターBIG SHIP",
+  "venueSlug": "yonago-convention-center-big-ship",
   "attendance": null,
   "confirmed": true,
   "matches": [
@@ -155,12 +154,8 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }

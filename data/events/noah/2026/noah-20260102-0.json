@@ -19,9 +19,7 @@
           "wrestlerIds": [
             "shuhei-taniguchi",
             "atsushi-kotoge",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },
@@ -29,9 +27,7 @@
           "wrestlerIds": [
             "yuto-koyanagi",
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -62,9 +58,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro",
             "kai-fujimura"
           ],
@@ -92,9 +86,7 @@
             "kenta",
             "ulka-sasaki",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -104,9 +96,7 @@
               "name": "ジャック・モリス"
             },
             "muhammad-yone",
-            {
-              "name": "Eita"
-            },
+            "eita",
             "hi69"
           ],
           "teamName": null
@@ -136,9 +126,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -162,9 +150,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "junta-miyawaki"
           ],
           "teamName": null
@@ -207,12 +193,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            }
+            "karl-anderson",
+            "doc-gallows"
           ],
           "teamName": null
         }

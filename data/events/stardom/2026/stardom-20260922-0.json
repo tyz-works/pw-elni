@@ -6,8 +6,7 @@
   "date": "2026-09-22",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "アクロス福岡 イベントホール",
+  "venueSlug": "fukuoka-acros-fukuoka",
   "attendance": 675,
   "confirmed": true,
   "matches": [

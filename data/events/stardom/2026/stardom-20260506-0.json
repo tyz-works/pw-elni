@@ -6,8 +6,7 @@
   "date": "2026-05-06",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "福岡・アクロス福岡",
+  "venueSlug": "fukuoka-acros-fukuoka",
   "attendance": 672,
   "confirmed": true,
   "matches": [
@@ -208,9 +207,7 @@
           "wrestlerIds": [
             "hanan",
             "saya-iida",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "ami-sohrei",
             "lady-c"
           ],

@@ -6,8 +6,7 @@
   "date": "2026-08-26",
   "doorsOpen": "17:45",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "広島産業会館 東展示館",
+  "venueSlug": "hiroshima-sangyo-kaikan",
   "attendance": 418,
   "confirmed": true,
   "matches": [

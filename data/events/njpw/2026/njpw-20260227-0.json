@@ -110,6 +110,41 @@
       "notes": null
     },
     {
+      "order": 4,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ryusuke-taguchi",
+            "atlantis-jr",
+            {
+              "name": "アトランティス"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "okumura",
+            "satoshi-kojima",
+            "hechicero"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 628
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
       "order": 5,
       "segment": "card",
       "matchType": "six-man-tag",
@@ -161,9 +196,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "ウルティモ・ゲレーロ"
-            }
+            "ultimo-guerrero"
           ],
           "teamName": null
         }
@@ -175,6 +208,35 @@
         "decision": "pinfall",
         "finishMoveSlug": null,
         "durationSeconds": 805
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "mistico"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "soberano-jr"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 60,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 1540
       },
       "confirmed": true,
       "notes": null

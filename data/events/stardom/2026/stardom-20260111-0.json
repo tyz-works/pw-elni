@@ -29,9 +29,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "ボジラ"
-            },
+            "bozilla",
             "rina-yamashita",
             "itsuki-aoki",
             "akira-kurogane"
@@ -96,9 +94,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "向後桃"
-            }
+            "momo-kohgo"
           ],
           "teamName": null
         },

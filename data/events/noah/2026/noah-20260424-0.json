@@ -19,21 +19,15 @@
           "wrestlerIds": [
             "atsushi-kotoge",
             "muhammad-yone",
-            {
-              "name": "大原はじめ"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "hajime-ohara",
+            "katsumi-inahata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "manabu-soya",
-            {
-              "name": "Eita"
-            },
+            "eita",
             "super-crazy",
             "daiki-odashima"
           ],
@@ -59,21 +53,15 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
+            "hayata",
             "yuto-koyanagi"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            },
+            "kid-lykos-1",
+            "kid-lykos-2",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -97,9 +85,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -129,20 +115,14 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            }
+            "karl-anderson",
+            "doc-gallows"
           ],
           "teamName": null
         }
@@ -261,9 +241,7 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },

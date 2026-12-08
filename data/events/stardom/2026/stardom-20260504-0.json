@@ -6,8 +6,7 @@
   "date": "2026-05-04",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "熊本・熊本城ホール シビックホール",
+  "venueSlug": "kumamoto-jo-hall",
   "attendance": 538,
   "confirmed": true,
   "matches": [
@@ -122,9 +121,7 @@
         {
           "wrestlerIds": [
             "saya-iida",
-            {
-              "name": "向後桃"
-            }
+            "momo-kohgo"
           ],
           "teamName": null
         },

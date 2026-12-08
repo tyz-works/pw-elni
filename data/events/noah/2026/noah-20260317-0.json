@@ -6,8 +6,7 @@
   "date": "2026-03-17",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "神奈川・保土ヶ谷公会堂",
+  "venueSlug": "yokohama-hodogaya-public-hall",
   "attendance": 446,
   "confirmed": true,
   "matches": [
@@ -26,9 +25,7 @@
         {
           "wrestlerIds": [
             "daiki-odashima",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -57,9 +54,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },
@@ -119,9 +114,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "kenoh",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -129,9 +122,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }
@@ -155,9 +146,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro",
             "shuhei-taniguchi"
           ],
@@ -204,9 +193,7 @@
           "wrestlerIds": [
             "manabu-soya",
             "shuji-kondo",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "hiroto-tsuruya"
           ],
           "teamName": null

@@ -6,8 +6,7 @@
   "date": "2026-09-27",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "滋賀県立文化産業交流館イベントホール",
+  "venueSlug": "shiga-bunka-sangyo-koryukan",
   "attendance": 605,
   "confirmed": true,
   "matches": [

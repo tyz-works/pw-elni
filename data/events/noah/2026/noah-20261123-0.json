@@ -6,8 +6,7 @@
   "date": "2026-11-23",
   "doorsOpen": "16:30",
   "bellTime": "17:30",
-  "venueSlug": null,
-  "venueName": "新潟・万代島多目的広場大かま",
+  "venueSlug": "niigata-bandaijima-okama",
   "attendance": 768,
   "confirmed": true,
   "matches": [
@@ -130,12 +129,8 @@
           "wrestlerIds": [
             "yoshiki-inamura",
             "alejandro",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }

@@ -6,8 +6,7 @@
   "date": "2026-04-04",
   "doorsOpen": "13:00",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "東京・東京たま未来メッセ",
+  "venueSlug": "tokyo-tama-mirai-messe",
   "attendance": 439,
   "confirmed": true,
   "matches": [
@@ -20,12 +19,8 @@
           "wrestlerIds": [
             "dragon-bane",
             "alejandro",
-            {
-              "name": "晴斗希"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "harutoki",
+            "katsumi-inahata"
           ],
           "teamName": null
         },
@@ -34,9 +29,7 @@
             "atsushi-kotoge",
             "muhammad-yone",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         }
@@ -59,12 +52,8 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
-            {
-              "name": "Eita"
-            },
+            "amakusa",
+            "eita",
             "black-mensore"
           ],
           "teamName": null
@@ -97,9 +86,7 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -135,9 +122,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }

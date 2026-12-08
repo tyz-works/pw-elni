@@ -6,8 +6,7 @@
   "date": "2026-10-17",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "長野・長野アークス",
+  "venueSlug": "nagano-arcs",
   "attendance": 332,
   "confirmed": true,
   "matches": [
@@ -55,9 +54,7 @@
         {
           "wrestlerIds": [
             "kenta",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }
@@ -216,12 +213,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            },
+            "karl-anderson",
+            "doc-gallows",
             "dragon-bane"
           ],
           "teamName": null

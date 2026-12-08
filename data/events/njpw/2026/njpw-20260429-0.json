@@ -6,8 +6,7 @@
   "date": "2026-04-29",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "佐賀・SAGAアリーナ",
+  "venueSlug": "saga-saga-arena",
   "attendance": 1058,
   "confirmed": true,
   "matches": [
@@ -30,9 +29,7 @@
             "yoshinobu-kanemaru",
             "sho",
             "yujiro-takahashi",
-            {
-              "name": "チェーズ・オーエンズ"
-            }
+            "chase-owens"
           ],
           "teamName": null
         }
@@ -55,9 +52,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "toru-yano"
           ],
           "teamName": null
@@ -165,9 +160,7 @@
         {
           "wrestlerIds": [
             "dick-togo",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null

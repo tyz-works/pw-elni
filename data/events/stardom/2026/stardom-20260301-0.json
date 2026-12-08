@@ -6,8 +6,7 @@
   "date": "2026-03-01",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "愛知・刈谷市産業振興センター あいおいホール",
+  "venueSlug": "kariya-industrial-promotion-center-aioi-hall",
   "attendance": 758,
   "confirmed": true,
   "matches": [
@@ -181,9 +180,7 @@
           "wrestlerIds": [
             "hanan",
             "saya-iida",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "yuria-hime"
           ],
           "teamName": null

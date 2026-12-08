@@ -6,11 +6,40 @@
   "date": "2026-02-21",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "高知・CHRESセリーズ",
+  "venueSlug": "kochi-chres-series-gymnasium",
   "attendance": 800,
   "confirmed": true,
   "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "masatora-yasuda",
+            {
+              "name": "スティグマ"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shoma-kato",
+            {
+              "name": "イホ・デ・ストゥーカ・ジュニア"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
     {
       "order": 2,
       "segment": "card",
@@ -44,6 +73,34 @@
       "notes": null
     },
     {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tiger-mask",
+            "okumura",
+            "satoshi-kojima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yoshinobu-kanemaru",
+            "yujiro-takahashi",
+            "black-tiger-cmll"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
       "order": 4,
       "segment": "card",
       "matchType": "six-man-tag",
@@ -63,6 +120,34 @@
             "shingo-takagi",
             "yota-tsuji",
             "titan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "templario",
+            "atlantis-jr"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "アベルノ"
+            },
+            "ultimo-guerrero"
           ],
           "teamName": null
         }

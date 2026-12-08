@@ -18,20 +18,14 @@
         {
           "wrestlerIds": [
             "manabu-soya",
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "髙橋碧"
-            }
+            "eita",
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -60,9 +54,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         },
@@ -170,9 +162,7 @@
           "wrestlerIds": [
             "kenoh",
             "atsushi-kotoge",
-            {
-              "name": "大原はじめ"
-            },
+            "hajime-ohara",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -207,9 +197,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro"
           ],
           "teamName": null
@@ -235,9 +223,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },

@@ -30,9 +30,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "小畑 詩音"
-            },
+            "shion-obata",
             "satoshi-kojima",
             "shota-umino"
           ],
@@ -41,12 +39,8 @@
         {
           "wrestlerIds": [
             "yoshinobu-kanemaru",
-            {
-              "name": "チェーズ・オーエンズ"
-            },
-            {
-              "name": "ドン・ファレ"
-            }
+            "chase-owens",
+            "don-fale"
           ],
           "teamName": null
         }
@@ -206,9 +200,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "アレックス・ゼイン"
-            },
+            "alex-zayne",
             {
               "name": "ランス・アーチャー"
             }

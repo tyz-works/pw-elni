@@ -124,9 +124,7 @@
             "yoshinobu-kanemaru",
             "sho",
             "douki",
-            {
-              "name": "ドン・ファレ"
-            }
+            "don-fale"
           ],
           "teamName": null
         }
@@ -190,9 +188,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェーズ・オーエンズ"
-            },
+            "chase-owens",
             "yujiro-takahashi",
             "ren-narita"
           ],

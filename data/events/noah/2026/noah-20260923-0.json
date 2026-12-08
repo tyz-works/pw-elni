@@ -28,9 +28,7 @@
           "wrestlerIds": [
             "yoshiki-inamura",
             "yuki-iino",
-            {
-              "name": "チェン"
-            },
+            "chen",
             "atsushi-kotoge"
           ],
           "teamName": null
@@ -97,9 +95,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "shane-haste",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }
@@ -128,9 +124,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         }

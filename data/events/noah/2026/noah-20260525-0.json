@@ -92,9 +92,7 @@
         {
           "wrestlerIds": [
             "kenoh",
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },
@@ -155,12 +153,8 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            },
-            {
-              "name": "HAYATA"
-            }
+            "titus-alexander",
+            "hayata"
           ],
           "teamName": null
         },
@@ -194,9 +188,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "田中将斗"
-            }
+            "masato-tanaka"
           ],
           "teamName": null
         },

@@ -6,8 +6,7 @@
   "date": "2026-07-04",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "愛媛・テクスポート今治",
+  "venueSlug": "imabari-texport",
   "attendance": 485,
   "confirmed": true,
   "matches": [

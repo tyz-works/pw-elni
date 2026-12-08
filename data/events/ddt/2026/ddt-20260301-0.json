@@ -6,8 +6,7 @@
   "date": "2026-03-01",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "福島・ならはスカイアリーナ",
+  "venueSlug": "naraha-sky-arena",
   "attendance": null,
   "confirmed": true,
   "matches": [
@@ -92,9 +91,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "ゴージャス松野"
-            }
+            "gorgeous-matsuno"
           ],
           "teamName": null
         }
@@ -129,9 +126,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "ゴージャス松野"
-            }
+            "gorgeous-matsuno"
           ],
           "teamName": null
         }

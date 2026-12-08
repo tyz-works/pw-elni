@@ -20,6 +20,11 @@
       "url": "https://www.njpw.co.jp/tournament/card/669694",
       "title": "ナッツRV Presents WORLD TAG LEAGUE 2026 | njpw",
       "retrievedAt": "2026-12-08"
+    },
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/669694",
+      "title": "ナッツRV Presents WORLD TAG LEAGUE 2026 | njpw",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
@@ -47,14 +52,19 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 431
+      },
       "confirmed": true,
       "notes": null
     },
     {
       "order": 2,
       "segment": "card",
-      "matchType": "multi-man",
+      "matchType": "six-man-tag",
       "sides": [
         {
           "wrestlerIds": [
@@ -66,6 +76,7 @@
         },
         {
           "wrestlerIds": [
+            "axe-wang",
             "taichi",
             "zack-sabre-jr"
           ],
@@ -74,7 +85,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 513
+      },
       "confirmed": true,
       "notes": null
     },
@@ -94,19 +110,20 @@
         {
           "wrestlerIds": [
             "yoshinobu-kanemaru",
-            {
-              "name": "チェーズ・オーエンズ"
-            },
-            {
-              "name": "ドン・ファレ"
-            }
+            "chase-owens",
+            "don-fale"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 494
+      },
       "confirmed": true,
       "notes": null
     },
@@ -134,7 +151,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 485
+      },
       "confirmed": true,
       "notes": null
     },
@@ -160,14 +182,19 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": "front-necklock",
+        "durationSeconds": 566
+      },
       "confirmed": true,
       "notes": null
     },
     {
       "order": 6,
       "segment": "card",
-      "matchType": "multi-man",
+      "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
@@ -178,8 +205,9 @@
         },
         {
           "wrestlerIds": [
+            "alex-zayne",
             {
-              "name": "アレックス・ゼイン"
+              "name": "ランス・アーチャー"
             }
           ],
           "teamName": null
@@ -187,7 +215,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 643
+      },
       "confirmed": true,
       "notes": null
     },
@@ -213,7 +246,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 754
+      },
       "confirmed": true,
       "notes": null
     },
@@ -239,7 +277,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1076
+      },
       "confirmed": true,
       "notes": null
     }

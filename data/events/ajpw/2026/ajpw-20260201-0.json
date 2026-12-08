@@ -6,8 +6,7 @@
   "date": "2026-02-01",
   "doorsOpen": "13:00",
   "bellTime": "14:00",
-  "venueSlug": null,
-  "venueName": "沖縄県立武道館",
+  "venueSlug": "okinawa-prefectural-budokan",
   "attendance": 2036,
   "confirmed": true,
   "matches": [

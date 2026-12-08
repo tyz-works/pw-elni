@@ -17,9 +17,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },
@@ -87,9 +85,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "愚零闘咲夜"
-            },
+            "great-sakuya",
             {
               "name": "アリビア・ローズ"
             }
@@ -137,17 +133,13 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },

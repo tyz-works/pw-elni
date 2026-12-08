@@ -6,8 +6,7 @@
   "date": "2026-09-15",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "熊本・熊本城ホールシビックホール",
+  "venueSlug": "kumamoto-jo-hall",
   "attendance": 590,
   "confirmed": true,
   "matches": [
@@ -20,18 +19,14 @@
           "wrestlerIds": [
             "kaito-kiyomiya",
             "shane-haste",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "チェン"
-            },
+            "chen",
             "black-mensore"
           ],
           "teamName": null
@@ -93,9 +88,7 @@
         {
           "wrestlerIds": [
             "muhammad-yone",
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -119,9 +112,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         },

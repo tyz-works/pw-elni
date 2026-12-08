@@ -6,8 +6,7 @@
   "date": "2026-02-22",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "兵庫・神戸芸術センター",
+  "venueSlug": "kobe-geijutsu-center",
   "attendance": 436,
   "confirmed": true,
   "matches": [
@@ -81,9 +80,7 @@
         {
           "wrestlerIds": [
             "hanan",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "yuria-hime",
             {
               "name": "鹿島沙希"

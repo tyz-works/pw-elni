@@ -27,9 +27,7 @@
         {
           "wrestlerIds": [
             "daiki-odashima",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -53,9 +51,7 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -92,12 +88,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "amakusa",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -123,9 +115,7 @@
             "atsushi-kotoge",
             "muhammad-yone",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },
@@ -186,9 +176,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro"
           ],
           "teamName": null
