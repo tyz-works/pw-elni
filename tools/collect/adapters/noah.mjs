@@ -135,7 +135,8 @@ function readSection(all) {
     const [kind, ...rest] = l.split('\t');
     if (kind === '試合') blocks.push({ name: rest.join('\t'), sides: [], finish: [] });
     else if (!blocks.length) continue;
-    else if (kind === '陣営') blocks.at(-1).sides.push({ mark: rest[0], names: rest.slice(1) });
+    // 「with タダスケ」はセコンド。出場者ではない（DDT の「with …」ラベルと同じ扱い）。
+    else if (kind === '陣営') blocks.at(-1).sides.push({ mark: rest[0], names: rest.slice(1).filter((n) => !SECOND_RE.test(n)) });
     else if (kind === '結果') blocks.at(-1).finish.push(rest.join('\t'));
   }
   return blocks;
@@ -172,6 +173,9 @@ const TITLE_RE = /選手権試合|王座決定戦|王座戦/;
 const titleOf = (name) => (TITLE_RE.test(name) ? name.split('／')[0].trim() : null);
 
 // 試合ではないブロック。進行表に出る「休憩中」。
+// セコンドの表記。
+const SECOND_RE = /^with\s/i;
+
 const NOT_A_MATCH = /^(休憩中)$/;
 
 // 「ダークマッチ・タッグマッチ　※ダークマッチは14:40試合開始」。見出しの先頭で判定する。

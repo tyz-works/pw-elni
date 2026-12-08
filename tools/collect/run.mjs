@@ -231,10 +231,9 @@ async function parsePromotion(promotion, opts, result, excluded) {
     const p = plan.get(id);
     if (p.action === 'skip') continue; // 同じ興行の結果を取り込む開催前スケジュール
     if (p.action === 'duplicate') {
-      result.failures.push({
-        promotion, step: 'parse',
-        message: `${id}: ${p.of} と同じ興行の結果ページが別にある（会場・開始時刻・大会名が同じ）。そちらを採る`,
-      });
+      // 公式が同じ興行の結果ページを 2 つ持つことがある。片方を採るのは仕様どおりで、
+      // 失敗ではない（失敗に混ぜると本物の失敗が埋もれる）。数と対応だけ報告する。
+      result.duplicatePages.push({ promotion, id, of: p.of });
       continue;
     }
     if (p.action === 'ambiguous') {
@@ -419,6 +418,7 @@ function summaryLine(result) {
     `取りこぼし ${result.unparsed.length}`,
     `失敗 ${result.failures.length}`,
     ...(result.skippedPages?.length ? [`試合の無いページ ${result.skippedPages.length}（入れない）`] : []),
+    ...(result.duplicatePages?.length ? [`重複ページ ${result.duplicatePages.length}（入れない）`] : []),
   ].join(' / ');
 }
 
@@ -470,7 +470,7 @@ async function main() {
   const excluded = new Map();
   let result;
   for (let round = 0; ; round++) {
-    result = { changed: [], conflicts: [], unresolved: [], unparsed: [], failures: [...fetchFailures], llmFilled: [], droppedOrders: [], duplicateNames: [], skippedPages: [] };
+    result = { changed: [], conflicts: [], unresolved: [], unparsed: [], failures: [...fetchFailures], llmFilled: [], droppedOrders: [], duplicateNames: [], skippedPages: [], duplicatePages: [] };
 
     // staging は毎回 data/ のコピーから作り直す
     rmSync(STAGING, { recursive: true, force: true });
