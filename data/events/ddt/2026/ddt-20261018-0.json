@@ -67,7 +67,7 @@
       "timeLimitMinutes": 15,
       "result": {
         "winnerSideIndex": 0,
-        "decision": "pinfall",
+        "decision": "submission",
         "finishMoveSlug": null,
         "durationSeconds": 1
       },
