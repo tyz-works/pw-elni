@@ -310,12 +310,21 @@ function parseMatch(block, order, segment) {
       sides,
       titleName,
       timeLimitMinutes,
-      result: { winnerSideIndex, decision, finishText, durationSeconds },
+      result: resultOf({ winnerSideIndex, decision, finishText, durationSeconds }),
       notes: noteLine ?? null,
     },
     // この試合が消費した範囲の終わり。以降に中身が残っていれば別の試合。
     endIdx: Math.max(durIdx + 1, noteIdx + 1),
   };
+}
+
+// 公式に勝敗の表示が無い試合（WIN/LOSE が 1 つも出ない）は勝者を決められない。
+// 引き分け・無効試合以外の decision を勝者なしで持つ result は検証器に落ちて
+// 興行ごと反映されなくなるので、結果は未確定（null）にする。推測で勝者を作らない。
+const NO_WINNER_OK = new Set(['draw', 'time-limit-draw', 'no-contest']);
+function resultOf(result) {
+  if (result.winnerSideIndex === null && !NO_WINNER_OK.has(result.decision)) return null;
+  return result;
 }
 
 // WIN/LOSE は名前の前にも後ろにも出る。直近に出た勝敗ラベルを
