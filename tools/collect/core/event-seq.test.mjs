@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { assignEventId, identityOf } from './event-seq.mjs';
+import { allocateNew, identityOf, planDay } from './event-seq.mjs';
 import * as ajpw from '../adapters/ajpw.mjs';
 import * as noah from '../adapters/noah.mjs';
 import * as ddt from '../adapters/ddt.mjs';
@@ -12,95 +12,131 @@ import * as stardom from '../adapters/stardom.mjs';
 const fx = (n) => readFileSync(new URL(`../__fixtures__/seq/${n}`, import.meta.url), 'utf8');
 const venueIndex = new Map([['新木場1string', 'tokyo-shinkiba-1st-ring']]);
 
-// run.mjs と同じ手順を 1 日分だけ再現する: 1 件ずつ決め、決まったものを claimed に積む。
-function runDay(adapter, items, existing = []) {
-  const claimed = [];
-  const out = [];
-  for (const { file, id, url, kind = 'result' } of items) {
-    const { event } = adapter.parse(fx(file), { id, url, kind });
-    const identity = identityOf(event, { url, kind, venueIndex });
-    const r = assignEventId({ rawEvent: event, identity, existing, claimed });
-    if (r.action === 'assign') claimed.push({ ...identity, eventId: r.eventId });
-    out.push(r);
-  }
-  return out;
+// run.mjs と同じ手順を 1 日分だけ再現する: 全件を parse → planDay → 書く新規だけ allocateNew。
+// unwritable に入れた id は「取りこぼし・検証落ちで書かれない」興行として扱う。
+// 返り値は入力の順。書く興行は {action: 'assign', eventId}、書かれない新規は {action: 'unwritten'}。
+function runDay(adapter, items, existing = [], { unwritable = [] } = {}) {
+  const parsed = items.map(({ file, id, url, kind = 'result', event: given }) => {
+    const event = given ?? adapter.parse(fx(file), { id, url, kind }).event;
+    return { key: id, event, identity: identityOf(event, { url, kind, venueIndex }) };
+  });
+  const { promotionSlug, date } = parsed[0].event;
+  const plan = planDay({ promotionSlug, date, items: parsed, existing });
+  const fresh = parsed.filter((p) => plan.get(p.key).action === 'new' && !unwritable.includes(p.key));
+  const ids = allocateNew({ promotionSlug, date, items: fresh, existing });
+  return parsed.map((p) => {
+    const r = plan.get(p.key);
+    if (r.action === 'existing') return { action: 'assign', eventId: r.eventId };
+    if (r.action === 'new') return ids.has(p.key) ? { action: 'assign', eventId: ids.get(p.key) } : { action: 'unwritten' };
+    return r;
+  });
 }
 
-test('昼夜興行（ajpw・開始時刻が違う）は -0 と -1 に分かれる', () => {
-  const [a, b] = runDay(ajpw, [
-    { file: 'ajpw-m12361.txt', id: 'm12361', url: 'https://www.all-japan.co.jp/match/12361/' },
-    { file: 'ajpw-m12362.txt', id: 'm12362', url: 'https://www.all-japan.co.jp/match/12362/' },
-  ]);
-  assert.deepEqual([a.action, a.eventId], ['assign', 'ajpw-20260815-0']);
-  assert.deepEqual([b.action, b.eventId], ['assign', 'ajpw-20260815-1']);
+// 両方の順で回し、id → 結果 の対応が同じであることを確かめて返す
+function bothOrders(adapter, items, existing = [], opts) {
+  const run = (order) => Object.fromEntries(order.map((o, i) => [o.id, runDay(adapter, order, existing, opts)[i]]));
+  const fwd = run(items);
+  const rev = run([...items].reverse());
+  assert.deepEqual(rev, fwd, '処理順で結果が変わった');
+  return fwd;
+}
+
+const AJPW_DAY = { file: 'ajpw-m12361.txt', id: 'm12361', url: 'https://www.all-japan.co.jp/match/12361/' };   // 12:00
+const AJPW_NIGHT = { file: 'ajpw-m12362.txt', id: 'm12362', url: 'https://www.all-japan.co.jp/match/12362/' }; // 18:00
+
+test('昼夜興行（ajpw・開始時刻が違う）は昼が -0、夜が -1', () => {
+  const r = bothOrders(ajpw, [AJPW_DAY, AJPW_NIGHT]);
+  assert.deepEqual(r[AJPW_DAY.id], { action: 'assign', eventId: 'ajpw-20260815-0' });
+  assert.deepEqual(r[AJPW_NIGHT.id], { action: 'assign', eventId: 'ajpw-20260815-1' });
+});
+
+test('同日の新規 2 興行は、夜を先に処理しても昼が -0（処理順に依存しない）', () => {
+  const [night, day] = runDay(ajpw, [AJPW_NIGHT, AJPW_DAY]);
+  assert.equal(day.eventId, 'ajpw-20260815-0');
+  assert.equal(night.eventId, 'ajpw-20260815-1');
+});
+
+test('書かれない興行は seq を取らない（欠番を作らない）', () => {
+  // 昼が取りこぼし・検証落ちで書かれないなら、夜が -0。どちらの順でも同じ。
+  const r = bothOrders(ajpw, [AJPW_DAY, AJPW_NIGHT], [], { unwritable: [AJPW_DAY.id] });
+  assert.deepEqual(r[AJPW_DAY.id], { action: 'unwritten' });
+  assert.deepEqual(r[AJPW_NIGHT.id], { action: 'assign', eventId: 'ajpw-20260815-0' });
 });
 
 test('既存の -0 は付け替えない。夜の興行が後から来ても -1 になる', () => {
   const existingDay = {
     eventId: 'ajpw-20260815-0', name: '「熱闘！サマーアクションウォーズ2026」', bellTime: '12:00',
-    venueSlug: 'tokyo-shinkiba-1st-ring', sources: [{ url: 'https://www.all-japan.co.jp/match/12361/' }],
+    venueSlug: 'tokyo-shinkiba-1st-ring', sources: [{ url: AJPW_DAY.url }],
     matches: [{ result: { winnerSideIndex: 0 } }],
   };
   // 夜だけを処理しても、昼の ID（-0）を奪わない
-  const [night] = runDay(ajpw, [
-    { file: 'ajpw-m12362.txt', id: 'm12362', url: 'https://www.all-japan.co.jp/match/12362/' },
-  ], [existingDay]);
+  const [night] = runDay(ajpw, [AJPW_NIGHT], [existingDay]);
   assert.equal(night.eventId, 'ajpw-20260815-1');
   // 昼をもう一度処理すると、出典 URL が同じなので既存の -0 に戻る
-  const [day] = runDay(ajpw, [
-    { file: 'ajpw-m12361.txt', id: 'm12361', url: 'https://www.all-japan.co.jp/match/12361/' },
-  ], [existingDay]);
+  const [day] = runDay(ajpw, [AJPW_DAY], [existingDay]);
   assert.equal(day.eventId, 'ajpw-20260815-0');
+  // 両方来ても同じ
+  const r = bothOrders(ajpw, [AJPW_DAY, AJPW_NIGHT], [existingDay]);
+  assert.deepEqual([r[AJPW_DAY.id].eventId, r[AJPW_NIGHT.id].eventId], ['ajpw-20260815-0', 'ajpw-20260815-1']);
+});
+
+test('既存が夜（-0）だけのとき、昼が後から来ても既存の -0 は夜のまま。昼は -1', () => {
+  // 時刻順に振るのは新規どうしだけ。既存の ID は付け替えない。
+  const existingNight = {
+    eventId: 'ajpw-20260815-0', name: null, bellTime: '18:00', venueSlug: 'tokyo-shinkiba-1st-ring',
+    sources: [{ url: AJPW_NIGHT.url }], matches: [],
+  };
+  const r = bothOrders(ajpw, [AJPW_DAY, AJPW_NIGHT], [existingNight]);
+  assert.equal(r[AJPW_NIGHT.id].eventId, 'ajpw-20260815-0');
+  assert.equal(r[AJPW_DAY.id].eventId, 'ajpw-20260815-1');
 });
 
 test('再実行しても同じ ID（冪等）: 既存の -0 / -1 がどの順で来ても入れ替わらない', () => {
   const base = { name: 'x', venueSlug: 'tokyo-shinkiba-1st-ring', matches: [] };
   const existing = [
-    { ...base, eventId: 'ajpw-20260815-0', bellTime: '12:00', sources: [{ url: 'https://www.all-japan.co.jp/match/12361/' }] },
-    { ...base, eventId: 'ajpw-20260815-1', bellTime: '18:00', sources: [{ url: 'https://www.all-japan.co.jp/match/12362/' }] },
+    { ...base, eventId: 'ajpw-20260815-0', bellTime: '12:00', sources: [{ url: AJPW_DAY.url }] },
+    { ...base, eventId: 'ajpw-20260815-1', bellTime: '18:00', sources: [{ url: AJPW_NIGHT.url }] },
   ];
-  const rs = runDay(ajpw, [
-    { file: 'ajpw-m12362.txt', id: 'm12362', url: 'https://www.all-japan.co.jp/match/12362/' },
-    { file: 'ajpw-m12361.txt', id: 'm12361', url: 'https://www.all-japan.co.jp/match/12361/' },
-  ], existing);
-  assert.deepEqual(rs.map((r) => r.eventId), ['ajpw-20260815-1', 'ajpw-20260815-0']);
+  const r = bothOrders(ajpw, [AJPW_NIGHT, AJPW_DAY], existing);
+  assert.deepEqual([r[AJPW_DAY.id].eventId, r[AJPW_NIGHT.id].eventId], ['ajpw-20260815-0', 'ajpw-20260815-1']);
 });
 
-test('同日・同会場で大会名が違う結果ページ 2 件（ddt）は別興行', () => {
-  const [a, b] = runDay(ddt, [
-    { file: 'ddt-6964368c.txt', id: '6964368c628db600024d6fcd', url: 'https://www.ddtpro.jp/results/6964368c628db600024d6fcd' },
-    { file: 'ddt-69643a91.txt', id: '69643a91dfaa0e000248cb70', url: 'https://www.ddtpro.jp/results/69643a91dfaa0e000248cb70' },
-  ]);
-  assert.equal(a.eventId, 'ddt-20260112-0');
-  assert.equal(b.eventId, 'ddt-20260112-1');
+test('同日・同会場で大会名が違う結果ページ 2 件（ddt）は別興行。どちらの順でも同じ ID', () => {
+  const A = { file: 'ddt-6964368c.txt', id: '6964368c628db600024d6fcd', url: 'https://www.ddtpro.jp/results/6964368c628db600024d6fcd' };
+  const B = { file: 'ddt-69643a91.txt', id: '69643a91dfaa0e000248cb70', url: 'https://www.ddtpro.jp/results/69643a91dfaa0e000248cb70' };
+  const r = bothOrders(ddt, [A, B]);
+  assert.deepEqual(new Set([r[A.id].eventId, r[B.id].eventId]), new Set(['ddt-20260112-0', 'ddt-20260112-1']));
 });
 
-test('昼夜（noah・時刻と大会名が違う）は別興行', () => {
-  const [a, b] = runDay(noah, [
-    { file: 'noah-772.txt', id: '772', url: 'https://www.noah.co.jp/schedule/772/' },
-    { file: 'noah-773.txt', id: '773', url: 'https://www.noah.co.jp/schedule/773/' },
-  ]);
-  assert.deepEqual([a.eventId, b.eventId], ['noah-20260214-0', 'noah-20260214-1']);
+test('昼夜（noah・時刻と大会名が違う）は別興行。早い方が -0', () => {
+  const A = { file: 'noah-772.txt', id: '772', url: 'https://www.noah.co.jp/schedule/772/' };
+  const B = { file: 'noah-773.txt', id: '773', url: 'https://www.noah.co.jp/schedule/773/' };
+  const r = bothOrders(noah, [A, B]);
+  const evA = noah.parse(fx(A.file), { ...A, kind: 'result' }).event;
+  const evB = noah.parse(fx(B.file), { ...B, kind: 'result' }).event;
+  const [early, late] = evA.bellTime < evB.bellTime ? [A, B] : [B, A];
+  assert.equal(r[early.id].eventId, 'noah-20260214-0');
+  assert.equal(r[late.id].eventId, 'noah-20260214-1');
 });
 
-test('決める材料が無い（同会場・大会名も時刻も取れない）ときは書かずに理由を返す（stardom）', () => {
-  const [a, b] = runDay(stardom, [
-    { file: 'stardom-event.txt', id: '20260124_takadanobaba_event', url: 'https://wwr-stardom.com/event/20260124_takadanobaba_event/' },
-    { file: 'stardom-match.txt', id: '20260124_takadanobaba_match', url: 'https://wwr-stardom.com/event/20260124_takadanobaba_match/' },
-  ]);
-  assert.equal(a.eventId, 'stardom-20260124-0');
-  assert.equal(b.action, 'ambiguous');
-  assert.match(b.message, /stardom-20260124-0/);
+test('決める材料が無い（同会場・大会名も時刻も取れない）2 ページは、両方とも書かずに理由を返す（stardom）', () => {
+  const E = { file: 'stardom-event.txt', id: '20260124_takadanobaba_event', url: 'https://wwr-stardom.com/event/20260124_takadanobaba_event/' };
+  const M = { file: 'stardom-match.txt', id: '20260124_takadanobaba_match', url: 'https://wwr-stardom.com/event/20260124_takadanobaba_match/' };
+  // 片側だけが seq を取り、もう片側だけが報告される、にならない（どちらの順でも両方 ambiguous）
+  const r = bothOrders(stardom, [E, M]);
+  assert.equal(r[E.id].action, 'ambiguous');
+  assert.equal(r[M.id].action, 'ambiguous');
+  // それぞれの報告に相手のページが出る
+  assert.ok(r[E.id].message.includes(M.url), r[E.id].message);
+  assert.ok(r[M.id].message.includes(E.url), r[M.id].message);
 });
 
-test('同じ興行の結果ページが 2 つ（同会場・同名・同時刻）は別 ID に分けず重複として返す', () => {
-  const same = { file: 'ajpw-m12361.txt' };
-  const [a, b] = runDay(ajpw, [
-    { ...same, id: 'm12361', url: 'https://www.all-japan.co.jp/match/12361/' },
-    { ...same, id: 'm99999', url: 'https://www.all-japan.co.jp/match/99999/' },
-  ]);
-  assert.equal(a.eventId, 'ajpw-20260815-0');
-  assert.deepEqual([b.action, b.eventId], ['duplicate', 'ajpw-20260815-0']);
+test('同じ興行の結果ページが 2 つ（同会場・同名・同時刻）は別 ID に分けず、片方を重複として返す', () => {
+  const dup = { ...AJPW_DAY, id: 'm99999', url: 'https://www.all-japan.co.jp/match/99999/' };
+  const r = bothOrders(ajpw, [AJPW_DAY, dup]);
+  // 採るのは取得元 URL の順で先の方（順序に依存しない）
+  assert.deepEqual(r[AJPW_DAY.id], { action: 'assign', eventId: 'ajpw-20260815-0' });
+  assert.deepEqual(r[dup.id], { action: 'duplicate', of: AJPW_DAY.url });
 });
 
 test('同日 1 件だけなら従来どおり -0（大会名の表記が変わっても同じ興行とみなす）', () => {
@@ -108,30 +144,46 @@ test('同日 1 件だけなら従来どおり -0（大会名の表記が変わ�
     eventId: 'ajpw-20260815-0', name: '仮の名前', bellTime: null, venueSlug: null, venueName: null,
     sources: [], matches: [],   // 結果の無い（開催前の）既存
   }];
-  const [a] = runDay(ajpw, [{ file: 'ajpw-m12361.txt', id: 'm12361', url: 'https://www.all-japan.co.jp/match/12361/' }], existing);
+  const [a] = runDay(ajpw, [AJPW_DAY], existing);
   assert.equal(a.eventId, 'ajpw-20260815-0');
 });
 
-test('開催当日に結果が先に載ったとき、同じ興行のスケジュールは捨てる', () => {
-  const { event: result } = noah.parse(fx('noah-772.txt'), { id: '772', url: 'https://www.noah.co.jp/schedule/772/', kind: 'result' });
-  const claimedId = identityOf(result, { url: 'https://www.noah.co.jp/schedule/772/', kind: 'result', venueIndex });
-  const sched = { ...result, bellTime: null, doorsOpen: null };
-  const identity = identityOf(sched, { url: 'https://www.noah.co.jp/schedule/772-s/', kind: 'schedule', venueIndex });
-  const r = assignEventId({ rawEvent: sched, identity, existing: [], claimed: [{ ...claimedId, eventId: 'noah-20260214-0' }] });
-  assert.equal(r.action, 'skip');
+test('結果の無い既存 1 件に、区別できない結果ページが 2 件（昼夜）来たら、どちらがその既存か決めない', () => {
+  // 既存は開催前に登録した興行（時刻・会場・出典なし）。昼と夜のどちらとも「区別できない」。
+  // 1 件ずつ決めると先に来た方が既存の ID を取る。推測で決めずに両方を上げる。
+  const existing = [{
+    eventId: 'ajpw-20260815-0', name: '仮の名前', bellTime: null, venueSlug: null, venueName: null,
+    sources: [], matches: [],
+  }];
+  const r = bothOrders(ajpw, [AJPW_DAY, AJPW_NIGHT], existing);
+  assert.equal(r[AJPW_DAY.id].action, 'ambiguous');
+  assert.equal(r[AJPW_NIGHT.id].action, 'ambiguous');
 });
 
-test('日付が取れていない興行は決められない', () => {
-  const identity = identityOf({ name: 'x', date: null, venueName: null }, { url: 'u', kind: 'result', venueIndex });
-  const r = assignEventId({ rawEvent: { promotionSlug: 'ajpw', date: null }, identity, existing: [], claimed: [] });
-  assert.equal(r.action, 'ambiguous');
+test('既存に出典 URL で当たるページがあれば、区別できないだけのもう 1 ページは新規（既存は埋まっている）', () => {
+  const existing = [{
+    eventId: 'ajpw-20260815-0', name: null, bellTime: null, venueSlug: null, venueName: null,
+    sources: [{ url: AJPW_DAY.url }], matches: [],
+  }];
+  const r = bothOrders(ajpw, [AJPW_DAY, AJPW_NIGHT], existing);
+  assert.equal(r[AJPW_DAY.id].eventId, 'ajpw-20260815-0');
+  assert.equal(r[AJPW_NIGHT.id].eventId, 'ajpw-20260815-1');
 });
 
-test('別の日に取り込んだ興行は候補にならない（claimed は全日付分が渡される）', () => {
-  const other = { name: 'x', bellTime: null, venueKeys: [], urls: [], final: true, eventId: 'ajpw-20260101-5' };
-  const identity = identityOf({ name: 'y', venueName: null }, { url: 'u', kind: 'result', venueIndex });
-  const r = assignEventId({ rawEvent: { promotionSlug: 'ajpw', date: '2026-08-15' }, identity, existing: [], claimed: [other] });
-  assert.deepEqual([r.action, r.eventId], ['assign', 'ajpw-20260815-0']);
+test('開催当日に結果が先に載ったとき、同じ興行のスケジュールは捨てる（どちらの順でも）', () => {
+  const RES = { file: 'noah-772.txt', id: '772', url: 'https://www.noah.co.jp/schedule/772/' };
+  const { event: result } = noah.parse(fx(RES.file), { ...RES, kind: 'result' });
+  const SCHED = { id: '772-s', url: 'https://www.noah.co.jp/schedule/772-s/', kind: 'schedule',
+    event: { ...result, bellTime: null, doorsOpen: null } };
+  const r = bothOrders(noah, [RES, SCHED]);
+  assert.deepEqual(r[RES.id], { action: 'assign', eventId: 'noah-20260214-0' });
+  assert.deepEqual(r[SCHED.id], { action: 'skip', of: RES.url });
+});
+
+test('別の日の既存の興行は候補にならない', () => {
+  const other = { eventId: 'ajpw-20260101-5', name: 'x', bellTime: null, venueSlug: null, sources: [], matches: [{ result: {} }] };
+  const [a] = runDay(ajpw, [AJPW_DAY], [other]);
+  assert.deepEqual(a, { action: 'assign', eventId: 'ajpw-20260815-0' });
 });
 
 // --- 同日に別会場の興行があるとき（一括収集の 20261114: cmll と matsuyama） ---
@@ -144,22 +196,13 @@ const existingMatsuyama = {
 };
 
 // 会場が違えば別の興行。大会名も時刻も取れなくても、会場だけで別 ID に分かれる。
-test('会場が違えば別の興行（大会名・時刻が無くても -0 / -1 に分かれる）', () => {
-  const [a, b] = runDay(stardom, [CMLL, MATSUYAMA]);
-  assert.deepEqual([a.action, a.eventId], ['assign', 'stardom-20261114-0']);
-  assert.deepEqual([b.action, b.eventId], ['assign', 'stardom-20261114-1']);
+test('会場が違えば別の興行（大会名・時刻が無くても -0 / -1 に分かれる。順序に依存しない）', () => {
+  const r = bothOrders(stardom, [CMLL, MATSUYAMA]);
+  assert.deepEqual(new Set([r[CMLL.id].eventId, r[MATSUYAMA.id].eventId]), new Set(['stardom-20261114-0', 'stardom-20261114-1']));
 });
 
-// 同じ日の組は、どちらの順で処理しても同じ ID になる（処理順で結果が変わらない）。
 test('既存の松山（-0）と別会場の cmll: どちらを先に処理しても松山は -0・cmll は -1', () => {
-  for (const order of [[MATSUYAMA, CMLL], [CMLL, MATSUYAMA]]) {
-    const rs = runDay(stardom, order, [existingMatsuyama]);
-    const byId = Object.fromEntries(order.map((o, i) => [o.id, rs[i]]));
-    assert.deepEqual(
-      [byId[MATSUYAMA.id].action, byId[MATSUYAMA.id].eventId],
-      ['assign', 'stardom-20261114-0'],
-      `順序 ${order.map((o) => o.id)}`,
-    );
-    assert.deepEqual([byId[CMLL.id].action, byId[CMLL.id].eventId], ['assign', 'stardom-20261114-1']);
-  }
+  const r = bothOrders(stardom, [MATSUYAMA, CMLL], [existingMatsuyama]);
+  assert.deepEqual(r[MATSUYAMA.id], { action: 'assign', eventId: 'stardom-20261114-0' });
+  assert.deepEqual(r[CMLL.id], { action: 'assign', eventId: 'stardom-20261114-1' });
 });
