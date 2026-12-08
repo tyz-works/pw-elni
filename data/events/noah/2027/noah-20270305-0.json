@@ -1,0 +1,22 @@
+{
+  "eventId": "noah-20270305-0",
+  "promotionSlug": "noah",
+  "name": "NOAH Jr. TAG LEAGUE 2027",
+  "series": null,
+  "date": "2027-03-05",
+  "doorsOpen": "17:30",
+  "bellTime": "18:30",
+  "venueSlug": null,
+  "venueName": "福岡・アクロス福岡イベントホール",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/934/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/934/",
+      "title": "NOAH Jr. TAG LEAGUE 2027 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

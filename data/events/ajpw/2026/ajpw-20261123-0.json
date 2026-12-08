@@ -7,7 +7,7 @@
   "doorsOpen": "14:15",
   "bellTime": "15:00",
   "venueSlug": "okayama-convention-center",
-  "attendance": null,
+  "attendance": 582,
   "confirmed": true,
   "matches": [
     {
@@ -17,50 +17,58 @@
       "sides": [
         {
           "wrestlerIds": [
-            "jun-saito",
-            "rei-saito"
+            "kento-miyahara",
+            "rising-hayato"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "xyon",
-            "oddyssey"
+            "hokuto-omori",
+            "masayuki-kono"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 30,
-      "result": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 586
+      },
       "confirmed": true,
-      "notes": "試合順未発表。公式ページは公式戦の掲載順だけで、第何試合かは示していない。この番号は掲載順。Aブロック公式戦。"
+      "notes": null
     },
     {
       "order": 2,
       "segment": "card",
-      "matchType": "tag",
+      "matchType": "singles",
       "sides": [
         {
           "wrestlerIds": [
-            "suwama",
-            "go-shiozaki"
+            "ryuki-honda"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "musashi",
-            "seiki-yoshioka"
+            "yasutaka-yano"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 30,
-      "result": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 553
+      },
       "confirmed": true,
-      "notes": "Aブロック公式戦。"
+      "notes": null
     },
     {
       "order": 3,
@@ -84,9 +92,106 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 627
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hideki-suzuki",
+            "timothy-thatcher",
+            "ren-ayabe",
+            "talos"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuma-aoyagi",
+            "yuma-anzai",
+            "dan-tamura",
+            "shota-kofuji"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 737
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "suwama",
+            "go-shiozaki"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "musashi",
+            "seiki-yoshioka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "knockout",
+        "finishMoveSlug": null,
+        "durationSeconds": 980
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "jun-saito",
+            "rei-saito"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "xyon",
+            "oddyssey"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
       "result": null,
       "confirmed": true,
-      "notes": "Bブロック公式戦。"
+      "notes": null
     }
   ],
   "officialUrl": "https://www.all-japan.co.jp/events/13697/",
@@ -100,6 +205,11 @@
       "url": "https://www.all-japan.co.jp/news/news/14633/",
       "title": "世界最強タッグ決定リーグ戦2026 出場チーム | 全日本プロレス",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/13697/",
+      "title": "「世界最強タッグ決定リーグ戦2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

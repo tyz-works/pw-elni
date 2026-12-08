@@ -1,0 +1,205 @@
+{
+  "eventId": "ajpw-20260125-0",
+  "promotionSlug": "ajpw",
+  "name": "「ニューイヤーウォーズ2026」",
+  "series": null,
+  "date": "2026-01-25",
+  "doorsOpen": "16:00",
+  "bellTime": "17:00",
+  "venueSlug": null,
+  "venueName": "幕張メッセ国際展示場 ホール4",
+  "attendance": 1057,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuma-anzai",
+            "rising-hayato",
+            "shota-kofuji",
+            "naruki-doi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ryuki-honda",
+            "ren-ayabe",
+            "ryo-inoue",
+            "ayato-yoshida"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hokuto-omori",
+            "kumaarashi",
+            {
+              "name": "他花師"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "suwama",
+            "hideki-suzuki",
+            "dan-tamura"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "全日本プロレスTV認定6人タッグ王座",
+      "timeLimitMinutes": 60,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "musashi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "seiki-yoshioka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "jun-saito"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "cyrus"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "go-shiozaki",
+            "shotaro-ashino"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daisuke-sekimoto",
+            "kengo-mashimo"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "atsuki-aoyagi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "seigo-tachibana"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "世界ジュニアヘビー級王座",
+      "timeLimitMinutes": 60,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kento-miyahara"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "talos"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "三冠ヘビー級王座",
+      "timeLimitMinutes": 60,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/8564/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/8564/",
+      "title": "「ニューイヤーウォーズ2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "eventId": "ddt-20260401-0",
+  "promotionSlug": "ddt",
+  "name": "ネタバレ禁止興行 vol.4 in 上野",
+  "series": null,
+  "date": "2026-04-01",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-ueno-park-outdoor-stage",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuki-iino",
+            "masami-inahata",
+            "rukiya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "antonio-honda",
+            "junta-miyawaki",
+            "viento-levante"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 519
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "バッドバディ夢虹"
+            },
+            {
+              "name": "ピトチコ須見"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuya-koroku",
+            "daichi-satoh"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "disqualification",
+        "finishMoveSlug": null,
+        "durationSeconds": 407
+      },
+      "confirmed": true,
+      "notes": "※レフェリー暴行"
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "daisuke-sasaki",
+            "daisuke-sasaki",
+            {
+              "name": "練馬スティング"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hideki-okatani",
+            {
+              "name": "佐々木ポー輔"
+            },
+            "daishion-sasaki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 727
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "danshoku-dieno"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hinata-kasai"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "no-contest",
+        "finishMoveSlug": null,
+        "durationSeconds": 594
+      },
+      "confirmed": true,
+      "notes": "※乱入ブラザーズの乱入"
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "danshoku-dieno",
+            "hinata-kasai"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kazuki-hirata",
+            "to-y"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 517
+      },
+      "confirmed": true,
+      "notes": "※ディーノの地獄門に顔を突っ込まされたため"
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "mao",
+            "kanon"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuki-ueno",
+            "shunma-katsumata"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "chris-brookes",
+            "harashima"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "no-contest",
+        "finishMoveSlug": null,
+        "durationSeconds": 642
+      },
+      "confirmed": true,
+      "notes": "※バッドバディ夢虹＆ピトチコ須見の乱入"
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "mao",
+            "kanon"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuki-ueno",
+            "shunma-katsumata"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "chris-brookes",
+            "harashima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "バッドバディ夢虹"
+            },
+            {
+              "name": "ピトチコ須見"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 563
+      },
+      "confirmed": true,
+      "notes": "※愛羅武勇スプラッシュ"
+    }
+  ],
+  "officialUrl": "https://www.ddtpro.jp/results/69ccd5fc6c073d0002f0c227",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/69ccd5fc6c073d0002f0c227",
+      "title": "ネタバレ禁止興行 vol.4 in 上野 | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

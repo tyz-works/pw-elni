@@ -1,0 +1,208 @@
+{
+  "eventId": "noah-20261220-0",
+  "promotionSlug": "noah",
+  "name": "LETHAL ODYSSEY TOUR 2026",
+  "series": null,
+  "date": "2026-12-20",
+  "doorsOpen": "16:00",
+  "bellTime": "17:00",
+  "venueSlug": "nagaoka-aore",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "atsushi-kotoge"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hiroya-namiki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "manabu-soya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "black-mensore"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kenoh",
+            "muhammad-yone",
+            "alejandro",
+            "yuto-koyanagi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ozawa",
+            "masa-kitamiya",
+            "takashi-sugiura",
+            "tadasuke"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuki-iino",
+            "hiroto-tsuruya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kenta",
+            "tetsuya-endo"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yoshiki-inamura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ryusei"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kai-fujimura",
+            "yo-hey",
+            "jun-masaoka"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daiki-odashima",
+            {
+              "name": "キッド・ライコス1号"
+            },
+            {
+              "name": "キッド・ライコス2号"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tetsuya-naito",
+            "bushi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kaito-kiyomiya",
+            "naomichi-marufuji"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.noah.co.jp/schedule/918/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/918/",
+      "title": "LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

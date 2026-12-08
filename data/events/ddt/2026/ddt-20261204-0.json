@@ -1,0 +1,56 @@
+{
+  "eventId": "ddt-20261204-0",
+  "promotionSlug": "ddt",
+  "name": "楢葉町観光大使就任『楢葉町にカ～モ～～ン! !』路上プロレス in 浅草",
+  "series": null,
+  "date": "2026-12-04",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "東京・浅草・六区ブロードウェイ商店街",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuki-ueno",
+            "shunma-katsumata",
+            "to-y"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "takeshi-masada",
+            "yukio-naya",
+            "yuki-ishida"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 2546
+      },
+      "confirmed": true,
+      "notes": "※ダイビング・ボディープレス・オン・ザ・テーブル・フロム・看板"
+    }
+  ],
+  "officialUrl": "https://www.ddtpro.jp/results/6b129a9d4091830002ec4bf1",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/6b129a9d4091830002ec4bf1",
+      "title": "楢葉町観光大使就任『楢葉町にカ～モ～～ン! !』路上プロレス in 浅草 | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

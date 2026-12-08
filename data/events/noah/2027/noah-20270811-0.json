@@ -1,0 +1,22 @@
+{
+  "eventId": "noah-20270811-0",
+  "promotionSlug": "noah",
+  "name": "大会概要",
+  "series": null,
+  "date": "2027-08-11",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "神奈川・カルッツかわさき",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/900/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/900/",
+      "title": "大会概要 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

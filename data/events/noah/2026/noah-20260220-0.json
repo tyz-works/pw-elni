@@ -1,0 +1,266 @@
+{
+  "eventId": "noah-20260220-0",
+  "promotionSlug": "noah",
+  "name": "LETHAL ODYSSEY TOUR 2026 ～BASE FOOD PRESENTS NOAH Jr. TAG LEAGUE 2026～",
+  "series": null,
+  "date": "2026-02-20",
+  "doorsOpen": "17:30",
+  "bellTime": "18:30",
+  "venueSlug": null,
+  "venueName": "広島・広島産業会館 東展示館",
+  "attendance": 398,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "manabu-soya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hiroto-tsuruya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "death-valley-bomb",
+        "durationSeconds": 404
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yoshiki-inamura",
+            "kenta",
+            "tetsuya-endo",
+            {
+              "name": "HAYATA"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kenoh",
+            {
+              "name": "大原はじめ"
+            },
+            {
+              "name": "髙橋碧"
+            },
+            "yuto-koyanagi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 928
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "AMAKUSA"
+            },
+            "black-mensore"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "alpha-wolf",
+            "kai-fujimura"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 235
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "マーク・トゥリュー"
+            },
+            {
+              "name": "キーロン・レイシー"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "tadasuke",
+            "jun-masaoka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 675
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "dragon-bane",
+            "alejandro"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "Eita"
+            },
+            {
+              "name": "稲畑勝巳"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 613
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "ダガ"
+            },
+            "daiki-odashima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "atsushi-kotoge",
+            "hi69"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "kubi-gatame",
+        "durationSeconds": 754
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ozawa",
+            "masa-kitamiya",
+            "takashi-sugiura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kaito-kiyomiya",
+            {
+              "name": "ガレノ"
+            },
+            {
+              "name": "晴斗希"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 791
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.noah.co.jp/schedule/774/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/774/",
+      "title": "LETHAL ODYSSEY TOUR 2026 ～BASE FOOD PRESENTS NOAH Jr. TAG LEAGUE 2026～ | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

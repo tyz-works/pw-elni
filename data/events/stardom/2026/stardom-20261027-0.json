@@ -7,7 +7,7 @@
   "doorsOpen": "17:40",
   "bellTime": "18:30",
   "venueSlug": "tokyo-korakuen-hall",
-  "attendance": null,
+  "attendance": 918,
   "confirmed": true,
   "officialUrl": "https://wwr-stardom.com/schedule/20261027_korakuen/",
   "sources": [
@@ -35,6 +35,11 @@
       "url": "https://x.com/wwr_stardom/status/2114226551961370933",
       "title": "スターダム公式X 10月27日後楽園のカード変更",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20261027_kourakuen/",
+      "title": "null | stardom",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
@@ -45,30 +50,35 @@
       "sides": [
         {
           "wrestlerIds": [
-            "hanan",
-            "saya-iida",
-            "utami-hayashishita",
+            "yuria-hime",
             "waka-tsukiyama",
-            "yuria-hime"
+            "utami-hayashishita",
+            "saya-iida",
+            "hanan"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "natsuko-tora",
-            "momo-watanabe",
-            "konami",
+            "rina",
             "ruaka",
-            "rina"
+            "konami",
+            "momo-watanabe",
+            "natsuko-tora"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 673
+      },
       "confirmed": true,
-      "notes": "試合順は公式発表の掲載順。10人タッグ。"
+      "notes": null
     },
     {
       "order": 2,
@@ -77,24 +87,29 @@
       "sides": [
         {
           "wrestlerIds": [
-            "rina-yamashita",
+            "akira-kurogane",
             "itsuki-aoki",
-            "akira-kurogane"
+            "rina-yamashita"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "maki-itoh",
+            "rian",
             "kian-furusawa",
-            "rian"
+            "maki-itoh"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 608
+      },
       "confirmed": true,
       "notes": null
     },
@@ -105,7 +120,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            "maika"
+            "ema-maishima"
           ],
           "teamName": null
         },
@@ -117,16 +132,21 @@
         },
         {
           "wrestlerIds": [
-            "ema-maishima"
+            "maika"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 2,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 335
+      },
       "confirmed": true,
-      "notes": "AZM・天咲光由の欠場により 3WAYトリオバトルから変更（10/25 発表）。"
+      "notes": null
     },
     {
       "order": 4,
@@ -135,24 +155,29 @@
       "sides": [
         {
           "wrestlerIds": [
-            "sayaka-kurara",
-            "yuna-mizumori",
-            "anne-kanaya"
+            "tomoka-inaba",
+            "ami-sohrei",
+            "syuri"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "syuri",
-            "ami-sohrei",
-            "tomoka-inaba"
+            "anne-kanaya",
+            "yuna-mizumori",
+            "sayaka-kurara"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 521
+      },
       "confirmed": true,
       "notes": null
     },
@@ -163,24 +188,29 @@
       "sides": [
         {
           "wrestlerIds": [
-            "hanako",
-            "matoi-hamabe"
+            "matoi-hamabe",
+            "hanako"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "hina",
-            "kiyoka-kotatsu"
+            "kiyoka-kotatsu",
+            "hina"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 530
+      },
       "confirmed": true,
-      "notes": "AZM・天咲光由の欠場により 3WAYトリオバトルから変更（10/25 発表）。"
+      "notes": null
     },
     {
       "order": 6,
@@ -189,22 +219,27 @@
       "sides": [
         {
           "wrestlerIds": [
-            "sakura-aya",
-            "saori-anou"
+            "saori-anou",
+            "sakura-aya"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "saya-kamitani",
-            "bea-priestley"
+            "bea-priestley",
+            "saya-kamitani"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 688
+      },
       "confirmed": true,
       "notes": null
     },
@@ -228,9 +263,14 @@
       ],
       "titleName": "フューチャー・オブ・スターダム選手権試合",
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "time-limit-draw",
+        "finishMoveSlug": null,
+        "durationSeconds": 900
+      },
       "confirmed": true,
-      "notes": "王者八神蘭奈、挑戦者稲葉あずさ。"
+      "notes": null
     },
     {
       "order": 8,
@@ -246,16 +286,22 @@
         },
         {
           "wrestlerIds": [
-            "suzu-suzuki"
+            "suzu-suzuki",
+            "natsuko-tora"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": false,
-      "notes": "鈴季すずのパートナーは X（未発表）。"
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "german-suplex-hold",
+        "durationSeconds": 859
+      },
+      "confirmed": true,
+      "notes": null
     }
   ]
 }

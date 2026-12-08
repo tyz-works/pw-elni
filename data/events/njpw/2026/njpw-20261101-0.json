@@ -7,7 +7,7 @@
   "doorsOpen": "16:00",
   "bellTime": "17:00",
   "venueSlug": "akaiwa-sanyo-fureai-park-gymnasium",
-  "attendance": null,
+  "attendance": 861,
   "confirmed": true,
   "officialUrl": "https://www.njpw.co.jp/tournament/card/662780",
   "sources": [
@@ -20,37 +20,148 @@
       "url": "https://www.njpw.co.jp/tournament/card/662780",
       "title": "SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ 11.1 | 新日本プロレス",
       "retrievedAt": "2026-10-24"
+    },
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/662780",
+      "title": "SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ | njpw",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
     {
       "order": 1,
       "segment": "card",
-      "matchType": "tag",
+      "matchType": "six-man-tag",
       "sides": [
         {
           "wrestlerIds": [
-            "hyo",
-            "yoh"
+            "shota-umino",
+            "masatora-yasuda",
+            "mistico"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "kosei-fujita",
-            "robbie-eagles"
+            "yushin-hatazawa",
+            "kuukai",
+            "master-wato"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": 30,
-      "result": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 506
+      },
       "confirmed": true,
-      "notes": "SUPER Jr. TAG LEAGUE 2026 Bブロック公式戦。試合順は後日発表（公式カードの掲載順）。公式戦3試合のみ発表。"
+      "notes": null
     },
     {
       "order": 2,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tatsuya-matsumoto",
+            "kazuma-sumi",
+            "ryusuke-taguchi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "taisei-nakahara",
+            "nick-wayne",
+            "kushida"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 516
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "gedo",
+            "robbie-x",
+            "taiji-ishimori"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yujiro-takahashi",
+            "yoshinobu-kanemaru",
+            "douki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": "italian-stretch-no-32",
+        "durationSeconds": 403
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "satoshi-kojima",
+            "yuya-uemura",
+            "taichi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "toru-yano",
+            "boltin-oleg",
+            "wolf-aron"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 727
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -71,12 +182,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 703
+      },
       "confirmed": true,
-      "notes": "SUPER Jr. TAG LEAGUE 2026 Bブロック公式戦"
+      "notes": null
     },
     {
-      "order": 3,
+      "order": 6,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -97,9 +213,45 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 782
+      },
       "confirmed": true,
-      "notes": "SUPER Jr. TAG LEAGUE 2026 Bブロック公式戦"
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hyo",
+            "yoh"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kosei-fujita",
+            "robbie-eagles"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1034
+      },
+      "confirmed": true,
+      "notes": null
     }
   ]
 }

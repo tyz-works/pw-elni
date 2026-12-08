@@ -1,0 +1,122 @@
+{
+  "eventId": "ddt-20260606-0",
+  "promotionSlug": "ddt",
+  "name": "Dramatic Dream Takashimaya Vol.4",
+  "series": null,
+  "date": "2026-06-06",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "東京・新宿高島屋1階JR口特設会場",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "風城ハル"
+            },
+            {
+              "name": "七瀬千花"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ren-konatsu",
+            {
+              "name": "神嵜志音"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 672
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuki-kamifuku"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "pokotan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 927
+      },
+      "confirmed": true,
+      "notes": "※フェイマサー"
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "takeshi-masada",
+            "yuya-koroku",
+            "daichi-satoh"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "chris-brookes",
+            "harashima",
+            "hinata-kasai"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 707
+      },
+      "confirmed": true,
+      "notes": "※マッド・スプラッシュ"
+    }
+  ],
+  "officialUrl": "https://www.ddtpro.jp/results/6a235de96a290b000258fc9f",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/6a235de96a290b000258fc9f",
+      "title": "Dramatic Dream Takashimaya Vol.4 | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

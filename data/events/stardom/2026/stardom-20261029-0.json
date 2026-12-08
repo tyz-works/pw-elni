@@ -7,7 +7,7 @@
   "doorsOpen": "17:50",
   "bellTime": "19:00",
   "venueSlug": "tokyo-ota-city-general-gymnasium",
-  "attendance": null,
+  "attendance": 1994,
   "confirmed": true,
   "officialUrl": "https://wwr-stardom.com/event/20261029_otaku/",
   "sources": [
@@ -50,9 +50,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 493
+      },
       "confirmed": true,
-      "notes": "試合順は公式発表の掲載順。"
+      "notes": null
     },
     {
       "order": 2,
@@ -86,9 +91,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 2,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 596
+      },
       "confirmed": true,
-      "notes": "3WAYトリオバトル。"
+      "notes": null
     },
     {
       "order": 3,
@@ -116,7 +126,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 668
+      },
       "confirmed": true,
       "notes": null
     },
@@ -136,7 +151,7 @@
             "yuria-hime",
             "matoi-hamabe"
           ],
-          "teamName": "STARS"
+          "teamName": null
         },
         {
           "wrestlerIds": [
@@ -149,14 +164,19 @@
             "bea-priestley",
             "azusa-inaba"
           ],
-          "teamName": "H.A.T.E."
+          "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "backdrop-hold",
+        "durationSeconds": 1552
+      },
       "confirmed": true,
-      "notes": "8対8のイリミネーションマッチ。"
+      "notes": null
     },
     {
       "order": 5,
@@ -180,9 +200,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 1045
+      },
       "confirmed": true,
-      "notes": "スペシャルミックスドタッグ。"
+      "notes": null
     },
     {
       "order": 6,
@@ -204,9 +229,14 @@
       ],
       "titleName": "ワールド・オブ・スターダム選手権試合",
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "german-suplex-hold",
+        "durationSeconds": 1386
+      },
       "confirmed": true,
-      "notes": "王者鈴季すず、挑戦者スターライト・キッド。"
+      "notes": null
     }
   ]
 }

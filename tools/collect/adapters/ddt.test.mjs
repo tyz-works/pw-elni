@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { parse, PROMOTION } from './ddt.mjs';
+import { parse, listTargets, PROMOTION } from './ddt.mjs';
 
 const RAW = readFileSync(new URL('../__fixtures__/ddt/result-sample.txt', import.meta.url), 'utf8');
 const TARGET = { id: 'sample', url: 'https://example.test/results/sample', kind: 'result' };
@@ -336,6 +336,44 @@ LOSE
   assert.deepEqual(event.matches[0].result, {
     winnerSideIndex: 0, decision: 'submission', finishText: null, durationSeconds: 680,
   });
+});
+
+// 環境変数を一時的に差し替えて fn を実行する（他のテストに漏らさない）。
+async function withEnv(vars, fn) {
+  const saved = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
+  Object.assign(process.env, vars);
+  try { return await fn(); } finally {
+    for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+}
+
+const ddtId = (n) => n.toString(16).padStart(24, '0');
+const ddtLinks = (...ids) => ids.map((id) => `https://www.ddtpro.jp/results/${id}`);
+
+test('listTargets: 既定は /results だけ（日次の挙動を変えない）', async () => {
+  const seen = [];
+  const f = { fetchLinks: async (url) => { seen.push(url); return url.endsWith('/results') ? ddtLinks(ddtId(1)) : []; } };
+  const targets = await withEnv({ COLLECT_SINCE: '' }, () => listTargets(f));
+  assert.deepEqual(seen, ['https://www.ddtpro.jp/results', 'https://www.ddtpro.jp/']);
+  assert.deepEqual(targets.map((t) => t.id), [ddtId(1)]);
+});
+
+test('listTargets: COLLECT_SINCE で公開月ごとの /results?period= を引き、重複は 1 件', async () => {
+  const month = new Date().toISOString().slice(0, 7).replace('-', '');
+  const seen = [];
+  const f = {
+    fetchLinks: async (url) => {
+      seen.push(url);
+      if (url.endsWith('/results')) return ddtLinks(ddtId(1));
+      if (url.endsWith('period=202601')) return ddtLinks(ddtId(2), ddtId(1));
+      return [];
+    },
+  };
+  const targets = await withEnv({ COLLECT_SINCE: '2026-01-01' }, () => listTargets(f));
+  assert.ok(seen.includes('https://www.ddtpro.jp/results?period=202601'));
+  assert.ok(seen.includes(`https://www.ddtpro.jp/results?period=${month}`));
+  assert.deepEqual(targets.map((t) => t.id), [ddtId(1), ddtId(2)]);
+  assert.ok(targets.every((t) => t.kind === 'result'));
 });
 
 // --- 試合番号は見出しの「第N試合」を優先する（ddt-20260913-0 の実ページ由来）---

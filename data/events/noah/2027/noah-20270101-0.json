@@ -1,0 +1,50 @@
+{
+  "eventId": "noah-20270101-0",
+  "promotionSlug": "noah",
+  "name": "NOAH “THE NEW YEAR” 2027",
+  "series": null,
+  "date": "2027-01-01",
+  "doorsOpen": "17:30",
+  "bellTime": "18:30",
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "戦績上位者 ①"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "戦績上位者 ②"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.noah.co.jp/schedule/919/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/919/",
+      "title": "NOAH “THE NEW YEAR” 2027 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

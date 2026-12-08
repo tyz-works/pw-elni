@@ -30,23 +30,23 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 20,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 271
+      },
       "confirmed": true,
       "notes": null
     },
     {
       "order": 2,
       "segment": "card",
-      "matchType": "multi-man",
+      "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
-            "musashi"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
+            "musashi",
             "hokuto-omori"
           ],
           "teamName": null
@@ -62,7 +62,7 @@
       "timeLimitMinutes": 20,
       "result": null,
       "confirmed": true,
-      "notes": "3WAYマッチ。"
+      "notes": null
     },
     {
       "order": 3,
@@ -86,7 +86,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 733
+      },
       "confirmed": true,
       "notes": null
     },
@@ -112,7 +117,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 695
+      },
       "confirmed": true,
       "notes": null
     },
@@ -138,7 +148,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 902
+      },
       "confirmed": true,
       "notes": null
     },
@@ -166,7 +181,7 @@
       "timeLimitMinutes": 30,
       "result": null,
       "confirmed": true,
-      "notes": "世界最強タッグ決定リーグ戦2026に向けた一戦。"
+      "notes": null
     }
   ],
   "officialUrl": "https://www.all-japan.co.jp/events/12794/",
@@ -185,6 +200,11 @@
       "url": "https://www.all-japan.co.jp/news/news/14522/",
       "title": "北海道ダイナマイトシリーズ2026 特別参戦選手 | 全日本プロレス",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/12794/",
+      "title": "「オカモトグループ presents 北海道ダイナマイトシリーズ2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

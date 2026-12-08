@@ -5,6 +5,8 @@
 // いるので決定論的に取り、試合の記述だけを取りこぼしとして返して LLM に回す。
 // LLM に渡す量を減らすほど、誤りも費用も減る。
 
+import { pagesFromEnv } from '../core/since.mjs';
+
 export const PROMOTION = 'njpw';
 
 const BASE = 'https://www.njpw.co.jp';
@@ -54,8 +56,14 @@ const NOT_PROSE = [
 
 /** @returns {Promise<Target[]>} */
 export async function listTargets(fetcher) {
-  const links = await fetcher.fetchLinks(`${BASE}/result`);
-  const ids = links.flatMap((href) => RESULT_ID_RE.exec(href)?.[1] ?? []);
+  // 結果一覧は 1 ページ 15 件。日次は 1 ページ目だけ。NJPW_RESULT_PAGES で
+  // 過去へ遡る（?page=N。2026-12 時点で 11 ページ目が 2025-12 まで届く）。
+  const pages = pagesFromEnv('NJPW_RESULT_PAGES');
+  const ids = [];
+  for (let page = 1; page <= pages; page++) {
+    const url = page === 1 ? `${BASE}/result` : `${BASE}/result?page=${page}`;
+    ids.push(...(await fetcher.fetchLinks(url)).flatMap((href) => RESULT_ID_RE.exec(href)?.[1] ?? []));
+  }
   const results = [...new Set(ids)].map((id) => ({
     id, url: `${BASE}/tournament/result/${id}`, kind: 'result',
   }));
