@@ -13,7 +13,19 @@ const MATCH_END = '試合レポートを見る';
 // 選手名ではない行。
 // 【王者】【BLUE STARS-A 2位】のような角括弧のラベルと、
 // 「決勝トーナメント1回戦①の勝者」のような枠の説明を落とす。
-const LABEL = /^(WIN|LOSE|DRAW|VS|【.*】|.*の勝者|※.*)$/;
+// 「≪王者≫」「≪挑戦者組≫」も同じ（王座戦の陣営ラベル。名前として拾うと
+// 解決できない null が陣営に混ざり、人数が合わず matchType が崩れる）。
+const LABEL = /^(WIN|LOSE|DRAW|VS|【.*】|[≪《＜<].*[≫》＞>]|.*の勝者|※.*)$/;
+
+// 記事の本文（第1ブロックの手前に大会の総括や選手のコメントが並ぶ）。選手名・
+// 見出しは短く、句読点やカギ括弧を含まない。ブロック先頭のこの形の行は
+// 試合の一部ではないので読み飛ばす（「残り2週間、楽しみにしていてください」
+// のような短いコメント行も、句読点とカギ括弧で本文と判定できる）。
+const PROSE_MIN_LENGTH = 40;
+const isProse = (l) => l.length >= PROSE_MIN_LENGTH || /[。、「」]/.test(l);
+
+// 星取の注記「GORI N' ROSES（3勝2敗1分＝7点）」。決まり手ではない。
+const STANDINGS_RE = /[（(]\d+勝\d+敗.*＝\d+点[）)]/;
 
 // 時間切れ引き分けは「15分」と秒なしで書かれる。秒は 0 とみなす（推測ではなく
 // 制限時間ちょうどという意味）。
@@ -243,6 +255,8 @@ function splitMatches(lines) {
       cur = [];
       continue;
     }
+    // ブロック先頭の本文は捨てる（見出しより前なので、試合の中身ではない）。
+    if (!cur.some(Boolean) && l && isProse(l)) continue;
     cur.push(l);
   }
   return blocks;
@@ -256,18 +270,22 @@ function parseMatch(block, order) {
 
   // ブロックの先頭は試合名。選手名ではない。
   const heading = block.find(Boolean) ?? '';
+  // 開催前のカードと同じく「…選手権試合」をそのまま持つ。data/ の既存値は
+  // すべてこの形で、「選手権試合」を落とすと毎回 titleName が conflict になる。
   const titleName = /選手権試合/.test(heading)
-    ? heading.replace(/選手権試合.*$/, '').trim() || null
+    ? heading.replace(/(選手権試合).*$/, '$1').trim() || null
     : null;
 
   // 決まり手は「選手名：技名」の形。技名だけを採る。
-  const finishLine = block.slice(durIdx + 1).find(Boolean) ?? '';
+  // 時間切れ引き分けは決まり手の行が無く、次の行は星取（リーグ戦）や次の試合。
+  const afterTime = block.slice(durIdx + 1).find(Boolean) ?? '';
+  const finishLine = STANDINGS_RE.test(afterTime) ? '' : afterTime;
   const finishText = finishLine.includes('：')
     ? finishLine.slice(finishLine.indexOf('：') + 1).trim()
     : (finishLine || null);
 
   const headingIdx = block.findIndex(Boolean);
-  const { sides, winnerSideIndex } = parseSides(block.slice(headingIdx + 1, durIdx));
+  const { sides, winnerSideIndex, hasDraw } = parseSides(block.slice(headingIdx + 1, durIdx));
   if (sides.length < 1) return null;
 
   return {
@@ -276,7 +294,7 @@ function parseMatch(block, order) {
     sides,
     titleName,
     timeLimitMinutes: null, // 結果ページには載らない
-    result: { winnerSideIndex, decision: decisionFrom(finishText), finishText, durationSeconds },
+    result: { winnerSideIndex, decision: resultDecision(winnerSideIndex, hasDraw, finishText, dm), finishText: finishText || null, durationSeconds },
     notes: null,
   };
 }
@@ -307,5 +325,16 @@ function parseSides(lines) {
   return {
     sides: sides.filter((s) => s.names.length > 0),
     winnerSideIndex: winnerSideIndex === -1 ? null : winnerSideIndex,
+    hasDraw: outcome.includes('DRAW'),
   };
+}
+
+// 勝者がいて決まり手が読めなければ unknown のまま（人間に回す）。勝者がいない
+// 試合は DRAW の表示が根拠で、時間が「N分」と秒なしなら時間切れ、それ以外は
+// 引き分け。勝者なしで draw 系以外の decision を持つ result は検証器に落ちる。
+function resultDecision(winnerSideIndex, hasDraw, finishText, durationMatch) {
+  if (winnerSideIndex === null && hasDraw) {
+    return durationMatch[2] === undefined ? 'time-limit-draw' : 'draw';
+  }
+  return decisionFrom(finishText);
 }
