@@ -1,0 +1,203 @@
+{
+  "eventId": "ajpw-20260606-0",
+  "promotionSlug": "ajpw",
+  "name": "「スーパーパワーシリーズ2026」～株式会社アールアールジェイpresents～",
+  "series": null,
+  "date": "2026-06-06",
+  "doorsOpen": "13:00",
+  "bellTime": "14:00",
+  "venueSlug": null,
+  "venueName": "NIKKOアリーナかくだ（角田市総合体育館）",
+  "attendance": 2118,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hokuto-omori"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yasutaka-yano"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "rising-hayato",
+            "masato-oishi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "musashi",
+            "seiki-yoshioka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kumaarashi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "aizawa-no1"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "GAORA TVチャンピオンシップ",
+      "timeLimitMinutes": 60,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "go-shiozaki",
+            "daisuke-sekimoto"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "xyon",
+            "shotaro-ashino"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuma-aoyagi",
+            "atsuki-aoyagi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuma-anzai",
+            "shota-kofuji"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kento-miyahara",
+            "ryuki-honda",
+            "seigo-tachibana"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hideki-suzuki",
+            "dan-tamura",
+            "masayuki-kono"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ren-ayabe",
+            "talos"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "jun-saito",
+            "rei-saito"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "世界タッグ王座",
+      "timeLimitMinutes": 60,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/10642/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/10642/",
+      "title": "「スーパーパワーシリーズ2026」～株式会社アールアールジェイpresents～ | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

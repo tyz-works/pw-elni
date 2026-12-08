@@ -1,0 +1,149 @@
+{
+  "eventId": "ajpw-20260802-0",
+  "promotionSlug": "ajpw",
+  "name": "「Em’s Works presents 全日本プロレス祭り2026」",
+  "series": null,
+  "date": "2026-08-02",
+  "doorsOpen": "15:00",
+  "bellTime": "16:00",
+  "venueSlug": null,
+  "venueName": "ドーム立川立飛",
+  "attendance": 880,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shota-kofuji"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yasutaka-yano"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuma-aoyagi",
+            "masayuki-kono"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hideki-suzuki",
+            "shotaro-ashino"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "jun-saito",
+            "go-shiozaki"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "rei-saito",
+            "daisuke-sekimoto"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kumaarashi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "masaaki-mochizuki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "GAORA TVチャンピオンシップ",
+      "timeLimitMinutes": 60,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kento-miyahara",
+            "ryuki-honda"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuma-anzai",
+            "ren-ayabe"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/12032/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/12032/",
+      "title": "「Em’s Works presents 全日本プロレス祭り2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

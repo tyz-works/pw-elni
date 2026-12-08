@@ -1,0 +1,277 @@
+{
+  "eventId": "noah-20260917-0",
+  "promotionSlug": "noah",
+  "name": "LINEヤフー presents N-1VICTORY 2026",
+  "series": null,
+  "date": "2026-09-17",
+  "doorsOpen": "17:30",
+  "bellTime": "18:30",
+  "venueSlug": null,
+  "venueName": "広島・広島産業会館 東展示館",
+  "attendance": 482,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kaito-kiyomiya",
+            "hiroya-namiki"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "takashi-sugiura",
+            "alpha-wolf"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "lariat",
+        "durationSeconds": 384
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yoshiki-inamura",
+            "black-mensore",
+            "yuto-koyanagi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shane-haste",
+            {
+              "name": "HAYATA"
+            },
+            "hiroto-tsuruya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 498
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tetsuya-naito",
+            "bushi",
+            "ryusei"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "naomichi-marufuji",
+            {
+              "name": "チェン"
+            },
+            {
+              "name": "稲畑勝巳"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "destino",
+        "durationSeconds": 528
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kouga"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "タイタス・アレクサンダー"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 636
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kenoh"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "tetsuya-endo"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 149
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kai-fujimura",
+            "yo-hey",
+            "jun-masaoka"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "alejandro",
+            "dragon-bane",
+            "daiki-odashima"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 708
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kenta"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ozawa"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 789
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 8,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "manabu-soya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "masa-kitamiya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 897
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.noah.co.jp/schedule/863/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/863/",
+      "title": "LINEヤフー presents N-1VICTORY 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

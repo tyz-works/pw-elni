@@ -15,7 +15,63 @@
       "url": "https://wwr-stardom.com/schedule/20261229_ryogoku/",
       "title": "STARDOM DREAM QUEENDOM 2026 | スターダム",
       "retrievedAt": "2026-10-18"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20261229_ryogoku/",
+      "title": "null | stardom",
+      "retrievedAt": "2026-12-08"
     }
   ],
-  "matches": []
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hanan"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hazuki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "ワンダー・オブ・スターダム選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "《王者》12・10後楽園大会「鈴季すず vs 舞華」の勝者"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "rina"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "ワールド・オブ・スターダム選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ]
 }

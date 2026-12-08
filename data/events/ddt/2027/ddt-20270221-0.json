@@ -1,0 +1,21 @@
+{
+  "eventId": "ddt-20270221-0",
+  "promotionSlug": "ddt",
+  "name": "レンブラントハイウェイシリーズ2027 あゆコロシアム",
+  "series": null,
+  "date": "2027-02-21",
+  "doorsOpen": "12:00",
+  "bellTime": "13:00",
+  "venueSlug": "atsugi-rembrandt-hotel",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.ddtpro.jp/schedules/6afd2f0ae74f7b0002276bf9",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/schedules/6afd2f0ae74f7b0002276bf9",
+      "title": "レンブラントハイウェイシリーズ2027 あゆコロシアム | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

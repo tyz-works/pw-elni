@@ -1,0 +1,187 @@
+{
+  "eventId": "ajpw-20260403-0",
+  "promotionSlug": "ajpw",
+  "name": "「ゼンニチ春のファンまつり2026〜Road to チャンピオン・カーニバル〜」",
+  "series": null,
+  "date": "2026-04-03",
+  "doorsOpen": "18:00",
+  "bellTime": "18:30",
+  "venueSlug": "tokyo-shinkiba-1st-ring",
+  "attendance": 337,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shota-kofuji"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daisuke-sekimoto"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuma-aoyagi",
+            "hokuto-omori"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kengo-mashimo",
+            "yuko-miyamoto"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "atsuki-aoyagi",
+            "rising-hayato",
+            "ryo-inoue"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "musashi",
+            "hikaru-sato",
+            "seiki-yoshioka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shotaro-ashino"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "本田アユム"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "seigo-tachibana",
+            "fuminori-abe"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "dan-tamura",
+            "oddyssey"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kento-miyahara",
+            "go-shiozaki",
+            "jun-saito",
+            "yuma-anzai"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "rei-saito",
+            "hideki-suzuki",
+            "ryuki-honda",
+            "xyon"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "time-limit-draw",
+        "finishMoveSlug": null,
+        "durationSeconds": 1200
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/10460/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/10460/",
+      "title": "「ゼンニチ春のファンまつり2026〜Road to チャンピオン・カーニバル〜」 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "eventId": "noah-20270213-0",
+  "promotionSlug": "noah",
+  "name": "LETHAL ODYSSEY TOUR 2027　〜遠藤哲哉凱旋大会〜",
+  "series": null,
+  "date": "2027-02-13",
+  "doorsOpen": "16:00",
+  "bellTime": "17:00",
+  "venueSlug": null,
+  "venueName": "宮城・白石市文化体育活動センター ホワイトキューブ",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/929/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/929/",
+      "title": "LETHAL ODYSSEY TOUR 2027　〜遠藤哲哉凱旋大会〜 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "eventId": "ajpw-20260826-0",
+  "promotionSlug": "ajpw",
+  "name": "「熱闘！サマーアクションウォーズ2026」～株式会社平岡presents～",
+  "series": null,
+  "date": "2026-08-26",
+  "doorsOpen": "17:45",
+  "bellTime": "18:30",
+  "venueSlug": null,
+  "venueName": "広島産業会館 東展示館",
+  "attendance": 418,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "jun-saito",
+            "rei-saito",
+            "yuko-miyamoto"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shotaro-ashino",
+            {
+              "name": "岡田剛史"
+            },
+            {
+              "name": "イマバリタオル・マスカラス"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuma-aoyagi",
+            "yasutaka-yano",
+            {
+              "name": "レオン・デ・オロ"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hideki-suzuki",
+            "musashi",
+            {
+              "name": "GuC"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kento-miyahara",
+            "ryuki-honda",
+            "kumaarashi",
+            "seigo-tachibana"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuma-anzai",
+            "go-shiozaki",
+            "ren-ayabe",
+            "seiki-yoshioka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "dan-tamura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shota-kofuji"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "masaaki-mochizuki"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "naruki-doi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hokuto-omori"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuya-aoki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "dan-tamura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "masaaki-mochizuki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.all-japan.co.jp/events/11675/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/match/11675/",
+      "title": "「熱闘！サマーアクションウォーズ2026」～株式会社平岡presents～ | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "eventId": "ajpw-20270829-0",
+  "promotionSlug": "ajpw",
+  "name": "熱闘！サマーアクションウォーズ2027",
+  "series": null,
+  "date": "2027-08-29",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-ota-city-general-gymnasium",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.all-japan.co.jp/events/15489/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/events/15489/",
+      "title": "熱闘！サマーアクションウォーズ2027 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

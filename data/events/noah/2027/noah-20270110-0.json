@@ -1,0 +1,21 @@
+{
+  "eventId": "noah-20270110-0",
+  "promotionSlug": "noah",
+  "name": "ザ・リーヴ Presents谷口周平引退 LAST WYVERN FINAL",
+  "series": null,
+  "date": "2027-01-10",
+  "doorsOpen": "17:30",
+  "bellTime": "18:30",
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/911/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/911/",
+      "title": "ザ・リーヴ Presents谷口周平引退 LAST WYVERN FINAL | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

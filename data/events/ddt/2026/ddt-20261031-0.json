@@ -20,6 +20,11 @@
       "url": "https://x.com/ddtpro/status/2114628154388341014",
       "title": "DDT公式X おおたかの森ルチャリブレ",
       "retrievedAt": "2026-10-27"
+    },
+    {
+      "url": "https://www.ddtpro.jp/results/6ae5b0055ace4900021921b5",
+      "title": "おおたかの森発！『ルチャリブレ』プロレスイベント～エル・ナガーレも参上！～ | ddt",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": [
@@ -43,9 +48,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 15,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 430
+      },
       "confirmed": true,
-      "notes": "DDT監修のイベントプロレスで、DDT所属選手は出場しない。ジュエル・バードはJTO所属。"
+      "notes": "※ノダ･ショーユバスター"
     },
     {
       "order": 2,
@@ -69,9 +79,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 15,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 556
+      },
       "confirmed": true,
-      "notes": "DDT監修のイベントプロレスで、DDT所属選手は出場しない。ハットリ桜と小夏れんは東京女子プロレス所属。"
+      "notes": null
     },
     {
       "order": 3,
@@ -97,9 +112,14 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 782
+      },
       "confirmed": true,
-      "notes": "DDT監修のイベントプロレスで、DDT所属選手は出場しない。望月成晃はDRAGONGATE所属。"
+      "notes": "※ダイビング・おおたかの森プレス"
     }
   ]
 }

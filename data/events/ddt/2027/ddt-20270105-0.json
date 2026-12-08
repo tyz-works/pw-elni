@@ -9,7 +9,7 @@
   "venueSlug": "yokohama-radiant-hall",
   "attendance": null,
   "confirmed": true,
-  "officialUrl": null,
+  "officialUrl": "https://www.ddtpro.jp/schedules/6acdc77dd69a970002899fa8",
   "sources": [
     {
       "url": "https://x.com/ddtpro/status/2112000530486595779",
@@ -20,6 +20,11 @@
       "url": "https://www.ddtpro.jp/",
       "title": "DDTプロレスリング公式サイト",
       "retrievedAt": "2026-10-22"
+    },
+    {
+      "url": "https://www.ddtpro.jp/schedules/6acdc77dd69a970002899fa8",
+      "title": "OSECHI FIGHTING 2027 | ddt",
+      "retrievedAt": "2026-12-08"
     }
   ],
   "matches": []

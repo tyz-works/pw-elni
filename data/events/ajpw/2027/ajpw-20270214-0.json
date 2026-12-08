@@ -1,0 +1,21 @@
+{
+  "eventId": "ajpw-20270214-0",
+  "promotionSlug": "ajpw",
+  "name": "エキサイトシリーズ2027",
+  "series": null,
+  "date": "2027-02-14",
+  "doorsOpen": "10:30",
+  "bellTime": "11:30",
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.all-japan.co.jp/events/15045/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/events/15045/",
+      "title": "エキサイトシリーズ2027 | ajpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

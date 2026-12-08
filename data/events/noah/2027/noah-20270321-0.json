@@ -1,0 +1,21 @@
+{
+  "eventId": "noah-20270321-0",
+  "promotionSlug": "noah",
+  "name": "APEX CONQUEST 2027 in YOKOHAMA",
+  "series": null,
+  "date": "2027-03-21",
+  "doorsOpen": "13:30",
+  "bellTime": "15:00",
+  "venueSlug": "yokohama-budokan",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/939/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/939/",
+      "title": "APEX CONQUEST 2027 in YOKOHAMA | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "eventId": "noah-20270216-0",
+  "promotionSlug": "noah",
+  "name": "LETHAL ODYSSEY TOUR 2027",
+  "series": null,
+  "date": "2027-02-16",
+  "doorsOpen": "17:30",
+  "bellTime": "18:30",
+  "venueSlug": null,
+  "venueName": "神奈川・保土ヶ谷公会堂・",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/930/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/930/",
+      "title": "LETHAL ODYSSEY TOUR 2027 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

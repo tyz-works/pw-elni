@@ -7,7 +7,7 @@
   "doorsOpen": "17:45",
   "bellTime": "18:30",
   "venueSlug": "hokkaido-kushiro-windhill-super-arena",
-  "attendance": null,
+  "attendance": 466,
   "confirmed": true,
   "matches": [
     {
@@ -91,16 +91,11 @@
     {
       "order": 4,
       "segment": "card",
-      "matchType": "multi-man",
+      "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
-            "go-shiozaki"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
+            "go-shiozaki",
             "hokkai-kumagoro"
           ],
           "teamName": null
@@ -116,7 +111,7 @@
       "timeLimitMinutes": 20,
       "result": null,
       "confirmed": true,
-      "notes": "3WAYマッチ。"
+      "notes": null
     },
     {
       "order": 5,
@@ -142,7 +137,7 @@
       "timeLimitMinutes": 30,
       "result": null,
       "confirmed": true,
-      "notes": "世界ジュニアヘビー級選手権の前哨戦。"
+      "notes": null
     },
     {
       "order": 6,
@@ -189,6 +184,11 @@
       "url": "https://www.all-japan.co.jp/news/news/14522/",
       "title": "北海道ダイナマイトシリーズ2026 特別参戦選手 | 全日本プロレス",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/12791/",
+      "title": "「オカモトグループ presents 北海道ダイナマイトシリーズ2026」～THE SEA OF GREEN～ | ajpw",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

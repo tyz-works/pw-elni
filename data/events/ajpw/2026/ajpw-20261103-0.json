@@ -7,7 +7,7 @@
   "doorsOpen": "13:15",
   "bellTime": "14:00",
   "venueSlug": "hokkaido-apa-hotel-resort-sapporo",
-  "attendance": null,
+  "attendance": 707,
   "confirmed": true,
   "matches": [
     {
@@ -185,6 +185,11 @@
       "url": "https://www.all-japan.co.jp/news/news/14522/",
       "title": "北海道ダイナマイトシリーズ2026 特別参戦選手 | 全日本プロレス",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/12796/",
+      "title": "「オカモトグループ presents 北海道ダイナマイトシリーズ2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

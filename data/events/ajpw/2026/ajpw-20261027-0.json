@@ -7,7 +7,7 @@
   "doorsOpen": "17:45",
   "bellTime": "18:30",
   "venueSlug": "hokkaido-tomakomai-gymnasium",
-  "attendance": null,
+  "attendance": 370,
   "confirmed": true,
   "matches": [
     {
@@ -86,7 +86,7 @@
       "timeLimitMinutes": 30,
       "result": null,
       "confirmed": true,
-      "notes": "世界ジュニアヘビー級選手権の前哨戦。"
+      "notes": null
     },
     {
       "order": 4,
@@ -136,7 +136,7 @@
       "timeLimitMinutes": 30,
       "result": null,
       "confirmed": true,
-      "notes": "世界最強タッグ決定リーグ戦2026に向けた一戦。"
+      "notes": null
     },
     {
       "order": 6,
@@ -183,6 +183,11 @@
       "url": "https://www.all-japan.co.jp/news/news/14522/",
       "title": "北海道ダイナマイトシリーズ2026 特別参戦選手 | 全日本プロレス",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/12790/",
+      "title": "「オカモトグループ presents 北海道ダイナマイトシリーズ2026」 | ajpw",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

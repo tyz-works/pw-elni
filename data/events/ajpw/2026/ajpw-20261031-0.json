@@ -7,7 +7,7 @@
   "doorsOpen": "12:15",
   "bellTime": "13:00",
   "venueSlug": "hokkaido-bihoro-sunny-center",
-  "attendance": null,
+  "attendance": 433,
   "confirmed": true,
   "matches": [
     {
@@ -112,7 +112,7 @@
       "timeLimitMinutes": 30,
       "result": null,
       "confirmed": true,
-      "notes": "世界ジュニアヘビー級選手権の前哨戦。"
+      "notes": null
     },
     {
       "order": 5,
@@ -138,7 +138,7 @@
       "timeLimitMinutes": 30,
       "result": null,
       "confirmed": true,
-      "notes": "世界最強タッグ決定リーグ戦2026に向けた一戦。"
+      "notes": null
     },
     {
       "order": 6,
@@ -164,7 +164,7 @@
       "timeLimitMinutes": 30,
       "result": null,
       "confirmed": true,
-      "notes": "世界タッグ選手権の前哨戦。"
+      "notes": null
     }
   ],
   "officialUrl": "https://www.all-japan.co.jp/events/12793/",
@@ -183,6 +183,11 @@
       "url": "https://www.all-japan.co.jp/news/news/14522/",
       "title": "北海道ダイナマイトシリーズ2026 特別参戦選手 | 全日本プロレス",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/12793/",
+      "title": "「オカモトグループ presents 北海道ダイナマイトシリーズ2026」～supported by タカハシグループ～ | ajpw",
+      "retrievedAt": "2026-12-08"
     }
   ]
 }

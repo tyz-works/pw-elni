@@ -1,0 +1,218 @@
+{
+  "eventId": "ddt-20260527-0",
+  "promotionSlug": "ddt",
+  "name": "超日本プロレス～大会名のないプロレス大会～",
+  "series": null,
+  "date": "2026-05-27",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-ueno-park-outdoor-stage",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shota"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "miles-kal"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 443
+      },
+      "confirmed": true,
+      "notes": "※フロッグスプラッシュ"
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "ぺろぺろ親方"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "ダパンプ松本"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 478
+      },
+      "confirmed": true,
+      "notes": "※アルティメット・ぺろぺろドライバー"
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "marika-kobashi",
+            {
+              "name": "松澤さん"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "虎牙のん"
+            },
+            {
+              "name": "リアラ"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 596
+      },
+      "confirmed": true,
+      "notes": "※スライディング・ギロチン"
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ken-ohka",
+            "mac-matsushita"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "tanomusaku-toba",
+            {
+              "name": "小河豹"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 561
+      },
+      "confirmed": true,
+      "notes": "※炎のスピア"
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "satoshi-kojima",
+            "ippanjin-munenori-sawa"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "baramon-shu",
+            "baramon-kei"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 847
+      },
+      "confirmed": true,
+      "notes": "※ラリアット"
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "“ブルー蛇ジャスティス”蛇ヶ田裕志"
+            },
+            "cima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "sanshiro-takagi",
+            "poison-sawada-julie"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 736
+      },
+      "confirmed": true,
+      "notes": "※メテオラ"
+    }
+  ],
+  "officialUrl": "https://www.ddtpro.jp/results/6a16abf81703d400027f4b39",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/6a16abf81703d400027f4b39",
+      "title": "超日本プロレス～大会名のないプロレス大会～ | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

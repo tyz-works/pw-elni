@@ -1,0 +1,21 @@
+{
+  "eventId": "noah-20270331-0",
+  "promotionSlug": "noah",
+  "name": "大会概要",
+  "series": null,
+  "date": "2027-03-31",
+  "doorsOpen": "17:30",
+  "bellTime": "18:30",
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.noah.co.jp/schedule/889/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/889/",
+      "title": "大会概要 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
