@@ -406,12 +406,15 @@ function buildMatch(c, reportRows, nextDark) {
   // 連番を振ると取りこぼしで番号がずれるので、取りこぼしに回す。
   const head = zen2han(c.title);
   const hm = CARD_HEAD.exec(head);
-  const dark = !hm && DARK_HEAD.test(head);
+  // 「第0試合」は前座。スキーマの order は 1 以上なので、番号の外の試合として dark に振る
+  // （新日本の第0試合と同じ扱い）。本戦の番号は公式のまま使う。
+  const dark = hm ? Number(zen2han(hm[1])) === 0 : DARK_HEAD.test(head);
   if (!hm && !dark) return null;
   if (c.bad || !c.left.length || !c.right.length) return null;
 
-  const order = hm ? Number(zen2han(hm[1])) : nextDark();
-  const reportKey = hm ? `第${order}試合` : null;
+  const num = hm ? Number(zen2han(hm[1])) : null;
+  const order = dark ? nextDark() : num;
+  const reportKey = hm ? `第${num}試合` : null;
   const sides = [c.left, c.right].map((names) => ({
     names: names.map(cleanName).filter(Boolean),
     teamName: null,
