@@ -35,7 +35,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 586
+      },
       "confirmed": true,
       "notes": null
     },
@@ -63,7 +68,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 523
+      },
       "confirmed": true,
       "notes": null
     },
@@ -91,7 +101,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 648
+      },
       "confirmed": true,
       "notes": null
     },
@@ -115,7 +130,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 924
+      },
       "confirmed": true,
       "notes": null
     },
@@ -139,7 +159,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 654
+      },
       "confirmed": true,
       "notes": null
     },
@@ -163,7 +188,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1347
+      },
       "confirmed": true,
       "notes": null
     }

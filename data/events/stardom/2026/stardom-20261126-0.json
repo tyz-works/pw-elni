@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261126-0",
+  "promotionSlug": "stardom",
+  "name": "【海外遠征】Lucha Libre & Laughs",
+  "series": null,
+  "date": "2026-11-26",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "The Oriental Theater",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261126_lll/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261126_lll/",
+      "title": "【海外遠征】Lucha Libre & Laughs | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

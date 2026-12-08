@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260111-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】仙女新木場大会",
+  "series": null,
+  "date": "2026-01-11",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinkiba-1st-ring",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260111_senjo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260111_senjo/",
+      "title": "【他団体参戦】仙女新木場大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

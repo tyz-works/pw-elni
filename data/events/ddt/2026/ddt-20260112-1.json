@@ -1,0 +1,251 @@
+{
+  "eventId": "ddt-20260112-1",
+  "promotionSlug": "ddt",
+  "name": "DDT新春ファン感謝デー！2026",
+  "series": null,
+  "date": "2026-01-12",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "東京・品川プリンスホテル内クラブeX",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hideki-okatani",
+            "mj-paul",
+            "ilusion"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "sanshiro-takagi",
+            "jun-akiyama",
+            "junta-miyawaki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": "※サンシャイン・ドライバー。公式は2陣営に WIN の表示があり、単一の勝者は記録しない。"
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "toru-owashi",
+            "danshoku-dieno",
+            "super-sasadango-machine",
+            "akito"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ryoma-tsukamoto",
+            "takeshi-masada",
+            "yuki-ishida",
+            "rukiya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 717
+      },
+      "confirmed": true,
+      "notes": "※アックスボンバー"
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "daisuke-sasaki",
+            "demus"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "スミカラス"
+            },
+            {
+              "name": "ユニカラス"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 554
+      },
+      "confirmed": true,
+      "notes": "※バラゲサ"
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shinya-aoki"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "fuminori-abe"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 490
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "to-y",
+            {
+              "name": "透明人間To-y"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kazuki-hirata",
+            {
+              "name": "透明人間平田一喜"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 594
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "harashima",
+            "daichi-satoh"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "樋口和貞"
+            },
+            "yuya-koroku"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 554
+      },
+      "confirmed": true,
+      "notes": "※KO、TKO、3カウントフォールで試合が決着。各チーム8ポイントを持ち点とし、ダウン、ロープエスケープ、反則でポイントが減点され、持ち点が0ポイントとなったチームがTKO負け。時間切れとなった場合、最終的な持ち点の多い方が勝利となるルール。"
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "mao",
+            "chris-brookes",
+            "yuki-iino"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kanon",
+            "antonio-honda",
+            "yukio-naya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 1378
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.ddtpro.jp/results/69643a91dfaa0e000248cb70",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/results/69643a91dfaa0e000248cb70",
+      "title": "DDT新春ファン感謝デー！2026 | ddt",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

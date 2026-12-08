@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260322-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】SareeeISM横浜武道館",
+  "series": null,
+  "date": "2026-03-22",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "yokohama-budokan",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260322_sareeeism/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260322_sareeeism/",
+      "title": "【他団体参戦】SareeeISM横浜武道館 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

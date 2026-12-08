@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260816-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】RUMBLE IN THE JUNGLE 30",
+  "series": null,
+  "date": "2026-08-16",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "トリッピング・アニマルズ・ブルーイング フロリダ州ドーラル",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260816_ccw/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260816_ccw/",
+      "title": "【他団体参戦】RUMBLE IN THE JUNGLE 30 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

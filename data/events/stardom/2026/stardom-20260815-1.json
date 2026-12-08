@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260815-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】CONQUER KISSIMMEE 48",
+  "series": null,
+  "date": "2026-08-15",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "サン・オン・ザ・ビーチ / フロリダ州キシミー",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260815_ccw/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260815_ccw/",
+      "title": "【他団体参戦】CONQUER KISSIMMEE 48 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

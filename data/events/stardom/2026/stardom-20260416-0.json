@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260416-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】DEATH VEGAS",
+  "series": null,
+  "date": "2026-04-16",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "THE HORSESHOE ラスベガス",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260416_deathvegas/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260416_deathvegas/",
+      "title": "【他団体参戦】DEATH VEGAS | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

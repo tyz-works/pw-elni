@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260510-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】wave",
+  "series": null,
+  "date": "2026-05-10",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "TOKYO SQUARE In Itabashl",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260510_wave/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260510_wave/",
+      "title": "【他団体参戦】wave | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260824-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】Sareee-ISM Chapter Ⅺ",
+  "series": null,
+  "date": "2026-08-24",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinjuku-face",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260824_sareeeism/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260824_sareeeism/",
+      "title": "【他団体参戦】Sareee-ISM Chapter Ⅺ | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

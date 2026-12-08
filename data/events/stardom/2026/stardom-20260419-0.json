@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260419-0",
+  "promotionSlug": "stardom",
+  "name": "【JTO】広島大会",
+  "series": null,
+  "date": "2026-04-19",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "広島県・広島産業会館 東館",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260419_jto/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260419_jto/",
+      "title": "【JTO】広島大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

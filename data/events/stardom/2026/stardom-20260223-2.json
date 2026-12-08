@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260223-2",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】稲葉姉妹自主興行",
+  "series": null,
+  "date": "2026-02-23",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "愛知県・豊川市総合体育館",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260223_inaba/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260223_inaba/",
+      "title": "【他団体参戦】稲葉姉妹自主興行 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -38,7 +38,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 442
+      },
       "confirmed": true,
       "notes": null
     },
@@ -62,7 +67,12 @@
       ],
       "titleName": "世界ジュニアヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1284
+      },
       "confirmed": true,
       "notes": null
     },
@@ -92,7 +102,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "knockout",
+        "finishMoveSlug": null,
+        "durationSeconds": 791
+      },
       "confirmed": true,
       "notes": null
     },
@@ -118,7 +133,12 @@
       ],
       "titleName": "NWA世界ヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 430
+      },
       "confirmed": true,
       "notes": null
     },
@@ -144,7 +164,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 988
+      },
       "confirmed": true,
       "notes": null
     },
@@ -170,7 +195,12 @@
       ],
       "titleName": "アジアタッグ王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "firebird-splash",
+        "durationSeconds": 1144
+      },
       "confirmed": true,
       "notes": null
     },
@@ -194,7 +224,12 @@
       ],
       "titleName": "三冠ヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1028
+      },
       "confirmed": true,
       "notes": null
     }

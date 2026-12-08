@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261116-0",
+  "promotionSlug": "stardom",
+  "name": "【海外遠征】CMLL",
+  "series": null,
+  "date": "2026-11-16",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "mexico-city-arena-mexico",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261116_cmll/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261116_cmll/",
+      "title": "【海外遠征】CMLL | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

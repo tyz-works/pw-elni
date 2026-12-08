@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260926-2",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】変態ミッドナイト",
+  "series": null,
+  "date": "2026-09-26",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinjuku-face",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260926_midnight/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260926_midnight/",
+      "title": "【他団体参戦】変態ミッドナイト | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

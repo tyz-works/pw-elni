@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260523-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】木村花メモリアル",
+  "series": null,
+  "date": "2026-05-23",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260523_hana/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260523_hana/",
+      "title": "【他団体参戦】木村花メモリアル | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261010-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】くまもと駅前プロレス",
+  "series": null,
+  "date": "2026-10-10",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "くまもと森都心プラザ",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261010_kumamoto/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261010_kumamoto/",
+      "title": "【他団体参戦】くまもと駅前プロレス | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

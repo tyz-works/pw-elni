@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260223-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】ディアナ浜松大会",
+  "series": null,
+  "date": "2026-02-23",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "静岡県・浜松SPACE K",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260223_diana/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260223_diana/",
+      "title": "【他団体参戦】ディアナ浜松大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

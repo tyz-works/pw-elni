@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261004-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】ショーンキャプチャー",
+  "series": null,
+  "date": "2026-10-04",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "島根・松江テルサ・テルサホール（松江勤労者総合福祉センター）",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261004_shawncapture/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261004_shawncapture/",
+      "title": "【他団体参戦】ショーンキャプチャー | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

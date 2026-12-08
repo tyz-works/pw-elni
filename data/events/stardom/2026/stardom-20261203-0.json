@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261203-0",
+  "promotionSlug": "stardom",
+  "name": "【海外遠征】Battle Club Pro",
+  "series": null,
+  "date": "2026-12-03",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "The Brooklyn Monarch",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261203_battleclubpro/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261203_battleclubpro/",
+      "title": "【海外遠征】Battle Club Pro | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

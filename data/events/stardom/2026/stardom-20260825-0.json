@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260825-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】SEAdLINNNG",
+  "series": null,
+  "date": "2026-08-25",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260825_seadlinnng/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260825_seadlinnng/",
+      "title": "【他団体参戦】SEAdLINNNG | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

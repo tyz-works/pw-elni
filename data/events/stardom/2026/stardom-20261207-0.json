@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261207-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】プロレスリング柔道",
+  "series": null,
+  "date": "2026-12-07",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "川崎・POST DI AMISTAD",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261207_judo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261207_judo/",
+      "title": "【他団体参戦】プロレスリング柔道 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

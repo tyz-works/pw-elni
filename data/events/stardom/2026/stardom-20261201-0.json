@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261201-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】Chi Chi Dream House",
+  "series": null,
+  "date": "2026-12-01",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinkiba-1st-ring",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261201_chichi/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261201_chichi/",
+      "title": "【他団体参戦】Chi Chi Dream House | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261025-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】OZアカデミー",
+  "series": null,
+  "date": "2026-10-25",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "yokohama-budokan",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261025_oz/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261025_oz/",
+      "title": "【他団体参戦】OZアカデミー | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

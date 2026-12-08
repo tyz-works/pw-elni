@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260306-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】JTO後楽園大会",
+  "series": null,
+  "date": "2026-03-06",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260306_jto/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260306_jto/",
+      "title": "【他団体参戦】JTO後楽園大会 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

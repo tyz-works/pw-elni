@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261115-1",
+  "promotionSlug": "stardom",
+  "name": "【海外遠征】CMLL",
+  "series": null,
+  "date": "2026-11-15",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "メキシコ・アレナ・コリセオ",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261115_cmll/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261115_cmll/",
+      "title": "【海外遠征】CMLL | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

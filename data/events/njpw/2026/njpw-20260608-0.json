@@ -1,0 +1,80 @@
+{
+  "eventId": "njpw-20260608-0",
+  "promotionSlug": "njpw",
+  "name": "新日本プロレス×DDTプロレス 一面対抗戦PART2 ～矢野軍vsササダンゴ軍 5対5勝ち抜き団体戦～",
+  "series": null,
+  "date": "2026-06-08",
+  "doorsOpen": "18:00",
+  "bellTime": "19:00",
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hirooki-goto"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "super-sasadango-machine"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 531
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hirooki-goto"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "danshoku-dieno"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "no-contest",
+        "finishMoveSlug": null,
+        "durationSeconds": 475
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.njpw.co.jp/tournament/result/650201",
+  "sources": [
+    {
+      "url": "https://www.njpw.co.jp/tournament/result/650201",
+      "title": "新日本プロレス×DDTプロレス 一面対抗戦PART2 ～矢野軍vsササダンゴ軍 5対5勝ち抜き団体戦～ | njpw",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

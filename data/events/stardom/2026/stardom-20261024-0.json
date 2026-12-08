@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261024-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】マーベラス",
+  "series": null,
+  "date": "2026-10-24",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "サッポロイーワンスタジアム",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261024_marvelous/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261024_marvelous/",
+      "title": "【他団体参戦】マーベラス | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

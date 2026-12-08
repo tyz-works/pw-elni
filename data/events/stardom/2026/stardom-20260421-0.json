@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260421-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】鹿島沙希ゴキゲンな送別会☆",
+  "series": null,
+  "date": "2026-04-21",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinkiba-1st-ring",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260421_gokigen/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260421_gokigen/",
+      "title": "【他団体参戦】鹿島沙希ゴキゲンな送別会☆ | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

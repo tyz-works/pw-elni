@@ -226,7 +226,12 @@
       ],
       "titleName": "世界タッグ王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 968
+      },
       "confirmed": true,
       "notes": null
     },
@@ -250,7 +255,12 @@
       ],
       "titleName": "三冠ヘビー級王座",
       "timeLimitMinutes": 60,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1652
+      },
       "confirmed": true,
       "notes": null
     }

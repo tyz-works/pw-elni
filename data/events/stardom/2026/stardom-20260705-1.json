@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260705-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】ゴキゲンプロレス",
+  "series": null,
+  "date": "2026-07-05",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "カルッツかわさき",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260705_gokigen/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260705_gokigen/",
+      "title": "【他団体参戦】ゴキゲンプロレス | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

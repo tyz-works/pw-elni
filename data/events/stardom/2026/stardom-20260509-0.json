@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260509-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】ゴキゲンプロレス",
+  "series": null,
+  "date": "2026-05-09",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "清水マリンビル",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260509_gokigen/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260509_gokigen/",
+      "title": "【他団体参戦】ゴキゲンプロレス | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

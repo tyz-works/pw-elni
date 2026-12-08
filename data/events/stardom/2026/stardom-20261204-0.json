@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261204-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】琉球ドラゴン「琉球ドラゴンチャンプルー2026」",
+  "series": null,
+  "date": "2026-12-04",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "那覇文化芸術劇場なはーと小劇場",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261204_ryukyu/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261204_ryukyu/",
+      "title": "【他団体参戦】琉球ドラゴン「琉球ドラゴンチャンプルー2026」 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20260719-1",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】琉球ドラゴンプロレスリング",
+  "series": null,
+  "date": "2026-07-19",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "てんぶす那覇 テンブスホール",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260719_okinawa/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260719_okinawa/",
+      "title": "【他団体参戦】琉球ドラゴンプロレスリング | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

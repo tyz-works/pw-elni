@@ -209,7 +209,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 30,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "firebird-splash",
+        "durationSeconds": 871
+      },
       "confirmed": true,
       "notes": null
     },
@@ -233,7 +238,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "double-arm-suplex",
+        "durationSeconds": 1455
+      },
       "confirmed": true,
       "notes": null
     }

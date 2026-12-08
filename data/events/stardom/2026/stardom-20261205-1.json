@@ -1,0 +1,23 @@
+{
+  "eventId": "stardom-20261205-1",
+  "promotionSlug": "stardom",
+  "name": "【海外遠征】ROH Final Battle",
+  "series": null,
+  "date": "2026-12-05",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "Boeing Center at Tech Port",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261205_roh/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261205_roh/",
+      "title": "【海外遠征】ROH Final Battle | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260101-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】宮崎有妃引退興行",
+  "series": null,
+  "date": "2026-01-01",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260101_wave/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260101_wave/",
+      "title": "【他団体参戦】宮崎有妃引退興行 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

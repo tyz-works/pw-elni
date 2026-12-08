@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260201-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】ウナギ・サヤカ自主興行",
+  "series": null,
+  "date": "2026-02-01",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260201_unagi/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260201_unagi/",
+      "title": "【他団体参戦】ウナギ・サヤカ自主興行 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

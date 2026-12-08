@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260208-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】wave後楽園ホール",
+  "series": null,
+  "date": "2026-02-08",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-korakuen-hall",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260208_wave/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260208_wave/",
+      "title": "【他団体参戦】wave後楽園ホール | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

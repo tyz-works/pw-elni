@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260505-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】マーベラス横浜BUNTAI",
+  "series": null,
+  "date": "2026-05-05",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "yokohama-buntai",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260505_marvelous/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260505_marvelous/",
+      "title": "【他団体参戦】マーベラス横浜BUNTAI | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

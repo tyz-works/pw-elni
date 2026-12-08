@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260519-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体】wave新宿",
+  "series": null,
+  "date": "2026-05-19",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "tokyo-shinjuku-face",
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260519_wave/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260519_wave/",
+      "title": "【他団体】wave新宿 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}
