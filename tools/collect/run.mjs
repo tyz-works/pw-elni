@@ -21,7 +21,7 @@ import { sinceFromEnv } from './core/since.mjs';
 import { conflictKey, filterAcknowledged } from './core/acknowledged.mjs';
 import { matchKey, matchLabel } from './core/match-label.mjs';
 import { createExtractor, PROMPT_VERSION } from './core/llm.mjs';
-import { mergeLlmMatch, pairWithCards } from './core/llm-merge.mjs';
+import { mergeLlmMatch, pairWithCards, fillWinners } from './core/llm-merge.mjs';
 import * as ddt from './adapters/ddt.mjs';
 import * as stardom from './adapters/stardom.mjs';
 import * as njpw from './adapters/njpw.mjs';
@@ -173,7 +173,7 @@ async function parsePromotion(promotion, opts, result, excluded) {
     }
     try {
       const raw = readSnapshot(promotion, id);
-      const { event: rawEvent, unparsed, unknownCategory, skipped } = adapter.parse(raw, { id, url, kind });
+      const { event: rawEvent, unparsed, unknownCategory, skipped, winnerFill } = adapter.parse(raw, { id, url, kind });
 
       // 試合の無いページ（記者会見・ファンミーティングなど）。入れない。
       // 取りこぼしではないので失敗にはせず、数だけ報告する。
@@ -207,7 +207,7 @@ async function parsePromotion(promotion, opts, result, excluded) {
         result.failures.push({ promotion, step: 'parse', message: `${id}: 日付が取れず eventId を決められない` });
         continue;
       }
-      items.push({ key: id, id, url, kind, rawEvent, unparsed, identity: identityOf(rawEvent, { url, kind, venueIndex }) });
+      items.push({ key: id, id, url, kind, rawEvent, unparsed, winnerFill, identity: identityOf(rawEvent, { url, kind, venueIndex }) });
     } catch (e) {
       result.failures.push({ promotion, step: 'parse', message: `${id}: ${e.message}` });
     }
@@ -227,7 +227,7 @@ async function parsePromotion(promotion, opts, result, excluded) {
   // --- 3. 興行を組み立てる（LLM・名寄せ）。新規の興行は仮の ID のまま ---
   const built = [];
   for (const it of items) {
-    const { id, url, kind, rawEvent, unparsed } = it;
+    const { id, url, kind, rawEvent, unparsed, winnerFill } = it;
     const p = plan.get(id);
     if (p.action === 'skip') continue; // 同じ興行の結果を取り込む開催前スケジュール
     if (p.action === 'duplicate') {
@@ -248,7 +248,7 @@ async function parsePromotion(promotion, opts, result, excluded) {
     rawEvent.eventId = provisional;
     const buf = newBuffer();
     try {
-      const b = await buildEvent({ promotion, opts, id, url, kind, rawEvent, unparsed, wrestlerIndex, moveIndex, venueIndex, buf });
+      const b = await buildEvent({ promotion, opts, id, url, kind, rawEvent, unparsed, winnerFill, wrestlerIndex, moveIndex, venueIndex, buf });
       built.push({ ...it, ...b, provisional, isNew: p.action === 'new', buf,
         writable: b.writable && !excluded.has(`${promotion}/${id}`) });
     } catch (e) {
@@ -282,7 +282,7 @@ async function parsePromotion(promotion, opts, result, excluded) {
 }
 
 // LLM の補完と名寄せ。レポートは buf に溜める。
-async function buildEvent({ promotion, opts, id, url, kind, rawEvent, unparsed, wrestlerIndex, moveIndex, venueIndex, buf }) {
+async function buildEvent({ promotion, opts, id, url, kind, rawEvent, unparsed, winnerFill, wrestlerIndex, moveIndex, venueIndex, buf }) {
   let hasUnparsed = false;
 
   // 抽出結果を先に見る。記事は公開後に変わらないので、呼び直しても
@@ -326,6 +326,31 @@ async function buildEvent({ promotion, opts, id, url, kind, rawEvent, unparsed, 
     llmTaken = taken;
     if (taken) {
       buf.llmFilled.push({ promotion, eventId: rawEvent.eventId, order: taken, model: usedModel });
+    }
+  }
+
+  // 陣営は公式の DOM で決まっているが、詳報が勝者を文章でしか書かない試合（全日本）。
+  // 戦評を LLM に読ませ、陣営分けが DOM と一致したものだけ勝者を採る（fillWinners が検算）。
+  // 抽出結果は新日本と同じ入れ物にキャッシュする（記事は公開後に変わらない）。
+  if (winnerFill?.targets?.length && !opts.noLlm) {
+    const stored = readExtraction(promotion, id);
+    const cached = stored?.promptVersion === PROMPT_VERSION ? stored : null;
+    let matches = cached?.matches ?? null;
+    let model = cached ? `${cached.model} (キャッシュ)` : null;
+    if (!matches && extractor) {
+      const got = await extractor.extract(winnerFill.text);
+      if (got?.length) {
+        writeExtraction(promotion, id, { promptVersion: PROMPT_VERSION, model: extractor.model, matches: got });
+        matches = got;
+        model = extractor.model;
+      }
+    }
+    if (matches?.length) {
+      const { filled, problems } = fillWinners(rawEvent.matches, matches, winnerFill.targets);
+      for (const message of problems) {
+        buf.failures.push({ promotion, step: 'extract', message: `${rawEvent.eventId}: ${message}` });
+      }
+      if (filled) buf.llmFilled.push({ promotion, eventId: rawEvent.eventId, order: filled, model });
     }
   }
 

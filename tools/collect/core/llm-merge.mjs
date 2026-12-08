@@ -126,3 +126,69 @@ export function mergeLlmMatch(llm, card) {
     problems,
   };
 }
+
+/**
+ * 陣営が DOM（公式のカード）で決まっている試合の、勝者だけを LLM の返答から取る。
+ *
+ * 全日本は結果ページの DOM に左右の陣営があるので、LLM に陣営分けを任せる必要が無い。
+ * LLM が返した陣営分けが DOM と一致することを検算に使い（読み違えた返答は陣営が合わない）、
+ * 一致したときだけ、その勝者を DOM の陣営の index に直して結果に入れる。
+ * 決着・時間・決まり手は公式の値（target.pending）を使い、LLM の判断は使わない。
+ *
+ * 採らない場合は理由を problems に積む（黙って捨てない）:
+ * - 対象に無い顔合わせ / 同じ顔合わせが対象に複数ある / 同じ試合を 2 度返した
+ * - 陣営分けが DOM と一致しない（名前の過不足も含む）
+ * - 勝者が読み取れない（-1・範囲外）
+ * - LLM が引き分け・無効と言うのに公式の決まり手は決着
+ *
+ * @param {object[]} matches 興行の試合（result を埋める。破壊的に更新する）
+ * @param {object[]} llmMatches LLM が返した試合
+ * @param {{order: number, segment: string, names: string[], sides: string[][], pending: object}[]} targets
+ * @returns {{ filled: number, problems: string[] }}
+ */
+export function fillWinners(matches, llmMatches, targets) {
+  const problems = [];
+  const done = new Set();
+  let filled = 0;
+
+  for (const llm of llmMatches) {
+    const names = (llm.sides ?? []).flatMap((s) => s.names ?? []);
+    const hits = targets.filter((t) => nameKey(t.names) === nameKey(names));
+    if (hits.length !== 1) {
+      problems.push(hits.length
+        ? `第 ${llm.order} 試合: 同じ顔合わせが対象に複数あり、どの試合か決められない（${names.join(' / ')}）`
+        : `第 ${llm.order} 試合: 勝者を読む対象の試合に同じ顔合わせが無い（${names.join(' / ')}）`);
+      continue;
+    }
+    const t = hits[0];
+    if (done.has(t)) {
+      problems.push(`第 ${t.order} 試合: 同じ試合の抽出結果が複数ある（最初の 1 件だけを使う）`);
+      continue;
+    }
+    done.add(t);
+
+    // 陣営分けの検算。LLM の各陣営が、DOM のどれか 1 つの陣営と名前の集合で一致すること。
+    const llmSides = llm.sides ?? [];
+    const toDom = llmSides.map((s) => t.sides.findIndex((d) => nameKey(d) === nameKey(s.names ?? [])));
+    if (llmSides.length !== t.sides.length || toDom.includes(-1) || new Set(toDom).size !== toDom.length) {
+      problems.push(`第 ${t.order} 試合: 陣営分けがカードの左右と合わない（${llmSides.map((s) => (s.names ?? []).join('・')).join(' vs ')}）`);
+      continue;
+    }
+
+    const w = llm.winnerSideIndex;
+    if (!Number.isInteger(w) || w < 0 || w >= llmSides.length) {
+      problems.push(`第 ${t.order} 試合: 戦評から勝者を読み取れなかった`);
+      continue;
+    }
+    if (DRAWISH.includes(llm.decision)) {
+      problems.push(`第 ${t.order} 試合: 抽出は ${llm.decision} だが、公式の決まり手は決着（${t.pending.finishText ?? t.pending.decision}）`);
+      continue;
+    }
+
+    const match = matches.find((m) => m.order === t.order && m.segment === t.segment);
+    if (!match || match.result) continue; // 既に決まっている試合は上書きしない
+    match.result = { winnerSideIndex: toDom[w], ...t.pending };
+    filled += 1;
+  }
+  return { filled, problems };
+}

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   parse, listTargets, PROMOTION, DOM_MARK, ARTICLE_MARK,
   eventName, extractReportLines, winnerFromReport, cleanName, reportKeyOf, newsPages, loadReports,
-  reportFromRelated, fetchRaw,
+  reportFromRelated, fetchRaw, extractReportBodies, BODY_MARK,
 } from './ajpw.mjs';
 
 const fixture = (name) => readFileSync(new URL(`../__fixtures__/ajpw/${name}`, import.meta.url), 'utf8');
@@ -479,4 +479,106 @@ test('parse: 第0試合の結果は、第1試合の王座戦の注記から決�
   const byKey = Object.fromEntries(event.matches.map((m) => [`${m.segment}:${m.order}`, m]));
   assert.equal(byKey['dark:1'].result, null);
   assert.equal(byKey['card:1'].result.winnerSideIndex, 0);
+});
+
+// --- 勝者を文章でしか書かない詳報（〇×の無い詳報）---
+
+const PROSE_ARTICLE = [
+  'ニュース', 'SHARE', '前売り完売。オープニングコールに参加した。', '',
+  '〈第１試合〉', 'シングルマッチ　30分1本勝負', '本田竜輝　vs　羆嵐', '',
+  '羆嵐が本田をダイビング・セントーンで圧殺した。', '',
+  '〈バックステージコメント〉', '', '羆嵐「借りを返した」', '',
+  '〈第２試合〉', '6人タッグマッチ　30分1本勝負', 'MUSASHI　vs　吉岡世起', '',
+  '吉岡が押さえ込んで3カウントを奪った。', '宮本が誤爆した。', '',
+  '〈第４試合・セミファイナル〉', 'タッグマッチ', 'A　vs　B', '', 'Bが勝った。',
+  '〈リング上のマイク〉', '', '安齊「ありがとう」',
+  'TOP', 'ニュース一覧', 'COPYRIGHT',
+].join('\n');
+
+test('extractReportBodies: 第N試合の見出しから次の〈…〉の見出しまでを試合ごとに取る（コメントは取らない）', () => {
+  assert.deepEqual(extractReportBodies(PROSE_ARTICLE), [
+    { key: '第1試合', text: 'シングルマッチ　30分1本勝負\n本田竜輝　vs　羆嵐\n羆嵐が本田をダイビング・セントーンで圧殺した。' },
+    { key: '第2試合', text: '6人タッグマッチ　30分1本勝負\nMUSASHI　vs　吉岡世起\n吉岡が押さえ込んで3カウントを奪った。\n宮本が誤爆した。' },
+    { key: '第4試合', text: 'タッグマッチ\nA　vs　B\nBが勝った。' },
+  ]);
+});
+
+test('extractReportBodies: 末尾のナビ（TOP 以降）は本文に入れない', () => {
+  const a = ['〈第１試合〉', 'シングルマッチ', 'A　vs　B', 'Aが勝った。', 'TOP', 'ニュース一覧', 'COPYRIGHT'].join('\n');
+  assert.ok(!extractReportBodies(a)[0].text.includes('COPYRIGHT'));
+});
+
+test('extractReportBodies: ダークマッチは対象にしない（番号で突き合わせられない）', () => {
+  const a = ['〈ダークマッチ〉', 'A　vs　B', 'Aが勝った。', '〈第１試合〉', 'C　vs　D', 'Cが勝った。'].join('\n');
+  assert.deepEqual(extractReportBodies(a).map((b) => b.key), ['第1試合']);
+});
+
+const PROSE_RAW = [
+  '開催日', '2026年1月11日（日）', '会場', '新宿FACE', '大会情報', 'Information',
+  DOM_MARK,
+  '#\t第1試合 シングルマッチ 30分1本勝負', 'L\t本田竜輝', 'R\t羆嵐', 'T\t15\t33', 'F\tダイビングセントーン→体固め',
+  '#\t第2試合 6人タッグマッチ 30分1本勝負', 'L\tMUSASHI\t真霜拳號', 'R\t関本大介\t吉岡世起', 'T\t7\t49', 'F\t誤爆→片エビ固め',
+  '#\t第3試合 シングルマッチ 30分1本勝負', 'L\tC', 'R\tD', 'T\t5\t00', 'F\t体固め',
+  ARTICLE_MARK,
+  'URL\thttps://www.all-japan.co.jp/news/news/10022/',
+  'W\t第1試合\t本田竜輝　vs　羆嵐',
+  'W\t第2試合\tMUSASHI　真霜拳號　vs　関本大介　吉岡世起',
+  'W\t第3試合\t〇C　vs　×D',
+  BODY_MARK,
+  'B\t第1試合\t羆嵐が本田をセントーンで圧殺した。',
+  'B\t第2試合\t吉岡が押さえ込んで3カウントを奪った。',
+  'B\t第3試合\tCが勝った。',
+].join('\n');
+const PROSE_TARGET = { id: 'm8562', url: 'https://www.all-japan.co.jp/match/8562/', kind: 'result' };
+
+test('parse: 詳報に〇×が無い試合だけを winnerFill の対象にする（〇×で決まった試合は入れない）', () => {
+  const { event, winnerFill } = parse(PROSE_RAW, PROSE_TARGET);
+  assert.equal(event.matches[2].result.winnerSideIndex, 0, '第3試合は〇×で決まっている');
+  assert.deepEqual(winnerFill.targets.map((t) => t.order), [1, 2]);
+  assert.deepEqual(winnerFill.targets[0], {
+    order: 1, segment: 'card',
+    names: ['本田竜輝', '羆嵐'],
+    sides: [['本田竜輝'], ['羆嵐']],
+    pending: { decision: 'pinfall', finishText: 'ダイビングセントーン', durationSeconds: 933 },
+  });
+  assert.deepEqual(winnerFill.targets[1].sides, [['MUSASHI', '真霜拳號'], ['関本大介', '吉岡世起']]);
+  // 試合の result は埋めない（勝者を決めるのは検算を通った LLM の出力だけ）
+  assert.equal(event.matches[0].result, null);
+});
+
+test('parse: LLM に渡す本文は、対象の試合のカードと本文だけ', () => {
+  const { winnerFill } = parse(PROSE_RAW, PROSE_TARGET);
+  assert.ok(winnerFill.text.includes('第1試合'));
+  assert.ok(winnerFill.text.includes('本田竜輝 / 羆嵐'));
+  assert.ok(winnerFill.text.includes('羆嵐が本田をセントーンで圧殺した。'));
+  assert.ok(winnerFill.text.includes('吉岡が押さえ込んで3カウントを奪った。'));
+  assert.ok(!winnerFill.text.includes('Cが勝った。'), '〇×で決まった試合の本文は渡さない');
+});
+
+test('parse: 詳報の本文が無い・試合の本文が無いときは winnerFill に入れない', () => {
+  const noBody = PROSE_RAW.split(BODY_MARK)[0];
+  assert.equal(parse(noBody, PROSE_TARGET).winnerFill, null);
+  const partial = PROSE_RAW.replace('B\t第1試合\t羆嵐が本田をセントーンで圧殺した。\n', '');
+  assert.deepEqual(parse(partial, PROSE_TARGET).winnerFill.targets.map((t) => t.order), [2]);
+});
+
+test('parse: 〇×が読めない食い違い・王座戦の注記との食い違いは対象にしない（決めない）', () => {
+  // 〇があるのに名前を陣営に当てられない行: 印はあるので LLM に回さない
+  const raw = PROSE_RAW.replace('W\t第1試合\t本田竜輝　vs　羆嵐', 'W\t第1試合\t〇誰か　vs　羆嵐');
+  assert.deepEqual(parse(raw, PROSE_TARGET).winnerFill.targets.map((t) => t.order), [2]);
+});
+
+test('parse: 結果の時間が取れない試合は対象にしない（結果ごと持たせないため）', () => {
+  const raw = PROSE_RAW.replace('T\t15\t33', 'T\t\t');
+  assert.deepEqual(parse(raw, PROSE_TARGET).winnerFill.targets.map((t) => t.order), [2]);
+});
+
+test('fetchRaw: 詳報の本文を試合ごとに BODY_MARK の節として足す', async () => {
+  const f = fakeFetcher({ related: [PREVIEW_1206, REPORT_1206] });
+  f.fetchText = async () => PROSE_ARTICLE;
+  const raw = await fetchRaw(f, RESULT_TARGET);
+  const body = raw.split(BODY_MARK)[1];
+  assert.ok(body.includes('B\t第1試合\t'));
+  assert.ok(body.includes('羆嵐が本田をダイビング・セントーンで圧殺した。'));
+  assert.ok(!body.includes('借りを返した'), 'コメントは入れない');
 });

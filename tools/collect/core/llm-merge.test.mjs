@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { mergeLlmMatch, findCardFor, pairWithCards } from './llm-merge.mjs';
+import { mergeLlmMatch, findCardFor, pairWithCards, fillWinners } from './llm-merge.mjs';
 
 const CARD = {
   order: 1,
@@ -152,4 +152,93 @@ test('カードより多く返してきた分は対応付かない', () => {
   const pairs = pairWithCards([LLM, LLM], [CARD]);
   assert.ok(pairs[0].card);
   assert.equal(pairs[1].card, undefined);
+});
+
+// --- fillWinners: DOM で陣営が分かっている試合の勝者だけを LLM から取る ---
+
+const target = (order, sides, extra = {}) => ({
+  order, segment: 'card', names: sides.flat(), sides,
+  pending: { decision: 'pinfall', finishText: '体固め', durationSeconds: 600 }, ...extra,
+});
+const rawMatch = (order, sides) => ({
+  order, segment: 'card', sides: sides.map((names) => ({ names, teamName: null })), result: null,
+});
+const llmOf = (order, sides, winnerSideIndex, decision = 'pinfall') => ({
+  order, sides: sides.map((names) => ({ names })), winnerSideIndex, decision,
+});
+
+test('fillWinners: 陣営が DOM と一致すれば、LLM の勝者を DOM 側の index で結果に入れる', () => {
+  const sides = [['A', 'B'], ['C', 'D']];
+  const matches = [rawMatch(1, sides)];
+  // LLM は陣営を逆順に返してもよい。DOM の index に直す
+  const { filled, problems } = fillWinners(matches, [llmOf(1, [['C', 'D'], ['A', 'B']], 0)], [target(1, sides)]);
+  assert.deepEqual(problems, []);
+  assert.equal(filled, 1);
+  assert.deepEqual(matches[0].result, {
+    winnerSideIndex: 1, decision: 'pinfall', finishText: '体固め', durationSeconds: 600,
+  });
+});
+
+test('fillWinners: 陣営分けが DOM と合わなければ採らない', () => {
+  const sides = [['A', 'B'], ['C', 'D']];
+  const matches = [rawMatch(1, sides)];
+  const { filled, problems } = fillWinners(matches, [llmOf(1, [['A', 'C'], ['B', 'D']], 0)], [target(1, sides)]);
+  assert.equal(filled, 0);
+  assert.equal(matches[0].result, null);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /陣営/);
+});
+
+test('fillWinners: カードに無い名前・抜けがあれば採らない', () => {
+  const sides = [['A'], ['B']];
+  for (const bad of [[['A'], ['Z']], [['A'], []], [['A', 'B'], ['A']]]) {
+    const matches = [rawMatch(1, sides)];
+    const { filled, problems } = fillWinners(matches, [llmOf(1, bad, 0)], [target(1, sides)]);
+    assert.equal(filled, 0);
+    assert.equal(matches[0].result, null);
+    assert.equal(problems.length, 1);
+  }
+});
+
+test('fillWinners: 勝者が読み取れない（-1・範囲外）なら結果を作らない', () => {
+  const sides = [['A'], ['B']];
+  for (const w of [-1, 2, null]) {
+    const matches = [rawMatch(1, sides)];
+    const { filled, problems } = fillWinners(matches, [llmOf(1, sides, w)], [target(1, sides)]);
+    assert.equal(filled, 0);
+    assert.equal(matches[0].result, null);
+    assert.equal(problems.length, 1);
+  }
+});
+
+test('fillWinners: LLM が引き分け・無効と言うのに公式の決まり手は決着なら採らない（食い違い）', () => {
+  const sides = [['A'], ['B']];
+  const matches = [rawMatch(1, sides)];
+  const { filled, problems } = fillWinners(matches, [llmOf(1, sides, 0, 'draw')], [target(1, sides)]);
+  assert.equal(filled, 0);
+  assert.equal(problems.length, 1);
+});
+
+test('fillWinners: 対象に無い顔合わせ・同じ試合を 2 度返したものは採らない', () => {
+  const sides = [['A'], ['B']];
+  const matches = [rawMatch(1, sides)];
+  const { filled, problems } = fillWinners(matches,
+    [llmOf(1, sides, 0), llmOf(1, sides, 1), llmOf(2, [['X'], ['Y']], 0)], [target(1, sides)]);
+  assert.equal(filled, 1);
+  assert.equal(matches[0].result.winnerSideIndex, 0, '最初の 1 件だけ');
+  assert.equal(problems.length, 2);
+});
+
+test('fillWinners: 同じ顔合わせが対象に 2 試合あれば決められないので採らない', () => {
+  const sides = [['A'], ['B']];
+  const matches = [rawMatch(1, sides), rawMatch(2, sides)];
+  const { filled } = fillWinners(matches, [llmOf(1, sides, 0)], [target(1, sides), target(2, sides)]);
+  assert.equal(filled, 0);
+});
+
+test('fillWinners: 名前は名寄せと同じ正規化で比べる（空白・全半角）', () => {
+  const sides = [['ザイオン'], ['オ デッセイ']];
+  const matches = [rawMatch(1, sides)];
+  const { filled } = fillWinners(matches, [llmOf(1, [['ザイオン'], ['オデッセイ']], 1)], [target(1, sides)]);
+  assert.equal(filled, 1);
 });
