@@ -19,23 +19,17 @@
           "wrestlerIds": [
             "shuhei-taniguchi",
             "atsushi-kotoge",
-            {
-              "name": "大原はじめ"
-            },
+            "hajime-ohara",
             "hi69"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "yuto-koyanagi",
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -62,9 +56,7 @@
             "kenoh",
             "manabu-soya",
             "muhammad-yone",
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         },
@@ -135,9 +127,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro",
             "kai-fujimura"
           ],
@@ -200,9 +190,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },

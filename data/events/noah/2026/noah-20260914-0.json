@@ -6,8 +6,7 @@
   "date": "2026-09-14",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "岡山・岡山コンベンションセンター　1階イベントホール",
+  "venueSlug": "okayama-convention-center",
   "attendance": 388,
   "confirmed": true,
   "matches": [
@@ -19,9 +18,7 @@
         {
           "wrestlerIds": [
             "manabu-soya",
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -53,9 +50,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            },
+            "titus-alexander",
             "black-mensore"
           ],
           "teamName": null
@@ -96,9 +91,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }
@@ -127,9 +120,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェン"
-            }
+            "chen"
           ],
           "teamName": null
         }

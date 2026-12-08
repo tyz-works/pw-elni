@@ -6,8 +6,7 @@
   "date": "2026-02-20",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "広島・広島産業会館 東展示館",
+  "venueSlug": "hiroshima-sangyo-kaikan",
   "attendance": 398,
   "confirmed": true,
   "matches": [
@@ -50,21 +49,15 @@
             "yoshiki-inamura",
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "kenoh",
-            {
-              "name": "大原はじめ"
-            },
-            {
-              "name": "髙橋碧"
-            },
+            "hajime-ohara",
+            "midori-takahashi",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -88,9 +81,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -121,12 +112,8 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "マーク・トゥリュー"
-            },
-            {
-              "name": "キーロン・レイシー"
-            }
+            "mark-trew",
+            "kieron-lacey"
           ],
           "teamName": null
         },
@@ -163,12 +150,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "eita",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -236,9 +219,7 @@
             {
               "name": "ガレノ"
             },
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         }

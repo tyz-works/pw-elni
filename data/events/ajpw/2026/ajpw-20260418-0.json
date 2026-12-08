@@ -6,8 +6,7 @@
   "date": "2026-04-18",
   "doorsOpen": "14:00",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "名古屋金城ふ頭アリーナ メインアリーナ",
+  "venueSlug": "nagoya-kinjo-wharf-arena",
   "attendance": 875,
   "confirmed": true,
   "matches": [

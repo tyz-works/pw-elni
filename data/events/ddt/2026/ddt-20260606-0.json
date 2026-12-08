@@ -6,8 +6,7 @@
   "date": "2026-06-06",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "東京・新宿高島屋1階JR口特設会場",
+  "venueSlug": "tokyo-shinjuku-takashimaya-jr-exit",
   "attendance": null,
   "confirmed": true,
   "matches": [

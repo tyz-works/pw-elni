@@ -1,0 +1,241 @@
+{
+  "eventId": "noah-20260830-0",
+  "promotionSlug": "noah",
+  "name": "FAL OFFICE Presents LETHAL ODYSSEY TOUR 2026",
+  "series": null,
+  "date": "2026-08-30",
+  "doorsOpen": "15:00",
+  "bellTime": "16:00",
+  "venueSlug": "kobe-sanbo-hall",
+  "attendance": 475,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "naomichi-marufuji",
+            "yuto-koyanagi",
+            "hiroya-namiki"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "amakusa",
+            "hiroto-tsuruya",
+            "super-crazy"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 621
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hayata"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "black-mensore"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 131
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kai-fujimura",
+            "jun-masaoka"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "eita",
+            "daiki-odashima"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 558
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tetsuya-naito",
+            "bushi",
+            "ryusei"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "dragon-bane",
+            "alejandro",
+            "katsumi-inahata"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 695
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kenoh",
+            "tetsuya-endo"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ozawa",
+            "masa-kitamiya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 742
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "manabu-soya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yo-hey"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 784
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kaito-kiyomiya",
+            "yoshiki-inamura",
+            "takashi-sugiura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "alpha-wolf",
+            "kazuyuki-fujita",
+            "yuki-iino"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 881
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://www.noah.co.jp/schedule/858/",
+  "sources": [
+    {
+      "url": "https://www.noah.co.jp/schedule/858/",
+      "title": "FAL OFFICE Presents LETHAL ODYSSEY TOUR 2026 | noah",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

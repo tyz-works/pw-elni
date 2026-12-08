@@ -6,8 +6,7 @@
   "date": "2026-11-15",
   "doorsOpen": "14:00",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "愛知・Lives NAGOYA",
+  "venueSlug": "aichi-lives-nagoya",
   "attendance": 402,
   "confirmed": true,
   "matches": [
@@ -79,12 +78,8 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         },

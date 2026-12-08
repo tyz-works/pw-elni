@@ -6,8 +6,7 @@
   "date": "2026-10-12",
   "doorsOpen": "15:15",
   "bellTime": "16:00",
-  "venueSlug": null,
-  "venueName": "香川・高松シンボルタワー 1F展示場",
+  "venueSlug": "takamatsu-symbol-tower",
   "attendance": 368,
   "confirmed": true,
   "matches": [
@@ -89,9 +88,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
+            "hayata",
             "daiki-odashima"
           ],
           "teamName": null
@@ -153,12 +150,8 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            }
+            "karl-anderson",
+            "doc-gallows"
           ],
           "teamName": null
         }

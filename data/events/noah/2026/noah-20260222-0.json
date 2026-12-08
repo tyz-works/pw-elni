@@ -6,8 +6,7 @@
   "date": "2026-02-22",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "熊本・グランメッセ熊本Dホール",
+  "venueSlug": "kumamoto-granmesse",
   "attendance": 540,
   "confirmed": true,
   "matches": [
@@ -22,9 +21,7 @@
             {
               "name": "ガレノ"
             },
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         },
@@ -32,9 +29,7 @@
           "wrestlerIds": [
             "kenoh",
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -58,9 +53,7 @@
         {
           "wrestlerIds": [
             "naomichi-marufuji",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },
@@ -126,12 +119,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "マーク・トゥリュー"
-            },
-            {
-              "name": "キーロン・レイシー"
-            }
+            "mark-trew",
+            "kieron-lacey"
           ],
           "teamName": null
         }
@@ -161,12 +150,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "eita",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -229,9 +214,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -265,9 +248,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }

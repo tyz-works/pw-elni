@@ -6,8 +6,7 @@
   "date": "2026-09-17",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "広島・広島産業会館 東展示館",
+  "venueSlug": "hiroshima-sangyo-kaikan",
   "attendance": 482,
   "confirmed": true,
   "matches": [
@@ -58,9 +57,7 @@
         {
           "wrestlerIds": [
             "shane-haste",
-            {
-              "name": "HAYATA"
-            },
+            "hayata",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -93,12 +90,8 @@
         {
           "wrestlerIds": [
             "naomichi-marufuji",
-            {
-              "name": "チェン"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "chen",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -127,9 +120,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         }

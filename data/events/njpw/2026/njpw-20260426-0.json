@@ -6,8 +6,7 @@
   "date": "2026-04-26",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "山口・KDDI維新ホール",
+  "venueSlug": "yamaguchi-kddi-ishin-hall",
   "attendance": 737,
   "confirmed": true,
   "matches": [
@@ -79,9 +78,7 @@
         {
           "wrestlerIds": [
             "yoh",
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "shota-umino"
           ],
           "teamName": null
@@ -90,9 +87,7 @@
           "wrestlerIds": [
             "yoshinobu-kanemaru",
             "yujiro-takahashi",
-            {
-              "name": "チェーズ・オーエンズ"
-            }
+            "chase-owens"
           ],
           "teamName": null
         }
@@ -194,9 +189,7 @@
           "wrestlerIds": [
             "sho",
             "douki",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null

@@ -81,9 +81,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "kenoh",
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         }
@@ -107,9 +105,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            }
+            "kid-lykos-1"
           ],
           "teamName": null
         }
@@ -133,9 +129,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-2"
           ],
           "teamName": null
         }

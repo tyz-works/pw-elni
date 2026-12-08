@@ -52,9 +52,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェーズ・オーエンズ"
-            }
+            "chase-owens"
           ],
           "teamName": null
         }
@@ -108,9 +106,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "shota-umino"
           ],
           "teamName": null
@@ -154,9 +150,7 @@
             "yoshinobu-kanemaru",
             "sho",
             "yujiro-takahashi",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null

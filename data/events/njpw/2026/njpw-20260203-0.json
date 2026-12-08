@@ -6,8 +6,7 @@
   "date": "2026-02-03",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "福島・いわき市立総合体育館",
+  "venueSlug": "fukushima-iwaki-city-gymnasium",
   "attendance": 742,
   "confirmed": true,
   "matches": [
@@ -18,9 +17,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "村島 克哉"
-            }
+            "katsuya-murashima"
           ],
           "teamName": null
         },
@@ -150,9 +147,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "yuya-uemura",
             "shota-umino"
           ],

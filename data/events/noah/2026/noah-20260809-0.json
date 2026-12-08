@@ -20,9 +20,7 @@
             "muhammad-yone",
             "atsushi-kotoge",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },
@@ -31,9 +29,7 @@
             "dragon-bane",
             "alejandro",
             "shuji-kondo",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -56,21 +52,15 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "yuto-koyanagi",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -93,9 +83,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
+            "eita",
             "daiki-odashima"
           ],
           "teamName": null
@@ -126,9 +114,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -163,9 +149,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         }

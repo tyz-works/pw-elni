@@ -143,9 +143,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -244,20 +242,14 @@
         {
           "wrestlerIds": [
             "shane-haste",
-            {
-              "name": "マイキー・ニコルス"
-            }
+            "mikey-nicholls"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            }
+            "karl-anderson",
+            "doc-gallows"
           ],
           "teamName": null
         }

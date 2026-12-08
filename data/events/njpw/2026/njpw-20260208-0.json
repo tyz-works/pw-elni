@@ -6,8 +6,7 @@
   "date": "2026-02-08",
   "doorsOpen": "17:00",
   "bellTime": "18:00",
-  "venueSlug": null,
-  "venueName": "大阪・大阪府立体育会館・第2競技場（エディオンアリーナ大阪）",
+  "venueSlug": "osaka-edion-arena-osaka",
   "attendance": 888,
   "confirmed": true,
   "matches": [
@@ -50,17 +49,13 @@
         {
           "wrestlerIds": [
             "shoma-kato",
-            {
-              "name": "本間 朋晃"
-            }
+            "tomoaki-honma"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "村島 克哉"
-            },
+            "katsuya-murashima",
             "tiger-mask"
           ],
           "teamName": null

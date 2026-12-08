@@ -6,8 +6,7 @@
   "date": "2026-02-14",
   "doorsOpen": "12:15",
   "bellTime": "13:00",
-  "venueSlug": null,
-  "venueName": "東京・品川プリンスホテル Club eX",
+  "venueSlug": "tokyo-shinagawa-prince-hotel-club-ex",
   "attendance": 251,
   "confirmed": true,
   "matches": [
@@ -19,21 +18,15 @@
         {
           "wrestlerIds": [
             "manabu-soya",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "稲畑勝巳"
-            },
+            "eita",
+            "katsumi-inahata",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -59,9 +52,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -69,9 +60,7 @@
           "wrestlerIds": [
             "shuhei-taniguchi",
             "shuji-kondo",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         }
@@ -104,9 +93,7 @@
             {
               "name": "ガレノ"
             },
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         }
@@ -221,12 +208,8 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "マーク・トゥリュー"
-            },
-            {
-              "name": "キーロン・レイシー"
-            }
+            "mark-trew",
+            "kieron-lacey"
           ],
           "teamName": null
         },

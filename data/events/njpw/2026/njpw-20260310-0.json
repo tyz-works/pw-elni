@@ -6,8 +6,7 @@
   "date": "2026-03-10",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "岡山・シゲトーアリーナ岡山",
+  "venueSlug": "okayama-shigeto-arena",
   "attendance": 1233,
   "confirmed": true,
   "matches": [
@@ -117,9 +116,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "shota-umino",
             "satoshi-kojima"
           ],
@@ -127,9 +124,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェーズ・オーエンズ"
-            },
+            "chase-owens",
             "yujiro-takahashi",
             "ren-narita"
           ],
@@ -191,9 +186,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "ドン・ファレ"
-            }
+            "don-fale"
           ],
           "teamName": null
         }

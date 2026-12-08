@@ -6,8 +6,7 @@
   "date": "2026-08-29",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "広島・広島県立ふくやま産業交流館(ビッグローズ)",
+  "venueSlug": "fukuyama-big-rose",
   "attendance": 387,
   "confirmed": true,
   "matches": [
@@ -18,9 +17,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         },
@@ -49,9 +46,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -121,9 +116,7 @@
           "wrestlerIds": [
             "yoshiki-inamura",
             "kazuyuki-fujita",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -212,9 +205,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            },
+            "hayata",
             {
               "name": "進祐哉"
             },

@@ -6,8 +6,7 @@
   "date": "2026-03-25",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "東京・品川ステラボール",
+  "venueSlug": "tokyo-shinagawa-stella-ball",
   "attendance": 455,
   "confirmed": true,
   "matches": [
@@ -19,12 +18,8 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
-            {
-              "name": "髙橋碧"
-            }
+            "harutoki",
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -32,9 +27,7 @@
           "wrestlerIds": [
             "atsushi-kotoge",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         }
@@ -90,18 +83,14 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "manabu-soya",
-            {
-              "name": "Eita"
-            },
+            "eita",
             "black-mensore"
           ],
           "teamName": null
@@ -131,9 +120,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -156,9 +143,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "muhammad-yone",
             "yuto-koyanagi"
           ],

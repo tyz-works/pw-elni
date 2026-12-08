@@ -17,17 +17,13 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "田中将斗"
-            }
+            "masato-tanaka"
           ],
           "teamName": null
         }
@@ -50,9 +46,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "高瀬みゆき"
-            },
+            "takase-miyuki",
             {
               "name": "マリー・マレンコ"
             },
@@ -95,9 +89,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -218,9 +210,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "愚零闘咲夜"
-            }
+            "great-sakuya"
           ],
           "teamName": null
         }

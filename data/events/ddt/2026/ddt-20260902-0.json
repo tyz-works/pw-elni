@@ -6,8 +6,7 @@
   "date": "2026-09-02",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "東京・BOATRACE多摩川",
+  "venueSlug": "tokyo-boatrace-tamagawa",
   "attendance": null,
   "confirmed": true,
   "matches": [

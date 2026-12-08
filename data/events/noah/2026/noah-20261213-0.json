@@ -6,8 +6,7 @@
   "date": "2026-12-13",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "大阪・ATCホール ※B2階",
+  "venueSlug": "osaka-atc-hall",
   "attendance": null,
   "confirmed": true,
   "matches": [
@@ -104,9 +103,7 @@
           "wrestlerIds": [
             "yoshiki-inamura",
             "kazuyuki-fujita",
-            {
-              "name": "キッド・ライコス1号"
-            }
+            "kid-lykos-1"
           ],
           "teamName": null
         }
@@ -130,9 +127,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-2"
           ],
           "teamName": null
         }

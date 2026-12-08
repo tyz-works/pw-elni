@@ -85,9 +85,7 @@
             "naomichi-marufuji",
             "dragon-bane",
             "alejandro",
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-2"
           ],
           "teamName": null
         },
@@ -161,9 +159,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            }
+            "kid-lykos-1"
           ],
           "teamName": null
         }

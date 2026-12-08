@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260618-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】AEW Dynamite",
+  "series": null,
+  "date": "2026-06-18",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260618_aew/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260618_aew/",
+      "title": "【他団体参戦】AEW Dynamite | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

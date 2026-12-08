@@ -6,8 +6,7 @@
   "date": "2026-09-09",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "品川プリンスホテル ステラボール",
+  "venueSlug": "tokyo-shinagawa-stella-ball",
   "attendance": 775,
   "confirmed": true,
   "matches": [

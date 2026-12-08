@@ -128,12 +128,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "彩羽匠"
-            },
-            {
-              "name": "高瀬みゆき"
-            },
+            "takumi-iroha",
+            "takase-miyuki",
             "utami-hayashishita"
           ],
           "teamName": null

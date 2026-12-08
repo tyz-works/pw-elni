@@ -6,8 +6,7 @@
   "date": "2026-05-22",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "大阪・大阪市中央体育館・サブアリーナ（Asue アリーナ大阪）",
+  "venueSlug": "osaka-asue-arena-osaka-sub",
   "attendance": 1192,
   "confirmed": true,
   "matches": [

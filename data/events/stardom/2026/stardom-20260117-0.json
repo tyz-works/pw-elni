@@ -6,8 +6,7 @@
   "date": "2026-01-17",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "エディオンアリーナ大阪 第２競技場",
+  "venueSlug": "osaka-edion-arena-osaka",
   "attendance": 550,
   "confirmed": true,
   "matches": [
@@ -161,9 +160,7 @@
           "wrestlerIds": [
             "saya-iida",
             "bea-priestley",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "yuria-hime"
           ],
           "teamName": null

@@ -62,7 +62,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": 15,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "double-arm-suplex",
+        "durationSeconds": 383
+      },
       "confirmed": true,
       "notes": null
     },

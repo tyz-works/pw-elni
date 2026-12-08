@@ -6,8 +6,7 @@
   "date": "2026-02-07",
   "doorsOpen": "15:00",
   "bellTime": "16:00",
-  "venueSlug": null,
-  "venueName": "大阪・タケダハムはびきのコロセアム（羽曳野市立総合スポーツセンター）",
+  "venueSlug": "osaka-habikino-colosseum",
   "attendance": 805,
   "confirmed": true,
   "matches": [
@@ -18,9 +17,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "村島 克哉"
-            }
+            "katsuya-murashima"
           ],
           "teamName": null
         },
@@ -130,9 +127,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "yuya-uemura",
             "shota-umino"
           ],

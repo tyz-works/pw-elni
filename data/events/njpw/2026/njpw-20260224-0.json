@@ -6,8 +6,7 @@
   "date": "2026-02-24",
   "doorsOpen": "17:00",
   "bellTime": "18:00",
-  "venueSlug": null,
-  "venueName": "大阪・大阪府立体育会館・第2競技場（エディオンアリーナ大阪）",
+  "venueSlug": "osaka-edion-arena-osaka",
   "attendance": 905,
   "confirmed": true,
   "matches": [
@@ -38,6 +37,39 @@
         "decision": "pinfall",
         "finishMoveSlug": null,
         "durationSeconds": 412
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tiger-mask",
+            "satoshi-kojima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "masatora-yasuda",
+            {
+              "name": "イホ・デ・ストゥーカ・ジュニア"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 472
       },
       "confirmed": true,
       "notes": null
@@ -112,6 +144,41 @@
         "decision": "pinfall",
         "finishMoveSlug": null,
         "durationSeconds": 663
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "templario",
+            "atlantis-jr",
+            {
+              "name": "アトランティス"
+            }
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "soberano-jr",
+            "hechicero",
+            "ultimo-guerrero"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 864
       },
       "confirmed": true,
       "notes": null

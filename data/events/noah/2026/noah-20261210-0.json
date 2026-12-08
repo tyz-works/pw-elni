@@ -188,12 +188,8 @@
           "wrestlerIds": [
             "kenoh",
             "daiki-odashima",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }

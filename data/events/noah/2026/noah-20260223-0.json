@@ -6,8 +6,7 @@
   "date": "2026-02-23",
   "doorsOpen": "12:00",
   "bellTime": "13:00",
-  "venueSlug": null,
-  "venueName": "福岡・アクロス福岡イベントホール",
+  "venueSlug": "fukuoka-acros-fukuoka",
   "attendance": 559,
   "confirmed": true,
   "matches": [
@@ -19,9 +18,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         },
@@ -59,9 +56,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -94,9 +89,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }
@@ -126,12 +119,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "eita",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -154,9 +143,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -187,12 +174,8 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "マーク・トゥリュー"
-            },
-            {
-              "name": "キーロン・レイシー"
-            }
+            "mark-trew",
+            "kieron-lacey"
           ],
           "teamName": null
         },
@@ -224,9 +207,7 @@
           "wrestlerIds": [
             "yoshiki-inamura",
             "manabu-soya",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },

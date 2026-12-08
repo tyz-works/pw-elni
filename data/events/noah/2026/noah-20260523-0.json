@@ -28,9 +28,7 @@
         {
           "wrestlerIds": [
             "kenta",
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -56,12 +54,8 @@
           "wrestlerIds": [
             "manabu-soya",
             "yuki-iino",
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "髙橋碧"
-            }
+            "eita",
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -124,9 +118,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "kenoh",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "daiki-odashima"
           ],
           "teamName": null
@@ -160,20 +152,14 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }

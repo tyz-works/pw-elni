@@ -6,8 +6,7 @@
   "date": "2026-01-25",
   "doorsOpen": "16:30",
   "bellTime": "17:30",
-  "venueSlug": null,
-  "venueName": "大阪・エディオンアリーナ大阪第2競技場",
+  "venueSlug": "osaka-edion-arena-osaka",
   "attendance": 665,
   "confirmed": true,
   "matches": [
@@ -20,9 +19,7 @@
           "wrestlerIds": [
             "manabu-soya",
             "tetsuya-endo",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore",
             "hiroto-tsuruya"
           ],
@@ -30,17 +27,11 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
+            "eita",
             "daiki-odashima",
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "yuto-koyanagi",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -67,9 +58,7 @@
             {
               "name": "ガレノ"
             },
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         },
@@ -79,9 +68,7 @@
             {
               "name": "クワイエット・ストーム"
             },
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         }
@@ -172,9 +159,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }

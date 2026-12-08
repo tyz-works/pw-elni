@@ -6,8 +6,7 @@
   "date": "2026-08-23",
   "doorsOpen": "14:30",
   "bellTime": "16:00",
-  "venueSlug": null,
-  "venueName": "神奈川・カルッツかわさき",
+  "venueSlug": "kanagawa-kalutz-kawasaki",
   "attendance": 1575,
   "confirmed": true,
   "matches": [
@@ -51,9 +50,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         },
@@ -65,9 +62,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -131,9 +126,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "kenoh",
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         }
@@ -156,17 +149,13 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -189,9 +178,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "大原はじめ"
-            },
+            "hajime-ohara",
             "atsushi-kotoge"
           ],
           "teamName": null

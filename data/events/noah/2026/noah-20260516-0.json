@@ -6,8 +6,7 @@
   "date": "2026-05-16",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "山梨・小瀬スポーツ公園体育館サブアリーナ",
+  "venueSlug": "yamanashi-kose-sports-park-gymnasium-sub",
   "attendance": 294,
   "confirmed": true,
   "matches": [
@@ -18,17 +17,13 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -81,12 +76,8 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
-            {
-              "name": "Eita"
-            },
+            "hayata",
+            "eita",
             "hi69",
             "daiki-odashima"
           ],
@@ -151,9 +142,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro"
           ],
           "teamName": null
@@ -161,12 +150,8 @@
         {
           "wrestlerIds": [
             "kenoh",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }
@@ -198,9 +183,7 @@
         {
           "wrestlerIds": [
             "kenta",
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "hiroto-tsuruya"
           ],
           "teamName": null

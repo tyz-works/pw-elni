@@ -54,9 +54,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },
@@ -87,9 +85,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "manabu-soya",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "daiki-odashima"
           ],
           "teamName": null
@@ -128,9 +124,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -156,9 +150,7 @@
             "yoshiki-inamura",
             "kazuyuki-fujita",
             "dragon-bane",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         },
@@ -167,9 +159,7 @@
             "kenta",
             "shane-haste",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }
@@ -193,21 +183,15 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            },
+            "karl-anderson",
+            "doc-gallows",
             "super-crazy"
           ],
           "teamName": null

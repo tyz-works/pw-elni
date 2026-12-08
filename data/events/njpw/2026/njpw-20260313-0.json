@@ -6,8 +6,7 @@
   "date": "2026-03-13",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "大阪・金岡公園体育館",
+  "venueSlug": "osaka-kanaoka-park-gymnasium",
   "attendance": 800,
   "confirmed": true,
   "matches": [
@@ -25,9 +24,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェーズ・オーエンズ"
-            },
+            "chase-owens",
             "yujiro-takahashi"
           ],
           "teamName": null
@@ -93,9 +90,7 @@
         {
           "wrestlerIds": [
             "yoshinobu-kanemaru",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita"
           ],
           "teamName": null
@@ -119,9 +114,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "yuya-uemura"
           ],
           "teamName": null

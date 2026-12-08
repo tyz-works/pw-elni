@@ -17,12 +17,8 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "晴斗希"
-            },
+            "eita",
+            "harutoki",
             "alejandro"
           ],
           "teamName": null
@@ -85,13 +81,9 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -99,9 +91,7 @@
           "wrestlerIds": [
             "kenoh",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         }
@@ -130,9 +120,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -201,9 +189,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
+            "hayata",
             "hiroto-tsuruya"
           ],
           "teamName": null

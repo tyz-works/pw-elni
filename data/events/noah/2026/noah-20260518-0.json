@@ -17,9 +17,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "愚零闘咲夜"
-            }
+            "great-sakuya"
           ],
           "teamName": null
         },
@@ -50,9 +48,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "田中将斗"
-            },
+            "masato-tanaka",
             {
               "name": "日高郁人"
             }
@@ -122,25 +118,19 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-2"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         }
@@ -163,9 +153,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "彩羽匠"
-            },
+            "takumi-iroha",
             {
               "name": "暁千華"
             }
@@ -277,9 +265,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         }

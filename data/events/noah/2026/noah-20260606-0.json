@@ -6,8 +6,7 @@
   "date": "2026-06-06",
   "doorsOpen": "14:00",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "秋田・秋田ふるさと村ドーム劇場",
+  "venueSlug": "akita-furusato-mura-dome-theater",
   "attendance": 525,
   "confirmed": true,
   "matches": [
@@ -47,9 +46,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         },
@@ -84,16 +81,10 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            },
+            "kid-lykos-1",
+            "kid-lykos-2",
             "hi69",
-            {
-              "name": "大原はじめ"
-            }
+            "hajime-ohara"
           ],
           "teamName": null
         },
@@ -133,12 +124,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            },
+            "karl-anderson",
+            "doc-gallows",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -164,21 +151,15 @@
           "wrestlerIds": [
             "kaito-kiyomiya",
             "alejandro",
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            },
-            {
-              "name": "髙橋碧"
-            }
+            "hayata",
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -209,9 +190,7 @@
         {
           "wrestlerIds": [
             "kenta",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         }

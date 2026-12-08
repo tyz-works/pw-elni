@@ -118,9 +118,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "アトランティス・ジュニア"
-            },
+            "atlantis-jr",
             {
               "name": "アトランティス"
             }
@@ -186,6 +184,35 @@
       "notes": null
     },
     {
+      "order": 6,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "templario"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "soberano-jr"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 10,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "time-limit-draw",
+        "finishMoveSlug": null,
+        "durationSeconds": 600
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
       "order": 7,
       "segment": "card",
       "matchType": "tag",
@@ -200,9 +227,7 @@
         {
           "wrestlerIds": [
             "sho",
-            {
-              "name": "ウルティモ・ゲレーロ"
-            }
+            "ultimo-guerrero"
           ],
           "teamName": null
         }

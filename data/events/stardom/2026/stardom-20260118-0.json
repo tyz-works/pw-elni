@@ -6,8 +6,7 @@
   "date": "2026-01-18",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "エディオンアリーナ大阪 第２競技場",
+  "venueSlug": "osaka-edion-arena-osaka",
   "attendance": 567,
   "confirmed": true,
   "matches": [
@@ -117,9 +116,7 @@
         {
           "wrestlerIds": [
             "saya-iida",
-            {
-              "name": "向後桃"
-            }
+            "momo-kohgo"
           ],
           "teamName": null
         },

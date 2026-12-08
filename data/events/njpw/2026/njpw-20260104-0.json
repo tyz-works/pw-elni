@@ -11,6 +11,87 @@
   "confirmed": true,
   "matches": [
     {
+      "order": 1,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "master-wato",
+            "yoh",
+            "toru-yano"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "boltin-oleg",
+            "yoshi-hashi",
+            "hirooki-goto"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kaisei-takechi",
+            "yuya-uemura",
+            "shota-umino"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hartley-jackson",
+            "ryohei-oiwa",
+            "zack-sabre-jr"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ryusuke-taguchi",
+            "tiger-mask",
+            "togi-makabe"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "satoshi-kojima",
+            "taichi",
+            "tomohiro-ishii"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "clark-connors",
+            "oskar",
+            "yuto-ice"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yoshinobu-kanemaru",
+            "sanada",
+            "ren-narita"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 3,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1243
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
       "order": 2,
       "segment": "card",
       "matchType": "singles",
@@ -186,9 +267,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "棚橋 弘至"
-            }
+            "hiroshi-tanahashi"
           ],
           "teamName": null
         },

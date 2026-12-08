@@ -19,9 +19,7 @@
           "wrestlerIds": [
             "tetsuya-endo",
             "dragon-bane",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -52,9 +50,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "daiki-odashima",
             "yuto-koyanagi"
           ],
@@ -63,12 +59,8 @@
         {
           "wrestlerIds": [
             "super-crazy",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         },
@@ -101,9 +93,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "yoshiki-inamura",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         },
@@ -223,17 +213,13 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            }
+            "eita"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }

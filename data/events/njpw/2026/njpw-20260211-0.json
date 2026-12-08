@@ -6,8 +6,7 @@
   "date": "2026-02-11",
   "doorsOpen": "13:30",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "大阪・大阪府立体育会館（エディオンアリーナ大阪）",
+  "venueSlug": "osaka-edion-arena-osaka",
   "attendance": 5507,
   "confirmed": true,
   "matches": [
@@ -26,9 +25,7 @@
         {
           "wrestlerIds": [
             "shoma-kato",
-            {
-              "name": "村島 克哉"
-            }
+            "katsuya-murashima"
           ],
           "teamName": null
         }

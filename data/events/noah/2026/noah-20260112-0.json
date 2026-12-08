@@ -6,8 +6,7 @@
   "date": "2026-01-12",
   "doorsOpen": "16:30",
   "bellTime": "17:30",
-  "venueSlug": null,
-  "venueName": "群馬・日本トーターグリーンドーム前橋サブイベントエリア",
+  "venueSlug": "maebashi-green-dome-sub-event-area",
   "attendance": 297,
   "confirmed": true,
   "matches": [
@@ -18,20 +17,14 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
-            {
-              "name": "晴斗希"
-            }
+            "eita",
+            "harutoki"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "稲畑勝巳"
-            },
+            "katsumi-inahata",
             "hiroto-tsuruya"
           ],
           "teamName": null
@@ -55,9 +48,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "black-mensore"
           ],
           "teamName": null
@@ -65,9 +56,7 @@
         {
           "wrestlerIds": [
             "yuto-koyanagi",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -92,9 +81,7 @@
           "wrestlerIds": [
             "kenta",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },

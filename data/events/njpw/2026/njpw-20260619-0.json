@@ -6,8 +6,7 @@
   "date": "2026-06-19",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "長野・茅野市民館マルチホール",
+  "venueSlug": "chino-civic-center-multi-hall",
   "attendance": 568,
   "confirmed": true,
   "matches": [

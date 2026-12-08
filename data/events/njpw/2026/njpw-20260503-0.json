@@ -51,9 +51,7 @@
         {
           "wrestlerIds": [
             "masatora-yasuda",
-            {
-              "name": "本間 朋晃"
-            }
+            "tomoaki-honma"
           ],
           "teamName": null
         },
@@ -159,9 +157,7 @@
         {
           "wrestlerIds": [
             "yujiro-takahashi",
-            {
-              "name": "チェーズ・オーエンズ"
-            }
+            "chase-owens"
           ],
           "teamName": null
         }
@@ -227,9 +223,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "ドン・ファレ"
-            }
+            "don-fale"
           ],
           "teamName": null
         }

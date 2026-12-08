@@ -6,8 +6,7 @@
   "date": "2026-01-18",
   "doorsOpen": "14:30",
   "bellTime": "16:00",
-  "venueSlug": null,
-  "venueName": "千葉・佐倉市民体育館",
+  "venueSlug": "chiba-sakura-civic-gymnasium",
   "attendance": 1693,
   "confirmed": true,
   "matches": [
@@ -49,9 +48,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "村島 克哉"
-            },
+            "katsuya-murashima",
             "master-wato",
             "yoh"
           ],
@@ -160,9 +157,7 @@
           "wrestlerIds": [
             "satoshi-kojima",
             "taichi",
-            {
-              "name": "石井 智宏"
-            }
+            "tomohiro-ishii"
           ],
           "teamName": null
         }

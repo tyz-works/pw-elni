@@ -6,8 +6,7 @@
   "date": "2026-05-29",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "新潟・燕市民体育館",
+  "venueSlug": "tsubame-civic-gymnasium",
   "attendance": 825,
   "confirmed": true,
   "matches": [

@@ -6,8 +6,7 @@
   "date": "2026-03-20",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "ボートレース宮島 イベントホール",
+  "venueSlug": "hiroshima-boatrace-miyajima-event-hall",
   "attendance": 450,
   "confirmed": true,
   "matches": [
@@ -19,9 +18,7 @@
         {
           "wrestlerIds": [
             "hanan",
-            {
-              "name": "向後桃"
-            },
+            "momo-kohgo",
             "yuria-hime"
           ],
           "teamName": null

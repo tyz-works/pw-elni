@@ -17,9 +17,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "大原はじめ"
-            },
+            "hajime-ohara",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -27,9 +25,7 @@
         {
           "wrestlerIds": [
             "hi69",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -113,9 +109,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "晴斗希"
-            },
+            "harutoki",
             "alejandro"
           ],
           "teamName": null
@@ -156,12 +150,8 @@
         {
           "wrestlerIds": [
             "manabu-soya",
-            {
-              "name": "AMAKUSA"
-            },
-            {
-              "name": "稲畑勝巳"
-            }
+            "amakusa",
+            "katsumi-inahata"
           ],
           "teamName": null
         }
@@ -222,12 +212,8 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            },
+            "karl-anderson",
+            "doc-gallows",
             "super-crazy"
           ],
           "teamName": null
@@ -237,9 +223,7 @@
             "kenta",
             "shane-haste",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }

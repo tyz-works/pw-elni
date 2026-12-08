@@ -39,9 +39,7 @@
         {
           "wrestlerIds": [
             "axe-wang",
-            {
-              "name": "小畑 詩音"
-            },
+            "shion-obata",
             "tatsuya-matsumoto"
           ],
           "teamName": null
@@ -107,9 +105,7 @@
         {
           "wrestlerIds": [
             "taisei-nakahara",
-            {
-              "name": "アレックス・ゼイン"
-            },
+            "alex-zayne",
             {
               "name": "ランス・アーチャー"
             }
@@ -175,12 +171,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェーズ・オーエンズ"
-            },
-            {
-              "name": "ドン・ファレ"
-            }
+            "chase-owens",
+            "don-fale"
           ],
           "teamName": null
         }

@@ -120,9 +120,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "ドク・ギャローズ"
-            }
+            "doc-gallows"
           ],
           "teamName": null
         }
@@ -177,9 +175,7 @@
         {
           "wrestlerIds": [
             "naomichi-marufuji",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -217,9 +213,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            }
+            "karl-anderson"
           ],
           "teamName": null
         }

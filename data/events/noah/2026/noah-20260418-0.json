@@ -6,8 +6,7 @@
   "date": "2026-04-18",
   "doorsOpen": "16:30",
   "bellTime": "17:30",
-  "venueSlug": null,
-  "venueName": "新潟・万代島多目的広場大かま",
+  "venueSlug": "niigata-bandaijima-okama",
   "attendance": 781,
   "confirmed": true,
   "matches": [
@@ -26,9 +25,7 @@
         {
           "wrestlerIds": [
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         }
@@ -53,9 +50,7 @@
           "wrestlerIds": [
             "naomichi-marufuji",
             "kenoh",
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -63,12 +58,8 @@
         {
           "wrestlerIds": [
             "muhammad-yone",
-            {
-              "name": "大原はじめ"
-            },
-            {
-              "name": "稲畑勝巳"
-            },
+            "hajime-ohara",
+            "katsumi-inahata",
             "black-mensore"
           ],
           "teamName": null
@@ -158,9 +149,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "晴斗希"
-            }
+            "harutoki"
           ],
           "teamName": null
         },
@@ -227,12 +216,8 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         },
@@ -240,9 +225,7 @@
           "wrestlerIds": [
             "shane-haste",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }

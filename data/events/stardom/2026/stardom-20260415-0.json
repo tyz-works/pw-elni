@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20260415-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】Pandemonium: Pro Wrestling ラスベガス",
+  "series": null,
+  "date": "2026-04-15",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20260416_panda/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20260416_panda/",
+      "title": "【他団体参戦】Pandemonium: Pro Wrestling ラスベガス | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

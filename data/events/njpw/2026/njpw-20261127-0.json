@@ -72,9 +72,7 @@
         {
           "wrestlerIds": [
             "taisei-nakahara",
-            {
-              "name": "アレックス・ゼイン"
-            },
+            "alex-zayne",
             {
               "name": "ランス・アーチャー"
             }
@@ -173,12 +171,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "チェーズ・オーエンズ"
-            },
-            {
-              "name": "ドン・ファレ"
-            }
+            "chase-owens",
+            "don-fale"
           ],
           "teamName": null
         }

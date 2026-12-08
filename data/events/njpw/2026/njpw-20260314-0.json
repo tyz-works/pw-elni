@@ -6,8 +6,7 @@
   "date": "2026-03-14",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "愛知・名古屋金城ふ頭アリーナ",
+  "venueSlug": "nagoya-kinjo-wharf-arena",
   "attendance": 1449,
   "confirmed": true,
   "matches": [
@@ -62,12 +61,8 @@
         {
           "wrestlerIds": [
             "yoshinobu-kanemaru",
-            {
-              "name": "チェーズ・オーエンズ"
-            },
-            {
-              "name": "ドン・ファレ"
-            }
+            "chase-owens",
+            "don-fale"
           ],
           "teamName": null
         }
@@ -79,6 +74,37 @@
         "decision": "pinfall",
         "finishMoveSlug": null,
         "durationSeconds": 517
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tomoaki-honma",
+            "yuya-uemura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yota-tsuji",
+            "shingo-takagi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 20,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 659
       },
       "confirmed": true,
       "notes": null

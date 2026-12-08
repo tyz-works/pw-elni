@@ -6,8 +6,7 @@
   "date": "2026-07-05",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "大阪・ATCホール Cホール",
+  "venueSlug": "osaka-atc-hall",
   "attendance": 697,
   "confirmed": true,
   "matches": [

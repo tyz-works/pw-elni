@@ -6,8 +6,7 @@
   "date": "2026-12-05",
   "doorsOpen": "16:00",
   "bellTime": "17:00",
-  "venueSlug": null,
-  "venueName": "山梨・笛吹市いちのみや桃の里スポーツ公園体育館",
+  "venueSlug": "fuefuki-ichinomiya-momo-no-sato-sports-park",
   "attendance": 249,
   "confirmed": true,
   "matches": [
@@ -89,9 +88,7 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "タイタス・アレクサンダー"
-            },
+            "titus-alexander",
             "yuto-koyanagi"
           ],
           "teamName": null
@@ -184,12 +181,8 @@
         {
           "wrestlerIds": [
             "yoshiki-inamura",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }

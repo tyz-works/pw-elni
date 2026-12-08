@@ -6,8 +6,7 @@
   "date": "2026-01-01",
   "doorsOpen": "14:00",
   "bellTime": "15:00",
-  "venueSlug": null,
-  "venueName": "東京・日本武道館",
+  "venueSlug": "tokyo-nippon-budokan",
   "attendance": 6278,
   "confirmed": true,
   "matches": [
@@ -34,9 +33,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "Eita"
-            },
+            "eita",
             "shuji-kondo"
           ],
           "teamName": null
@@ -131,9 +128,7 @@
             "kenta",
             "ulka-sasaki",
             "tetsuya-endo",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         },
@@ -141,9 +136,7 @@
           "wrestlerIds": [
             "atsushi-kotoge",
             "muhammad-yone",
-            {
-              "name": "大原はじめ"
-            },
+            "hajime-ohara",
             "hi69"
           ],
           "teamName": null
@@ -205,12 +198,8 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "カール・アンダーソン"
-            },
-            {
-              "name": "ドク・ギャローズ"
-            }
+            "karl-anderson",
+            "doc-gallows"
           ],
           "teamName": null
         }
@@ -272,9 +261,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            }
+            "amakusa"
           ],
           "teamName": null
         }

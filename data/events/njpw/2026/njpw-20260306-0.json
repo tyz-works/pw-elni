@@ -122,9 +122,7 @@
         {
           "wrestlerIds": [
             "yoshinobu-kanemaru",
-            {
-              "name": "ドン・ファレ"
-            }
+            "don-fale"
           ],
           "teamName": null
         }
@@ -162,9 +160,7 @@
             "dick-togo",
             "sho",
             "yujiro-takahashi",
-            {
-              "name": "チェーズ・オーエンズ"
-            },
+            "chase-owens",
             "ren-narita"
           ],
           "teamName": null

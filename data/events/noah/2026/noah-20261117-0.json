@@ -6,8 +6,7 @@
   "date": "2026-11-17",
   "doorsOpen": "17:30",
   "bellTime": "18:30",
-  "venueSlug": null,
-  "venueName": "神奈川・保土ヶ谷公会堂",
+  "venueSlug": "yokohama-hodogaya-public-hall",
   "attendance": 354,
   "confirmed": true,
   "matches": [
@@ -79,9 +78,7 @@
         {
           "wrestlerIds": [
             "kaito-kiyomiya",
-            {
-              "name": "タイタス・アレクサンダー"
-            }
+            "titus-alexander"
           ],
           "teamName": null
         },
@@ -157,12 +154,8 @@
             {
               "name": "シドニー・アキーム"
             },
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         }

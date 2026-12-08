@@ -6,8 +6,7 @@
   "date": "2026-02-28",
   "doorsOpen": null,
   "bellTime": null,
-  "venueSlug": null,
-  "venueName": "アメリカ・CURE Insurance Arena（ニュージャージー州 トレントン）",
+  "venueSlug": "trenton-cure-insurance-arena",
   "attendance": 2605,
   "confirmed": true,
   "matches": [
@@ -49,9 +48,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "石井 智宏"
-            }
+            "tomohiro-ishii"
           ],
           "teamName": null
         },

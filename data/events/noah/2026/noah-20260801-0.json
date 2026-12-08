@@ -6,8 +6,7 @@
   "date": "2026-08-01",
   "doorsOpen": "16:30",
   "bellTime": "17:30",
-  "venueSlug": null,
-  "venueName": "群馬・日本トーターグリーンドーム前橋サブイベントエリア",
+  "venueSlug": "maebashi-green-dome-sub-event-area",
   "attendance": 310,
   "confirmed": true,
   "matches": [
@@ -50,9 +49,7 @@
             "manabu-soya",
             "yuki-iino",
             "hiroto-tsuruya",
-            {
-              "name": "髙橋碧"
-            }
+            "midori-takahashi"
           ],
           "teamName": null
         },
@@ -86,9 +83,7 @@
           "wrestlerIds": [
             "yoshiki-inamura",
             "dragon-bane",
-            {
-              "name": "稲畑勝巳"
-            }
+            "katsumi-inahata"
           ],
           "teamName": null
         },
@@ -120,20 +115,14 @@
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            {
-              "name": "キッド・ライコス1号"
-            },
-            {
-              "name": "キッド・ライコス2号"
-            }
+            "kid-lykos-1",
+            "kid-lykos-2"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "AMAKUSA"
-            },
+            "amakusa",
             "atsushi-kotoge",
             "black-mensore"
           ],
@@ -195,9 +184,7 @@
         {
           "wrestlerIds": [
             "kenta",
-            {
-              "name": "HAYATA"
-            }
+            "hayata"
           ],
           "teamName": null
         }
@@ -221,9 +208,7 @@
         {
           "wrestlerIds": [
             "kenoh",
-            {
-              "name": "Eita"
-            },
+            "eita",
             "daiki-odashima"
           ],
           "teamName": null

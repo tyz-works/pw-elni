@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261109-0",
+  "promotionSlug": "stardom",
+  "name": "【他団体参戦】プロレスリング柔道",
+  "series": null,
+  "date": "2026-11-09",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "attendance": null,
+  "confirmed": true,
+  "externalEvent": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261109_judo/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261109_judo/",
+      "title": "【他団体参戦】プロレスリング柔道 | stardom",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

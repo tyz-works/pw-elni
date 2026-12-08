@@ -6,8 +6,7 @@
   "date": "2026-03-28",
   "doorsOpen": "15:00",
   "bellTime": "16:00",
-  "venueSlug": null,
-  "venueName": "茨城・リリーアリーナMITO",
+  "venueSlug": "mito-lily-arena",
   "attendance": 795,
   "confirmed": true,
   "matches": [
@@ -85,9 +84,7 @@
         {
           "wrestlerIds": [
             "ryusuke-taguchi",
-            {
-              "name": "本間 朋晃"
-            },
+            "tomoaki-honma",
             "togi-makabe"
           ],
           "teamName": null
@@ -123,9 +120,7 @@
             "yoshinobu-kanemaru",
             "sho",
             "douki",
-            {
-              "name": "ドン・ファレ"
-            }
+            "don-fale"
           ],
           "teamName": null
         }
@@ -158,9 +153,7 @@
         {
           "wrestlerIds": [
             "dick-togo",
-            {
-              "name": "チェーズ・オーエンズ"
-            },
+            "chase-owens",
             "yujiro-takahashi",
             "ren-narita"
           ],

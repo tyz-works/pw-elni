@@ -17,9 +17,7 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "村島 克哉"
-            },
+            "katsuya-murashima",
             "yuya-uemura",
             "shota-umino"
           ],
@@ -29,9 +27,7 @@
           "wrestlerIds": [
             "satoshi-kojima",
             "taichi",
-            {
-              "name": "石井 智宏"
-            }
+            "tomohiro-ishii"
           ],
           "teamName": null
         }
@@ -61,9 +57,7 @@
         },
         {
           "wrestlerIds": [
-            {
-              "name": "ロッキー・ロメロ"
-            },
+            "rocky-romero",
             "konosuke-takeshita"
           ],
           "teamName": null
@@ -165,9 +159,7 @@
         {
           "wrestlerIds": [
             "dick-togo",
-            {
-              "name": "ドン・ファレ"
-            },
+            "don-fale",
             "ren-narita",
             {
               "name": "“キング・オブ・ダークネス”EVIL"
