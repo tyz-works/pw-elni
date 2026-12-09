@@ -14,7 +14,8 @@
 #                                         ~/.telegram-chat-id を読む
 set -uo pipefail
 
-cd "$(dirname "$0")/../.." || exit 1
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR/../.." || exit 1
 
 # cron の PATH は /usr/bin:/bin しかなく、nvm 配下の node が見つからない。
 # ここで自己完結させる（crontab 側に PATH を書くと二重管理になる）。
@@ -37,6 +38,34 @@ fi
 # gh も cron の PATH には無い（~/.local/bin にある）。
 [ -d "$HOME/.local/bin" ] && PATH="$HOME/.local/bin:$PATH" && export PATH
 
+# shellcheck disable=SC1091
+. "$SCRIPT_DIR/daily-lib.sh"
+
+# 通知の鍵も環境変数が無ければファイルから読む。GitHub Secrets はローカル
+# 運用では使えないので、手元に置いたファイルを既定の置き場にする。
+: "${TELEGRAM_BOT_TOKEN:=$([ -r "$HOME/.telegram-bot-token" ] && cat "$HOME/.telegram-bot-token" || echo "")}"
+: "${TELEGRAM_CHAT_ID:=$([ -r "$HOME/.telegram-chat-id" ] && cat "$HOME/.telegram-chat-id" || echo "")}"
+export TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
+
+# PR を作らずに収集だけ走らせるとき、黙ってログに残すだけだと気付けない
+# （main の上に data が溜まる）。理由を Telegram に知らせる。通知の失敗で
+# バッチは落とさない。
+NOTIFY_REASON=""
+notify_stop() {
+  echo "$1" >&2
+  NOTIFY_REASON="$1"
+}
+send_stop_notice() {
+  [ -n "$NOTIFY_REASON" ] || return 0
+  [ -n "${TELEGRAM_BOT_TOKEN:-}" ] || return 0
+  JOB_STATUS=skipped \
+  LABEL="PR を作らずに止まった" \
+  SUMMARY_FILE=/dev/null \
+  PR_URL="$NOTIFY_REASON" \
+  RUN_URL="" \
+    bash .github/scripts/notify-telegram.sh || true
+}
+
 DRY=""
 [ "${DRY_RUN:-}" = "1" ] && DRY="--dry-run"
 
@@ -52,14 +81,14 @@ export LLM_MAX_CALLS="${LLM_MAX_CALLS:-30}"
 ON_BRANCH=""
 if [ -z "$DRY" ]; then
   BRANCH_NOW="$(git rev-parse --abbrev-ref HEAD)"
-  DIRTY="$(git status --porcelain | head -1)"
+  DIRTY="$(collect_blocking_changes | head -3)"
 
   if [ "$BRANCH_NOW" != "main" ]; then
-    echo "main 以外（$BRANCH_NOW）で作業中なので PR は作らない。差分は手元に残す" >&2
+    notify_stop "main 以外（$BRANCH_NOW）で作業中なので PR は作らない。差分は手元に残す"
   elif [ -n "$DIRTY" ]; then
-    echo "未コミットの変更があるので PR は作らない。差分は手元に残す" >&2
+    notify_stop "収集に関わる未コミットの変更があるので PR は作らない。差分は手元に残す: $(echo "$DIRTY" | tr '\n' ' ')"
   elif ! command -v gh > /dev/null 2>&1; then
-    echo "gh が見つからないので PR は作らない。差分は手元に残す" >&2
+    notify_stop "gh が見つからないので PR は作らない。差分は手元に残す"
   else
     # --prune を付ける。PR をマージしてブランチを消しても、手元の
     # origin/collect/auto は残る。残ったままだと「残骸あり」と誤判定して、
@@ -86,7 +115,7 @@ if [ -z "$DRY" ]; then
         git merge --abort > /dev/null 2>&1
         git checkout main --quiet
         ON_BRANCH=""
-        echo "collect/auto に main を取り込めなかった（衝突）。PR は作らない。手で解消すること" >&2
+        notify_stop "collect/auto に main を取り込めなかった（衝突）。PR は作らない。手で解消すること"
       fi
       if [ -n "$ON_BRANCH" ]; then
         # どこで落ちても main に戻す。戻せなければ次回の実行が
@@ -94,7 +123,7 @@ if [ -z "$DRY" ]; then
         trap 'git checkout main --quiet 2> /dev/null || echo "main に戻せなかった。手元のブランチを確認すること" >&2' EXIT
       fi
     else
-      echo "collect/auto に切り替えられなかったので PR は作らない。差分は手元に残す" >&2
+      notify_stop "collect/auto に切り替えられなかったので PR は作らない。差分は手元に残す"
     fi
   fi
 fi
@@ -147,12 +176,6 @@ tools/collect/daily.sh による自動収集。詳細は PR 本文のレポー�
   fi
 fi
 
-# 通知の鍵も環境変数が無ければファイルから読む。GitHub Secrets はローカル
-# 運用では使えないので、手元に置いたファイルを既定の置き場にする。
-: "${TELEGRAM_BOT_TOKEN:=$([ -r "$HOME/.telegram-bot-token" ] && cat "$HOME/.telegram-bot-token" || echo "")}"
-: "${TELEGRAM_CHAT_ID:=$([ -r "$HOME/.telegram-chat-id" ] && cat "$HOME/.telegram-chat-id" || echo "")}"
-export TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
-
 if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
   JOB_STATUS=$([ "$BUILD_STATUS" -eq 0 ] && echo success || echo failure) \
   LABEL="手元実行（3 団体）" \
@@ -160,6 +183,9 @@ if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
   RUN_URL="" \
     bash .github/scripts/notify-telegram.sh || true
 fi
+
+# PR を作らなかった理由があれば、収集結果とは別にそれを知らせる。
+send_stop_notice
 
 # 終了コードは門（検証とビルド）に合わせる。収集の部分失敗で毎日
 # 「失敗」に見えると、本当に壊れたときに気付けなくなる。
