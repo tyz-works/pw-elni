@@ -9,7 +9,34 @@
   "venueSlug": "utsunomiya-light-cube",
   "attendance": null,
   "confirmed": true,
-  "matches": [],
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "kian-furusawa",
+            "rian"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuria-hime",
+            "matoi-hamabe"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "NEW BLOODタッグ選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
   "officialUrl": "https://wwr-stardom.com/event/20261219_utsunomiya/",
   "sources": [
     {

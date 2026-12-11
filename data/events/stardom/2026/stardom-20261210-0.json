@@ -7,7 +7,7 @@
   "doorsOpen": "17:40",
   "bellTime": "18:30",
   "venueSlug": "tokyo-korakuen-hall",
-  "attendance": null,
+  "attendance": 1406,
   "confirmed": true,
   "officialUrl": "https://wwr-stardom.com/schedule/20261210_korakuen/",
   "sources": [
@@ -44,10 +44,29 @@
             "konami",
             "saya-kamitani",
             "ruaka",
-            "bea-priestley",
-            {
-              "name": "3WAYトリオバトル"
-            },
+            "bea-priestley"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 488
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
             "saya-iida",
             "utami-hayashishita",
             "hanako"
@@ -66,10 +85,29 @@
           "wrestlerIds": [
             "rina-yamashita",
             "itsuki-aoki",
-            "akira-kurogane",
-            {
-              "name": "4WAYバトル"
-            },
+            "akira-kurogane"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 2,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 414
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
             "anne-kanaya"
           ],
           "teamName": null
@@ -95,12 +133,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 260
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 2,
+      "order": 4,
       "segment": "card",
       "matchType": "six-man-tag",
       "sides": [
@@ -123,12 +166,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 489
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 3,
+      "order": 5,
       "segment": "card",
       "matchType": "six-man-tag",
       "sides": [
@@ -151,12 +199,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 619
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 4,
+      "order": 6,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -177,12 +230,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 829
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 5,
+      "order": 7,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -201,12 +259,17 @@
       ],
       "titleName": "ハイスピード選手権試合",
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 586
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 6,
+      "order": 8,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -225,7 +288,12 @@
       ],
       "titleName": "ワールド・オブ・スターダム選手権試合",
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "german-suplex-hold",
+        "durationSeconds": 1294
+      },
       "confirmed": true,
       "notes": null
     }

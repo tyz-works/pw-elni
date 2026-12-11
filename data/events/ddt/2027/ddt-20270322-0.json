@@ -1,0 +1,21 @@
+{
+  "eventId": "ddt-20270322-0",
+  "promotionSlug": "ddt",
+  "name": "Judgement2027～DDT旗揚げ30周年記念大会〜",
+  "series": null,
+  "date": "2027-03-22",
+  "doorsOpen": "12:00",
+  "bellTime": "14:00",
+  "venueSlug": "tokyo-ryogoku-kokugikan",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.ddtpro.jp/schedules/6a7b39e9ed2e830002ae3540",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/schedules/6a7b39e9ed2e830002ae3540",
+      "title": "Judgement2027～DDT旗揚げ30周年記念大会〜 | ddt",
+      "retrievedAt": "2026-12-11"
+    }
+  ]
+}

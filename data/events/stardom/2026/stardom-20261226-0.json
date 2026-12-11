@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20261226-0",
+  "promotionSlug": "stardom",
+  "name": "STARDOM FES 2026 in 秋葉原",
+  "series": null,
+  "date": "2026-12-26",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "ベルサール秋葉原",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20261226_akihabara_event/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261226_akihabara_event/",
+      "title": "STARDOM FES 2026 in 秋葉原 | stardom",
+      "retrievedAt": "2026-12-11"
+    }
+  ]
+}

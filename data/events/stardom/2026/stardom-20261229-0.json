@@ -30,6 +30,30 @@
       "sides": [
         {
           "wrestlerIds": [
+            "suzu-suzuki"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "rina"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "ワールド・オブ・スターダム選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
             "hanan"
           ],
           "teamName": null
@@ -48,26 +72,74 @@
       "notes": null
     },
     {
-      "order": 2,
+      "order": 3,
       "segment": "card",
-      "matchType": "singles",
+      "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "《王者》12・10後楽園大会「鈴季すず vs 舞華」の勝者"
-            }
+            "azm",
+            "miyu-amasaki"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "rina"
+            "momo-watanabe",
+            "saya-kamitani"
           ],
           "teamName": null
         }
       ],
-      "titleName": "ワールド・オブ・スターダム選手権試合",
+      "titleName": "ゴッデス・オブ・スターダム選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuna-mizumori"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ema-maishima"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "ハイスピード選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "natsupoi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "rian"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
       "timeLimitMinutes": null,
       "result": null,
       "confirmed": true,

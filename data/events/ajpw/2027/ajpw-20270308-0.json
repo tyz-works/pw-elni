@@ -1,0 +1,21 @@
+{
+  "eventId": "ajpw-20270308-0",
+  "promotionSlug": "ajpw",
+  "name": "ドリームパワーシリーズ2027",
+  "series": null,
+  "date": "2027-03-08",
+  "doorsOpen": null,
+  "bellTime": "18:30",
+  "venueSlug": "tokyo-shinkiba-1st-ring",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.all-japan.co.jp/events/15571/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/events/15571/",
+      "title": "ドリームパワーシリーズ2027 | ajpw",
+      "retrievedAt": "2026-12-11"
+    }
+  ]
+}

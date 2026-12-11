@@ -15,7 +15,37 @@
       "url": "https://wwr-stardom.com/schedule/20261224_korakuen/",
       "title": "STARDOM YEAREND X'mas NIGHT 2026 | スターダム",
       "retrievedAt": "2026-10-18"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20261224_korakuen/",
+      "title": "STARDOM YEAREND X'mas NIGHT 2026 | stardom",
+      "retrievedAt": "2026-12-11"
     }
   ],
-  "matches": []
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ranna-yagami"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "akira-kurogane"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "フューチャー・オブ・スターダム選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ]
 }

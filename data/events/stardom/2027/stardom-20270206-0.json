@@ -1,0 +1,21 @@
+{
+  "eventId": "stardom-20270206-0",
+  "promotionSlug": "stardom",
+  "name": "STARDOM in NAGOYA 2027 Feb.",
+  "series": null,
+  "date": "2027-02-06",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": "aichi-lives-nagoya",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20270206_nagoya/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20270206_nagoya/",
+      "title": "STARDOM in NAGOYA 2027 Feb. | stardom",
+      "retrievedAt": "2026-12-11"
+    }
+  ]
+}

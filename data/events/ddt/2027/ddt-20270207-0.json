@@ -1,0 +1,21 @@
+{
+  "eventId": "ddt-20270207-0",
+  "promotionSlug": "ddt",
+  "name": "イマイケファイト・フィーバー 2027",
+  "series": null,
+  "date": "2027-02-07",
+  "doorsOpen": "11:00",
+  "bellTime": "12:00",
+  "venueSlug": "nagoya-imaike-gas-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.ddtpro.jp/schedules/6afd2c8ec83cc20002395569",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/schedules/6afd2c8ec83cc20002395569",
+      "title": "イマイケファイト・フィーバー 2027 | ddt",
+      "retrievedAt": "2026-12-11"
+    }
+  ]
+}
