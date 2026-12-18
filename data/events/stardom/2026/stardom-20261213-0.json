@@ -7,7 +7,7 @@
   "doorsOpen": "12:15",
   "bellTime": "13:00",
   "venueSlug": "fuji-fujisanmesse",
-  "attendance": null,
+  "attendance": 478,
   "confirmed": true,
   "officialUrl": "https://wwr-stardom.com/schedule/20261213_fuji/",
   "sources": [
@@ -15,7 +15,341 @@
       "url": "https://wwr-stardom.com/schedule/20261213_fuji/",
       "title": "STARDOM in FUJI 2026 Dec. | スターダム",
       "retrievedAt": "2026-10-18"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20261213_fuji/",
+      "title": "STARDOM in FUJI 2026 Dec. | stardom",
+      "retrievedAt": "2026-12-18"
     }
   ],
-  "matches": []
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            {
+              "name": "伊藤麻希＆古沢稀杏＆○梨杏 vs 羽南＆姫ゆりあ＆●浜辺纏"
+            },
+            {
+              "name": "10分51秒　フィッシャーマンズスープレックスホールド"
+            },
+            {
+              "name": "12月19日（土）の宇都宮大会でNEW BLOODタッグ王座を争う王者組・古沢稀杏＆梨杏と挑戦者組・姫ゆりあ＆浜辺纏が前哨戦で対戦。梨杏が浜辺を仕留め、王者組が勝利した。"
+            },
+            {
+              "name": "試合後、古沢は前日の公開会見で行った「伊藤リスペクト軍団入団テスト」の審査結果を発表。姫と浜辺にタッグ名がないことを指摘し、まだ軍団には入れないと通告した。対する姫は、浜辺とタッグ名を考え、ベルトを奪って認めさせると言い返した。"
+            },
+            {
+              "name": "バックステージでも梨杏は、挑戦者組がまだ自分を出し切れていないと指摘。古沢も「まだまだ足りない」と余裕を見せた。一方、羽南は姫と浜辺に、STARSの一員として戦い、ベルトを持ち帰るよう言葉を送った。"
+            },
+            {
+              "name": "◆3WAYバトル"
+            },
+            {
+              "name": "○レディ・C vs ●金屋あんね vs スターライト・キッド"
+            },
+            {
+              "name": "7分22秒　ズギュウウウン→片エビ固め"
+            },
+            {
+              "name": "レディ・Cが金屋あんねを破り、3WAYを制した。"
+            },
+            {
+              "name": "試合後のレディは、キッドを3WAYの宿敵と呼び、金屋の勢いも認めた上で勝利をアピール。ただ、キッドを回せなかったことが心残りだといい、「次はスターライト・キッドを回すぞー！」と宣言した。"
+            },
+            {
+              "name": "敗れた金屋は、レディの長身とキッドの速さに苦しんだと悔しがり、富士山のように大きな選手になると誓った。"
+            },
+            {
+              "name": "また、キッドは現地時間12月19日にメルセデス・モネのAEW女子世界王座へ挑戦することを報告。今年は大舞台で結果を残せなかった悔しさを語り、2026年最後の挑戦でベルトを持ち帰ると決意を示した。"
+            },
+            {
+              "name": "◆6人タッグマッチ"
+            },
+            {
+              "name": "なつぽい＆葉月＆○コグマ vs 朱里＆壮麗亜美＆●虎龍清花"
+            },
+            {
+              "name": "11分16秒　120％スクールボーイ"
+            },
+            {
+              "name": "なつぽい＆葉月＆コグマが、朱里＆壮麗亜美＆虎龍清花と対戦。コグマが虎龍を丸め込み、勝利を収めた。"
+            },
+            {
+              "name": "試合後には、なつぽいと葉月が白いベルトについて言葉を交わした。12月29日（火）の両国大会で羽南のワンダー・オブ・スターダム王座に挑む葉月は、自分がなつぽいへの挑戦を最後と宣言しながら再挑戦することになっても、うれしいのかと問いかけた。なつぽいは「うれしいです」と応じ、かつて白いベルトを懸けて戦った相手の再挑戦を喜んだ。"
+            },
+            {
+              "name": "◆10人タッグマッチ"
+            },
+            {
+              "name": "さくらあや＆玖麗さやか＆○安納サオリ＆水森由菜＆フワちゃん vs 飯田沙耶＆舞華＆詩美＆●HANAKO＆月山和香"
+            },
+            {
+              "name": "10分19秒　スペシャルポテリング"
+            },
+            {
+              "name": "12月29日の両国大会で行われるPro-Wrestling EVEタッグ王座戦の出場4チームが集結。王者「杯 High Mate」の舞華＆HANAKOと、挑戦者「GORI N’ ROSES」の飯田沙耶＆詩美が同じチームに入り、「さくらら」のさくらあや＆玖麗さやか、「超戦友Z」の安納サオリ＆フワちゃんと対戦した。"
+            },
+            {
+              "name": "最後は安納がHANAKOから直接勝利。EVEタッグ王座戦へ弾みをつけた。"
+            },
+            {
+              "name": "安納は試合後、久しぶりの戦友Zも健在だったと手応えを口にし、フワちゃんも勝利を喜んだ。"
+            },
+            {
+              "name": "HANAKOは、EVE王座戦を意識しすぎて敵と味方が分からなくなったと悔しがった。舞華は「お前は私だけを見とけばええんや」と相棒を励まし、両国へ気持ちを切り替えた。"
+            },
+            {
+              "name": "挑戦者組も王座奪取へ意欲を示した。詩美は3組まとめて倒すと宣言。さくらは同日デビューのHANAKOが持つベルトへの思いを語り、世界で戦う選手になりたいと訴えた。"
+            },
+            {
+              "name": "◆3WAYタッグバトル"
+            },
+            {
+              "name": "妃南＆○八神蘭奈 vs 鈴季すず＆●鉄アキラ vs 小波＆吏南"
+            },
+            {
+              "name": "10分16秒　ビートバスター→片エビ固め"
+            },
+            {
+              "name": "12月24日（木）の後楽園大会で行われるフューチャー王座戦と、12月29日の両国大会で行われるワールド王座戦の前哨戦。フューチャー王者・八神蘭奈が挑戦者・鉄アキラから直接3カウントを奪った。"
+            },
+            {
+              "name": "八神はリング上で、今のままで自分からベルトを奪えるのかと鉄を挑発。バックステージでも、スターダムの未来を背負って戦ってきたという自負を示し、24日に向けて鉄のさらなる奮起を求めた。"
+            },
+            {
+              "name": "鉄も敗戦で折れることはなく、自分の我を出すとともに、八神の素の部分をもっと見たいと要求。王者への攻勢を強める構えを見せた。"
+            },
+            {
+              "name": "赤いベルトを巡る対立も熱を帯びた。吏南はリング上で、鈴季の余裕も赤いベルトも両国で奪うと宣言。バックステージでも王者への怒りをあらわにし、自分を見くびるなと言い放った。"
+            },
+            {
+              "name": "◆8人タッグマッチ"
+            },
+            {
+              "name": "刀羅ナツコ＆渡辺桃＆○上谷沙弥＆琉悪夏 vs AZM＆●天咲光由＆星来芽依＆儛島エマ"
+            },
+            {
+              "name": "12分44秒　スタークラッシャー→片エビ固め"
+            },
+            {
+              "name": "メインは12月29日の両国大会で行われるゴッデス・オブ・スターダム王座戦の前哨戦。王者「02line」のAZM＆天咲光由に対し、挑戦者「BLACK SWAN」の渡辺桃＆上谷沙弥が対角線に立ち、上谷が天咲を仕留めた。"
+            },
+            {
+              "name": "上谷は試合後、海外遠征から帰国した王者組を挑発。両国で02lineを倒し、BLACK SWANがスターダムに史上最大の悪夢を魅せると宣言した。"
+            },
+            {
+              "name": "一方の天咲は前哨戦での敗戦を悔しがり、海外へ旅をしに行ったわけではないと反論。AZMも「帰ってきてから負けっぱなしでいられない」と語り、NEO GENESIS総出でH.A.T.E.にやり返すと誓った。両国のタッグ王座戦へ、両軍の対立がさらに激しさを増した。"
+            },
+            {
+              "name": "6人タッグマッチ"
+            },
+            "hanan",
+            "yuria-hime",
+            "matoi-hamabe"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "maki-itoh",
+            "kian-furusawa",
+            "rian"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": "fishermans-suplex-hold",
+        "durationSeconds": 651
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "anne-kanaya"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "lady-c"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "starlight-kid"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 442
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "syuri",
+            "ami-sohrei",
+            "kiyoka-kotatsu"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "natsupoi",
+            "hazuki",
+            "koguma"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 676
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "saya-iida",
+            "maika",
+            "utami-hayashishita",
+            "hanako",
+            "waka-tsukiyama"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "sakura-aya",
+            "sayaka-kurara",
+            "saori-anou",
+            "yuna-mizumori",
+            "fuwa-chan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 619
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "suzu-suzuki",
+            "akira-kurogane"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hina",
+            "ranna-yagami"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "konami",
+            "rina"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 616
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "eight-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "azm",
+            "miyu-amasaki",
+            "mei-seira",
+            "ema-maishima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "natsuko-tora",
+            "momo-watanabe",
+            "saya-kamitani",
+            "ruaka"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 764
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ]
 }

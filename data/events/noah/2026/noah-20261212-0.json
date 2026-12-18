@@ -7,7 +7,7 @@
   "doorsOpen": "16:00",
   "bellTime": "17:00",
   "venueSlug": "yonago-convention-center-big-ship",
-  "attendance": null,
+  "attendance": 321,
   "confirmed": true,
   "matches": [
     {
@@ -30,7 +30,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 502
+      },
       "confirmed": true,
       "notes": null
     },
@@ -56,7 +61,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 379
+      },
       "confirmed": true,
       "notes": null
     },
@@ -80,7 +90,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 610
+      },
       "confirmed": true,
       "notes": null
     },
@@ -108,7 +123,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 694
+      },
       "confirmed": true,
       "notes": null
     },
@@ -134,7 +154,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 526
+      },
       "confirmed": true,
       "notes": null
     },
@@ -162,7 +187,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 789
+      },
       "confirmed": true,
       "notes": null
     },
@@ -190,7 +220,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": "destino",
+        "durationSeconds": 989
+      },
       "confirmed": true,
       "notes": null
     }

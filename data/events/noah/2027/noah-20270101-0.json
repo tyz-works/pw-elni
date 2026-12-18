@@ -17,17 +17,13 @@
       "sides": [
         {
           "wrestlerIds": [
-            {
-              "name": "戦績上位者 ①"
-            }
+            "yuto-koyanagi"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            {
-              "name": "戦績上位者 ②"
-            }
+            "hiroto-tsuruya"
           ],
           "teamName": null
         }

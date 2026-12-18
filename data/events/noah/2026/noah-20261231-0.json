@@ -205,6 +205,34 @@
       "notes": null
     },
     {
+      "order": 6,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "mirai",
+            "takumi-iroha"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "great-sakuya",
+            {
+              "name": "CoCo"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
       "order": 7,
       "segment": "card",
       "matchType": "singles",
