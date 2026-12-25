@@ -1,0 +1,176 @@
+{
+  "eventId": "stardom-20261226-0",
+  "promotionSlug": "stardom",
+  "name": "STARDOM FES 2026 in 秋葉原",
+  "series": null,
+  "date": "2026-12-26",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "ベルサール秋葉原",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "starlight-kid",
+            "mei-seira"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "anne-kanaya",
+            "fuwa-chan"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hanan",
+            "matoi-hamabe"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "saya-kamitani",
+            "azusa-inaba",
+            {
+              "name": "【14:00試合開始】3WAYタッグバトル"
+            },
+            "ami-sohrei",
+            "lady-c"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hazuki",
+            "koguma"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "konami",
+            "fukigen-death"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "hanako",
+            "waka-tsukiyama",
+            "yuria-hime"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "maki-itoh",
+            "kian-furusawa",
+            "rian"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "saya-iida",
+            "akira-kurogane"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ruaka",
+            "fukigen-death"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "azm",
+            "miyu-amasaki",
+            "ema-maishima"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hina",
+            "ranna-yagami",
+            "tomoka-inaba"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ],
+  "officialUrl": "https://wwr-stardom.com/event/20261226_akihabara_event/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20261226_akihabara_event/",
+      "title": "STARDOM FES 2026 in 秋葉原 | stardom",
+      "retrievedAt": "2026-12-25"
+    }
+  ]
+}

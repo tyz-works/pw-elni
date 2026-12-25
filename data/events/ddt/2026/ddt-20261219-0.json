@@ -15,7 +15,270 @@
       "url": "https://www.ddtpro.jp/schedules/6aa8d32965c0c2000270e33f",
       "title": "ブルー・ファイト・ヨコハマ 2026 | DDTプロレスリング",
       "retrievedAt": "2026-10-18"
+    },
+    {
+      "url": "https://www.ddtpro.jp/results/6b26145bd621c9000288bd98",
+      "title": "ブルー・ファイト・ヨコハマ 2026 | ddt",
+      "retrievedAt": "2026-12-25"
     }
   ],
-  "matches": []
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shuntaro-kobayashi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "maito-furuhashi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 385
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tomomitsu-matsunaga"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yuki-ishida"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shibam"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 15,
+      "result": {
+        "winnerSideIndex": 2,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 530
+      },
+      "confirmed": true,
+      "notes": "※ファイナルカッター"
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "chris-brookes",
+            "antonio-honda",
+            "yuki-kamifuku"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "jun-akiyama",
+            "naomi-yoshimura",
+            "kazuki-hirata"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 5
+      },
+      "confirmed": true,
+      "notes": "※平田がアイアンマンヘビーメタル級王座の防衛に失敗、アントンが第1937代王者となる。"
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "chris-brookes",
+            "antonio-honda",
+            "yuki-kamifuku"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "jun-akiyama",
+            "naomi-yoshimura",
+            "kazuki-hirata"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": null,
+      "confirmed": true,
+      "notes": "※フェイマサー。公式は2陣営に WIN の表示があり、単一の勝者は記録しない。"
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yuki-ueno",
+            "shunma-katsumata",
+            "to-y"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daichi-satoh",
+            "kumadori",
+            "masami-inahata"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 695
+      },
+      "confirmed": true,
+      "notes": "※フランケンシュタイナー。各チームに1台ずつスマートフォンが与えられ、試合権利を持つ選手がスマートフォンを所持しなくてはならない特別ルール。"
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "daisuke-sasaki",
+            "hideki-okatani",
+            "mj-paul",
+            "demus",
+            "ilusion"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "danshoku-dieno",
+            "shinya-aoki",
+            "junta-miyawaki",
+            "yukio-naya",
+            "haruki-satoh"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "KO-D10人タッグ選手権",
+      "timeLimitMinutes": 60,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 792
+      },
+      "confirmed": true,
+      "notes": "※ダイビング・エルボードロップ。第11代王者組が4度目の防衛に成功。"
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "takeshi-masada",
+            "yuya-koroku"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kazuma-sumi",
+            "rukiya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 610
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 8,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "mao",
+            "kanon"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "harashima",
+            "akito"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 1092
+      },
+      "confirmed": true,
+      "notes": null
+    }
+  ]
 }

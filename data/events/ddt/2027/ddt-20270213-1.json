@@ -1,0 +1,21 @@
+{
+  "eventId": "ddt-20270213-1",
+  "promotionSlug": "ddt",
+  "name": "花より熱波6〜SAUNA SUNSET〜",
+  "series": null,
+  "date": "2027-02-13",
+  "doorsOpen": "16:00",
+  "bellTime": "17:00",
+  "venueSlug": "yokohama-radiant-hall",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.ddtpro.jp/schedules/6afd2e26c83cc2000239556a",
+  "sources": [
+    {
+      "url": "https://www.ddtpro.jp/schedules/6afd2e26c83cc2000239556a",
+      "title": "花より熱波6〜SAUNA SUNSET〜 | ddt",
+      "retrievedAt": "2026-12-25"
+    }
+  ]
+}

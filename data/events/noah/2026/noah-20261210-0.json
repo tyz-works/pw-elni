@@ -7,7 +7,7 @@
   "doorsOpen": "17:30",
   "bellTime": "18:30",
   "venueSlug": "kurayoshi-taiiku-bunka-kaikan",
-  "attendance": null,
+  "attendance": 489,
   "confirmed": true,
   "matches": [
     {
@@ -32,7 +32,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 560
+      },
       "confirmed": true,
       "notes": null
     },
@@ -62,7 +67,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 273
+      },
       "confirmed": true,
       "notes": null
     },
@@ -88,7 +98,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 479
+      },
       "confirmed": true,
       "notes": null
     },
@@ -112,66 +127,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": null,
+        "decision": "time-limit-draw",
+        "finishMoveSlug": null,
+        "durationSeconds": 900
+      },
       "confirmed": true,
       "notes": null
     },
     {
       "order": 5,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "tetsuya-naito",
-            "bushi"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "kaito-kiyomiya",
-            "hiroto-tsuruya"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": null
-    },
-    {
-      "order": 6,
-      "segment": "card",
-      "matchType": "six-man-tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "shuhei-taniguchi",
-            "naomichi-marufuji",
-            "muhammad-yone"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "masa-kitamiya",
-            "takashi-sugiura",
-            "tadasuke"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": null
-    },
-    {
-      "order": 7,
       "segment": "card",
       "matchType": "eight-man-tag",
       "sides": [
@@ -196,7 +162,76 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 666
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "tetsuya-naito",
+            "bushi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "kaito-kiyomiya",
+            "hiroto-tsuruya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 656
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 7,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shuhei-taniguchi",
+            "naomichi-marufuji",
+            "muhammad-yone"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "masa-kitamiya",
+            "takashi-sugiura",
+            "tadasuke"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 1005
+      },
       "confirmed": true,
       "notes": null
     }

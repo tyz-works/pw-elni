@@ -7,7 +7,7 @@
   "doorsOpen": "16:00",
   "bellTime": "17:00",
   "venueSlug": "nagaoka-aore",
-  "attendance": null,
+  "attendance": 432,
   "confirmed": true,
   "matches": [
     {
@@ -30,23 +30,32 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 436
+      },
       "confirmed": true,
       "notes": null
     },
     {
       "order": 2,
       "segment": "card",
-      "matchType": "singles",
+      "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
-            "manabu-soya"
+            "manabu-soya",
+            {
+              "name": "キーガン・ガーランド"
+            }
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
+            "super-crazy",
             "black-mensore"
           ],
           "teamName": null
@@ -54,21 +63,25 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 476
+      },
       "confirmed": true,
       "notes": null
     },
     {
       "order": 3,
       "segment": "card",
-      "matchType": "eight-man-tag",
+      "matchType": "six-man-tag",
       "sides": [
         {
           "wrestlerIds": [
             "kenoh",
             "muhammad-yone",
-            "alejandro",
-            "yuto-koyanagi"
+            "alejandro"
           ],
           "teamName": null
         },
@@ -76,7 +89,6 @@
           "wrestlerIds": [
             "ozawa",
             "masa-kitamiya",
-            "takashi-sugiura",
             "tadasuke"
           ],
           "teamName": null
@@ -84,33 +96,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
-      "confirmed": true,
-      "notes": null
-    },
-    {
-      "order": 4,
-      "segment": "card",
-      "matchType": "tag",
-      "sides": [
-        {
-          "wrestlerIds": [
-            "yuki-iino",
-            "hiroto-tsuruya"
-          ],
-          "teamName": null
-        },
-        {
-          "wrestlerIds": [
-            "kenta",
-            "tetsuya-endo"
-          ],
-          "teamName": null
-        }
-      ],
-      "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 529
+      },
       "confirmed": true,
       "notes": null
     },
@@ -134,7 +125,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 650
+      },
       "confirmed": true,
       "notes": null
     },
@@ -162,7 +158,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 851
+      },
       "confirmed": true,
       "notes": null
     },
@@ -188,7 +189,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1079
+      },
       "confirmed": true,
       "notes": null
     }

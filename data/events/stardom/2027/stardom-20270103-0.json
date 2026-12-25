@@ -25,7 +25,67 @@
       "url": "https://wwr-stardom.com/schedule/20270103_yokohama/",
       "title": "STARDOM NEW YEAR DREAM 2027 〜ばいぽいロードFINAL〜 | スターダム",
       "retrievedAt": "2026-10-24"
+    },
+    {
+      "url": "https://wwr-stardom.com/event/20270103_yokohama-2/",
+      "title": "ジャパンキャンピングカーショー2027 presents STARDOM NEW YEAR DREAM 2027 〜ばいぽいロードFINAL〜 | stardom",
+      "retrievedAt": "2026-12-25"
     }
   ],
-  "matches": []
+  "matches": [
+    {
+      "order": 1,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "syuri"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "マリーナ・シャフィール"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "IWGP女子選手権試合",
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "natsupoi",
+            "saori-anou"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            {
+              "name": "KAIRI"
+            },
+            "sakura-aya"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": null,
+      "confirmed": true,
+      "notes": null
+    }
+  ]
 }
