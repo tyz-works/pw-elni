@@ -7,24 +7,57 @@
   "doorsOpen": "16:00",
   "bellTime": "17:00",
   "venueSlug": "numazu-kiramesse",
-  "attendance": null,
+  "attendance": 347,
   "confirmed": true,
   "matches": [
     {
       "order": 1,
       "segment": "card",
-      "matchType": "tag",
+      "matchType": "singles",
       "sides": [
         {
           "wrestlerIds": [
-            "yoshiki-inamura",
-            "alejandro"
+            "muhammad-yone"
           ],
           "teamName": null
         },
         {
           "wrestlerIds": [
-            "muhammad-yone",
+            "alejandro"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 426
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 2,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "yoshiki-inamura"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "shuji-kondo"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
             "black-mensore"
           ],
           "teamName": null
@@ -32,19 +65,23 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 334
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 2,
+      "order": 3,
       "segment": "card",
-      "matchType": "six-man-tag",
+      "matchType": "tag",
       "sides": [
         {
           "wrestlerIds": [
             "tetsuya-endo",
-            "shuji-kondo",
             "hiroya-namiki"
           ],
           "teamName": null
@@ -52,20 +89,24 @@
         {
           "wrestlerIds": [
             "ozawa",
-            "masa-kitamiya",
-            "takashi-sugiura"
+            "masa-kitamiya"
           ],
           "teamName": null
         }
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 590
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 3,
+      "order": 4,
       "segment": "card",
       "matchType": "six-man-tag",
       "sides": [
@@ -88,12 +129,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 577
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 4,
+      "order": 5,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -112,12 +158,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 571
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 5,
+      "order": 6,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -136,12 +187,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 702
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 6,
+      "order": 7,
       "segment": "card",
       "matchType": "tag",
       "sides": [
@@ -162,12 +218,17 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 605
+      },
       "confirmed": true,
       "notes": null
     },
     {
-      "order": 7,
+      "order": 8,
       "segment": "card",
       "matchType": "six-man-tag",
       "sides": [
@@ -190,7 +251,12 @@
       ],
       "titleName": null,
       "timeLimitMinutes": null,
-      "result": null,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1065
+      },
       "confirmed": true,
       "notes": null
     }

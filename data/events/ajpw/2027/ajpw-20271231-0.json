@@ -1,0 +1,21 @@
+{
+  "eventId": "ajpw-20271231-0",
+  "promotionSlug": "ajpw",
+  "name": "ザ・リーヴpresents ゼンニチ大晦日2027",
+  "series": null,
+  "date": "2027-12-31",
+  "doorsOpen": null,
+  "bellTime": "14:00",
+  "venueSlug": "tokyo-yoyogi-national-gymnasium-2",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://www.all-japan.co.jp/events/15748/",
+  "sources": [
+    {
+      "url": "https://www.all-japan.co.jp/events/15748/",
+      "title": "ザ・リーヴpresents ゼンニチ大晦日2027 | ajpw",
+      "retrievedAt": "2027-01-01"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20270314-0",
+  "promotionSlug": "stardom",
+  "name": "STARDOM in KASHIWAZAKI 2027 Mar.〜鉄アキラ凱旋〜",
+  "series": null,
+  "date": "2027-03-14",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "新潟・柏崎市総合体育館",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20270314_kashiwazaki/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20270314_kashiwazaki/",
+      "title": "STARDOM in KASHIWAZAKI 2027 Mar.〜鉄アキラ凱旋〜 | stardom",
+      "retrievedAt": "2027-01-01"
+    }
+  ]
+}

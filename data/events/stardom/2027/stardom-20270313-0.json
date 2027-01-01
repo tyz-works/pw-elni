@@ -1,0 +1,22 @@
+{
+  "eventId": "stardom-20270313-0",
+  "promotionSlug": "stardom",
+  "name": "STARDOM in ISHIKAWA 2027 Mar.",
+  "series": null,
+  "date": "2027-03-13",
+  "doorsOpen": null,
+  "bellTime": null,
+  "venueSlug": null,
+  "venueName": "石川・美川文化会館アクア",
+  "attendance": null,
+  "confirmed": true,
+  "matches": [],
+  "officialUrl": "https://wwr-stardom.com/event/20270313_ishikawa/",
+  "sources": [
+    {
+      "url": "https://wwr-stardom.com/event/20270313_ishikawa/",
+      "title": "STARDOM in ISHIKAWA 2027 Mar. | stardom",
+      "retrievedAt": "2027-01-01"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
   "doorsOpen": "13:00",
   "bellTime": "14:00",
   "venueSlug": "tokyo-yoyogi-national-gymnasium-2",
-  "attendance": null,
+  "attendance": 3128,
   "confirmed": true,
   "matches": [
     {
@@ -29,13 +29,150 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "submission",
+        "finishMoveSlug": null,
+        "durationSeconds": 802
+      },
       "confirmed": true,
-      "notes": "試合順未発表。公式の掲載順で番号を振った。塙元輝のデビュー戦。"
+      "notes": null
     },
     {
       "order": 2,
+      "segment": "card",
+      "matchType": "six-man-tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "shotaro-ashino",
+            "masayuki-kono",
+            "kumaarashi"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "daisuke-sekimoto",
+            "kengo-mashimo",
+            {
+              "name": "MAZADA"
+            }
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "unknown",
+        "finishMoveSlug": null,
+        "durationSeconds": 466
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 3,
+      "segment": "card",
+      "matchType": "singles",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "ryuki-honda"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "hyo-ogawa"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 780
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 4,
+      "segment": "card",
+      "matchType": "multi-man",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "dan-tamura",
+            "musashi",
+            "seiki-yoshioka",
+            "seigo-tachibana",
+            "shota-kofuji"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "yasutaka-yano",
+            "hokuto-omori",
+            "yuya-aoki",
+            "rising-hayato",
+            "naruki-doi"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 30,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 851
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 5,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "xyon",
+            "oddyssey"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "ren-ayabe",
+            "talos"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": null,
+      "timeLimitMinutes": 45,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1201
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 6,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -53,13 +190,49 @@
         }
       ],
       "titleName": null,
-      "timeLimitMinutes": null,
-      "result": null,
+      "timeLimitMinutes": 45,
+      "result": {
+        "winnerSideIndex": 0,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1269
+      },
       "confirmed": true,
-      "notes": "スペシャルシングルマッチ。試合順は未発表。"
+      "notes": null
     },
     {
-      "order": 3,
+      "order": 7,
+      "segment": "card",
+      "matchType": "tag",
+      "sides": [
+        {
+          "wrestlerIds": [
+            "jun-saito",
+            "rei-saito"
+          ],
+          "teamName": null
+        },
+        {
+          "wrestlerIds": [
+            "suwama",
+            "go-shiozaki"
+          ],
+          "teamName": null
+        }
+      ],
+      "titleName": "世界タッグ王座",
+      "timeLimitMinutes": 60,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 1664
+      },
+      "confirmed": true,
+      "notes": null
+    },
+    {
+      "order": 8,
       "segment": "card",
       "matchType": "singles",
       "sides": [
@@ -77,10 +250,15 @@
         }
       ],
       "titleName": "三冠ヘビー級王座",
-      "timeLimitMinutes": null,
-      "result": null,
+      "timeLimitMinutes": 60,
+      "result": {
+        "winnerSideIndex": 1,
+        "decision": "pinfall",
+        "finishMoveSlug": null,
+        "durationSeconds": 2061
+      },
       "confirmed": true,
-      "notes": "試合順は未発表。"
+      "notes": null
     }
   ],
   "officialUrl": "https://www.all-japan.co.jp/events/9909/",
@@ -99,6 +277,11 @@
       "url": "https://www.all-japan.co.jp/news/news/14615/",
       "title": "塙元輝デビューのお知らせ | 全日本プロレス",
       "retrievedAt": "2026-10-26"
+    },
+    {
+      "url": "https://www.all-japan.co.jp/match/9909/",
+      "title": "「ザ・リーヴpresents ゼンニチ大晦日2026」 | ajpw",
+      "retrievedAt": "2027-01-01"
     }
   ]
 }
